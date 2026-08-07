@@ -14,22 +14,22 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/15 bg-ink/85 backdrop-blur-xl">
-      <div className="page-shell flex h-[74px] items-center justify-between gap-5">
+      <div className="page-shell flex h-[64px] items-center justify-between gap-4 lg:h-[74px] lg:gap-5">
         <a
           href="#home"
           className="group flex min-w-0 items-center gap-3"
           aria-label={`${business.name} home`}
         >
-          <span className="monogram">T</span>
+          <span className="monogram hidden lg:grid">T</span>
           <span className="min-w-0">
-            <span className="block truncate font-serif text-[15px] tracking-wide text-ivory sm:text-lg">
+            <span className="block truncate font-serif text-[16px] tracking-wide text-ivory sm:text-lg">
               {business.name}
             </span>
-            <span className="block text-[9px] tracking-[0.3em] text-gold/75">
+            <span className="hidden text-[9px] tracking-[0.3em] text-gold/75 lg:block">
               {business.subtitle}
             </span>
-            <span className="block text-[9px] tracking-[0.3em] text-gold/75">
-              Proprietor: Talamadla Rajamouli
+            <span className="hidden text-[9px] tracking-[0.2em] text-gold/75 lg:block">
+              Proprietor: {business.proprietor}
             </span>
           </span>
         </a>
@@ -55,6 +55,16 @@ export function Header() {
         >
           {open ? <X /> : <Menu />}
         </button>
+      </div>
+      <div className="border-t border-white/8 lg:hidden">
+        <div className="page-shell flex h-[50px] items-center justify-between gap-3">
+          <a href="#home" className="truncate text-[11px] tracking-wide text-ivory/70">
+            Proprietor: <span className="font-medium text-gold">{business.proprietor}</span>
+          </a>
+          <a className="btn-gold min-h-9 shrink-0 px-4 py-2 text-[10px]" href={phoneHref} aria-label={`Call ${business.proprietor}`}>
+            <Phone size={14} /> Call
+          </a>
+        </div>
       </div>
       <AnimatePresence>
         {open && (
