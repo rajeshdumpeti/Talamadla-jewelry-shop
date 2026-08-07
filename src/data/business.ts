@@ -4,7 +4,7 @@ export const business = {
   tagline: "Purity in Every Ornament, Trust in Every Bond.",
   proprietor: "Talamadla Rajamouli",
   whatsappGreetingName: "Rajamouli",
-  ownerPhone: "+91XXXXXXXXXX",
+  ownerPhone: "+18176730107",
   whatsappNumber: "91XXXXXXXXXX",
   googleMapsUrl: "https://maps.google.com/?q=Kamareddy+Telangana+503111",
   address:
