@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { business, phoneHref } from "../../data/business";
+import { business } from "../../data/business";
 const links = [
   ["Home", "#home"],
   ["Collections", "#collections"],
@@ -29,7 +29,10 @@ export function Header() {
               {business.subtitle}
             </span>
             <span className="mt-1 block truncate text-[8px] tracking-wide text-ivory/55 sm:text-[9px]">
-              Proprietor: <strong className="font-semibold text-gold">{business.proprietor}</strong>
+              Proprietor:{" "}
+              <strong className="font-semibold text-gold">
+                {business.proprietor}
+              </strong>
             </span>
           </span>
         </a>
@@ -43,13 +46,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn-gold hidden lg:inline-flex" href={phoneHref}>
-          <Phone size={16} /> Call Now
-        </a>
-        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
-          <a className="btn-gold header-call-small" href={phoneHref} aria-label={`Call ${business.proprietor}`}>
-            <Phone size={13} /> Call
-          </a>
+        <div className="flex shrink-0 items-center lg:hidden">
           <button
             className="focus-ring grid size-9 place-items-center rounded-full border border-gold/25 text-gold"
             onClick={() => setOpen(!open)}

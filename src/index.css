@@ -38,7 +38,6 @@ header { --color-ink: #211417; --color-ivory: #fff8e9; box-shadow: 0 8px 30px rg
 #home .hero-outline:hover { border-color: rgba(201,162,82,.75); background: rgba(255,255,255,.11); }
 .btn-gold, .btn-outline { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .65rem; border-radius: 999px; padding: .8rem 1.4rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; transition: transform .25s, color .25s, background .25s, border-color .25s, box-shadow .25s; }
 .btn-gold { border: 1px solid var(--color-gold); background: linear-gradient(110deg, #9f702c, #d8ba70 50%, #a97730); color: #1c1315; box-shadow: 0 8px 28px rgba(184,137,57,.16); }
-.header-call-small { min-height: 2.1rem; padding: .42rem .68rem; font-size: .58rem; letter-spacing: .08em; }
 .btn-outline { border: 1px solid rgba(173,123,39,.45); background: rgba(255,255,255,.55); color: #7b2732; }
 .btn-gold:hover, .btn-outline:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(123,39,50,.14); }
 .btn-outline:hover { border-color: var(--color-gold); background: rgba(201,162,82,.08); }
