@@ -17,9 +17,10 @@ export type CatalogueItem = {
   imagePosition?: string
 }
 
-const gold = '/images/catalogue/gold-collection.png'
-const silver = '/images/catalogue/silver-collection.png'
-const hero = '/images/hero/hero-jewellery.png'
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
+const gold = assetUrl('images/catalogue/gold-collection.png')
+const silver = assetUrl('images/catalogue/silver-collection.png')
+const hero = assetUrl('images/hero/hero-jewellery.png')
 
 export const catalogue: CatalogueItem[] = [
   { id: 'rajamouli-bridal-haaram', name: 'Rajamouli Bridal Haaram', category: 'Bridal Jewellery', audience: 'Women', image: hero, alt: 'Ornate gold bridal necklace and jhumka earrings', description: 'A grand, layered look for milestone celebrations.', imagePosition: '70% center' },

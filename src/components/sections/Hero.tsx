@@ -3,8 +3,9 @@ import { motion, useReducedMotion } from 'motion/react'
 import { business, phoneHref } from '../../data/business'
 export function Hero() {
   const reduced = useReducedMotion()
+  const heroImageUrl = `${import.meta.env.BASE_URL}images/hero/hero-jewellery.png`
   return <section id="home" className="relative min-h-[670px] overflow-hidden pt-[74px] md:min-h-[760px]">
-    <div className="absolute inset-0 bg-[url('/images/hero/hero-jewellery.png')] bg-cover bg-[72%_center] opacity-80 md:bg-center" role="img" aria-label="Temple-inspired gold necklace and earrings arranged on burgundy silk" />
+    <div style={{ backgroundImage: `url(${heroImageUrl})` }} className="absolute inset-0 bg-cover bg-[72%_center] opacity-80 md:bg-center" role="img" aria-label="Temple-inspired gold necklace and earrings arranged on burgundy silk" />
     <div className="absolute inset-0 bg-[linear-gradient(90deg,#1b1114_2%,rgba(27,17,20,.97)_33%,rgba(27,17,20,.72)_57%,rgba(27,17,20,.1)_88%),linear-gradient(0deg,#1b1114_0%,transparent_32%)]" />
     <motion.div aria-hidden="true" animate={reduced ? undefined : { x: ['-10%', '22%', '-10%'], opacity: [.08, .18, .08] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -top-1/3 left-1/3 h-[1000px] w-[280px] rotate-[20deg] bg-gradient-to-b from-transparent via-gold/25 to-transparent blur-3xl" />
     <motion.div aria-hidden="true" animate={reduced ? undefined : { rotate: [0, 5, 0], scale: [1, 1.04, 1] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} className="absolute right-[12%] top-[25%] hidden size-[320px] rounded-full border border-gold/20 md:block">
