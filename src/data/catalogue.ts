@@ -1,7 +1,6 @@
 export const categories = ['All', 'Bridal Jewellery', 'Necklace Sets', 'Earrings', 'Bangles & Bracelets', 'Rings', 'Temple Jewellery', 'Kids Jewellery', 'Silver Collection', 'Custom Jewellery Designs'] as const
 export type Category = (typeof categories)[number]
 export type DesignCategory = Exclude<Category, 'All'>
-
 export const audiences = ['All', 'Women', 'Men', 'Kids', 'Pair'] as const
 export type Audience = (typeof audiences)[number]
 export type DesignAudience = Exclude<Audience, 'All'>
@@ -18,9 +17,10 @@ export type CatalogueItem = {
 }
 
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
-const gold = assetUrl('images/catalogue/gold-collection.png')
-const silver = assetUrl('images/catalogue/silver-collection.png')
-const hero = assetUrl('images/hero/hero-jewellery.png')
+const gold = assetUrl('images/catalogue/gold-collection.webp')
+const silver = assetUrl('images/catalogue/silver-collection.webp')
+const hero = assetUrl('images/hero/hero-jewellery.webp')
+export const heroImage = hero
 
 export const catalogue: CatalogueItem[] = [
   { id: 'rajamouli-bridal-haaram', name: 'Rajamouli Bridal Haaram', category: 'Bridal Jewellery', audience: 'Women', image: hero, alt: 'Ornate gold bridal necklace and jhumka earrings', description: 'A grand, layered look for milestone celebrations.', imagePosition: '70% center' },
@@ -47,10 +47,21 @@ export const catalogue: CatalogueItem[] = [
   { id: 'his-and-hers-bracelet-pair', name: 'His & Hers Bracelet Pair', category: 'Bangles & Bracelets', audience: 'Pair', image: gold, alt: 'Coordinated gold bracelet designs for a couple', description: 'Complementary bracelet ideas designed as a pair.', imagePosition: '18% 60%' },
 ]
 
-const descriptions = ['Statement pieces for treasured celebrations.', 'Complete sets with an elegant traditional rhythm.', 'From delicate drops to expressive jhumkas.', 'Beautiful forms for every festive stack.', 'Small details made to hold attention.', 'Sacred motifs shaped in a heritage style.', 'Delightful details for younger family members.', 'Classic silver with polished and oxidised finishes.', 'Share a reference and begin a personal conversation.']
+export const collectionBlurbs: Record<string, string> = {
+  'Bridal Jewellery': 'Statement pieces for treasured celebrations.',
+  'Necklace Sets': 'Complete sets with an elegant traditional rhythm.',
+  Earrings: 'From delicate drops to expressive jhumkas.',
+  'Bangles & Bracelets': 'Beautiful forms for every festive stack.',
+  Rings: 'Small details made to hold attention.',
+  'Temple Jewellery': 'Sacred motifs shaped in a heritage style.',
+  'Kids Jewellery': 'Delightful details for younger family members.',
+  'Silver Collection': 'Classic silver with polished and oxidised finishes.',
+  'Custom Jewellery Designs': 'Share a reference and begin a personal conversation.',
+}
 
 export const collectionCards = categories.slice(1).map((title, index) => ({
-  title,
-  description: descriptions[index],
+  title: title as DesignCategory,
+  description: collectionBlurbs[title],
   image: title === 'Silver Collection' || title === 'Kids Jewellery' ? silver : index % 2 ? hero : gold,
+  position: catalogue.find(i => i.category === title)?.imagePosition,
 }))

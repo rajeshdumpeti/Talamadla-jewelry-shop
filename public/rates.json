@@ -1,0 +1,7 @@
+{
+  "_help": "Update this file each morning. Rates are per gram in rupees. Leave a value as null to hide it. 'updated' is a date like 2026-12-05.",
+  "updated": null,
+  "gold24": null,
+  "gold22": null,
+  "silver": null
+}

@@ -1,8 +1,32 @@
-import { ArrowUpRight } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
-import { collectionCards } from '../../data/catalogue'
-import { SectionHeading } from '../ui/SectionHeading'
-export function Collections({ onSelect }: { onSelect: (category: string) => void }) {
-  const reduced = useReducedMotion(); const select = (title: string) => { onSelect(title); requestAnimationFrame(() => document.querySelector('#catalogue')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })) }
-  return <section id="collections" className="section-pad"><div className="page-shell"><SectionHeading eyebrow="Explore the house" title="Shop by Collection" body="From bridal grandeur to delicate everyday details, discover designs for every meaningful moment." /><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{collectionCards.map((card, i) => <motion.article key={card.title} initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={reduced ? undefined : { opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 5) * .06 }} viewport={{ once: true, amount: .18 }} className={`collection-card group ${i === 0 || i === 8 ? 'sm:col-span-2 lg:col-span-1' : ''}`}><img src={card.image} alt={`${card.title} design collection`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-6"><p className="font-serif text-2xl text-ivory">{card.title}</p><p className="mt-2 max-w-xs text-sm text-ivory/60">{card.description}</p><button onClick={() => select(card.title)} className="focus-ring mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-gold">View Designs <ArrowUpRight size={15} /></button></div></motion.article>)}</div></div></section>
+import { ArrowRight } from 'lucide-react'
+import { collectionCards, type Category } from '../../data/catalogue'
+import { useI18n } from '../../i18n'
+import { SectionHead } from '../ui/SectionHead'
+
+export function Collections({ onSelect }: { onSelect: (c: Category) => void }) {
+  const { t, label, lang } = useI18n()
+  const pick = (c: Category) => {
+    onSelect(c)
+    requestAnimationFrame(() => document.getElementById('catalogue')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
+  }
+  return (
+    <section id="collections" className="band" aria-labelledby="collections-title">
+      <div className="shell"><SectionHead id="collections-title" title={t('collectionsTitle')} body={t('collectionsBody')} /></div>
+      <ul className="scrollbar-none mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:px-[max(1rem,calc((100vw-1200px)/2))]" style={{ scrollPaddingInline: '1rem' }}>
+        {collectionCards.map(card => (
+          <li key={card.title} className="w-[62vw] max-w-[270px] flex-none snap-start sm:w-[250px]">
+            <button onClick={() => pick(card.title)} className="group block w-full cursor-pointer text-left" aria-label={`${label(card.title)}. ${t('viewDesigns')}`}>
+              <div className="arch relative aspect-[3/4] overflow-hidden bg-wine ring-1 ring-gold/30 transition group-hover:ring-gold-hi">
+                <img src={card.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" style={{ objectPosition: card.position }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-velvet-deep/80 via-transparent to-transparent" />
+              </div>
+              <p className="mt-4 font-serif text-xl">{label(card.title)}</p>
+              {lang === 'en' && <p className="mt-1 text-sm leading-6 text-pearl/60">{card.description}</p>}
+              <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-gold-hi">{t('viewDesigns')}<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 }

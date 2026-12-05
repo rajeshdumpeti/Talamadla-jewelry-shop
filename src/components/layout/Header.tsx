@@ -1,87 +1,50 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
-import { business } from "../../data/business";
-const links = [
-  ["Home", "#home"],
-  ["Collections", "#collections"],
-  ["About", "#about"],
-  ["Visit Us", "#visit"],
-  ["Contact", "#contact"],
-];
+import { useState } from 'react'
+import { Bookmark, Menu, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { business } from '../../data/business'
+import { useI18n } from '../../i18n'
+import { useEnquiryList } from '../../state/enquiryList'
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false)
+  const { t, lang, setLang } = useI18n()
+  const list = useEnquiryList()
+  const links = [
+    [t('navCollections'), '#collections'], [t('navCatalogue'), '#catalogue'], [t('navEstimate'), '#estimate'], [t('navAbout'), '#about'], [t('navVisit'), '#visit'], [t('navContact'), '#contact'],
+  ] as const
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/15 bg-ink/85 backdrop-blur-xl">
-      <div className="page-shell flex h-[86px] items-center justify-between gap-2 lg:h-[74px] lg:gap-5">
-        <a
-          href="#home"
-          className="group flex min-w-0 flex-1 items-center gap-3 lg:flex-none"
-          aria-label={`${business.name} home`}
-        >
-          <span className="monogram hidden lg:grid">T</span>
-          <span className="min-w-0">
-            <span className="block truncate font-serif text-[13px] tracking-wide text-ivory min-[390px]:text-[15px] sm:text-lg">
-              {business.name}
-            </span>
-            <span className="block text-[8px] tracking-[0.24em] text-gold/75 sm:text-[9px] sm:tracking-[0.3em]">
-              {business.subtitle}
-            </span>
-            <span className="mt-1 block truncate text-[8px] tracking-wide text-ivory/55 sm:text-[9px]">
-              Proprietor:{" "}
-              <strong className="font-semibold text-gold">
-                {business.proprietor}
-              </strong>
-            </span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
+      <div className="shell flex h-[72px] items-center justify-between gap-3">
+        <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
+          <span aria-hidden className="grid size-11 flex-none place-items-center rounded-full border border-gold/60 font-serif text-2xl italic text-gold-hi">T</span>
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-serif text-[15px] sm:text-lg">{business.name}</span>
+            <span className="block truncate text-xs text-gold">{business.subtitle}</span>
           </span>
         </a>
-        <nav
-          className="hidden items-center gap-7 lg:flex"
-          aria-label="Primary navigation"
-        >
-          {links.map(([label, href]) => (
-            <a key={href} className="nav-link" href={href}>
-              {label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
+          {links.map(([label, href]) => <a key={href} href={href} className="py-2 text-sm text-pearl/75 transition hover:text-gold-hi">{label}</a>)}
         </nav>
-        <div className="flex shrink-0 items-center lg:hidden">
-          <button
-            className="focus-ring grid size-9 place-items-center rounded-full border border-gold/25 text-gold"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-          >
-            {open ? <X size={18} /> : <Menu size={19} />}
+        <div className="flex flex-none items-center gap-2">
+          <button onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label={t('langAria')} className="min-h-10 rounded-full border border-gold/40 px-3.5 text-sm text-gold-hi transition hover:bg-gold hover:text-velvet">{t('lang')}</button>
+          <button onClick={() => list.setOpen(true)} aria-label={t('listOpen')} className="relative grid size-10 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
+            <Bookmark size={18} />
+            {list.ids.length > 0 && <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-gold-hi px-1 text-[11px] font-bold text-velvet">{list.ids.length}</span>}
+          </button>
+          <button className="grid size-10 place-items-center rounded-full border border-gold/40 text-gold-hi xl:hidden" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('menuClose') : t('menuOpen')}>
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.nav
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-gold/10 bg-ink lg:hidden"
-          >
-            <div className="page-shell flex flex-col py-4">
-              {links.map(([label, href]) => (
-                <a
-                  key={href}
-                  className="border-b border-white/5 py-4 text-sm tracking-wide text-ivory/75"
-                  href={href}
-                  onClick={() => setOpen(false)}
-                >
-                  {label}
-                </a>
-              ))}
+          <motion.nav id="mobile-menu" aria-label="Mobile" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-gold/15 bg-velvet-deep xl:hidden">
+            <div className="shell flex flex-col py-2">
+              {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} className="border-b border-pearl/10 py-4 text-base text-pearl/85">{label}</a>)}
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
     </header>
-  );
+  )
 }

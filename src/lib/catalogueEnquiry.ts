@@ -1,24 +1,20 @@
-import { business } from '../data/business'
+import { business, hello, whatsappHref } from '../data/business'
 import type { CatalogueItem } from '../data/catalogue'
 
 type EnquiryDesign = Pick<CatalogueItem, 'id' | 'name'>
 
-export function createDesignAnchorId(design: Pick<EnquiryDesign, 'id'>) {
-  return `design-${design.id}`
+export const createDesignAnchorId = (design: Pick<EnquiryDesign, 'id'>) => `design-${design.id}`
+
+export function createDesignUrl(design: EnquiryDesign) {
+  return `${business.siteUrl}#${createDesignAnchorId(design)}`
 }
 
-export function createDesignUrl(design: EnquiryDesign, pageUrl?: string) {
-  const currentPage = pageUrl ?? (typeof window !== 'undefined' ? window.location.href : 'http://localhost:5173/')
-  const designUrl = new URL(currentPage)
-  designUrl.hash = createDesignAnchorId(design)
-  return designUrl.toString()
+export function createWhatsAppEnquiryUrl(design: EnquiryDesign) {
+  return whatsappHref(`${hello},\n\nI’m interested in this design:\n*${design.name}*\n\nCould you please share the price and availability?\n\nView the design:\n${createDesignUrl(design)}\n\nThank you!`)
 }
 
-export function createWhatsAppEnquiryMessage(design: EnquiryDesign, pageUrl?: string) {
-  return `Hello ${business.whatsappGreetingName},\n\nI’m interested in this design:\n*${design.name}*\n\nCould you please share the price and availability?\n\nView the design:\n${createDesignUrl(design, pageUrl)}\n\nThank you!`
-}
-
-export function createWhatsAppEnquiryUrl(design: EnquiryDesign, pageUrl?: string) {
-  const message = createWhatsAppEnquiryMessage(design, pageUrl)
-  return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`
+export function createListEnquiryUrl(designs: EnquiryDesign[], note?: string) {
+  const lines = designs.map((d, i) => `${i + 1}. *${d.name}*\n${createDesignUrl(d)}`).join('\n\n')
+  const extra = note?.trim() ? `\n\nNote: ${note.trim()}` : ''
+  return whatsappHref(`${hello},\n\nI’m interested in these designs:\n\n${lines}${extra}\n\nCould you please share the price and availability?\n\nThank you!`)
 }

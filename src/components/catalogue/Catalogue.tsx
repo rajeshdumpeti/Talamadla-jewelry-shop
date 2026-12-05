@@ -1,86 +1,95 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Expand, MessageCircle } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { Bookmark, BookmarkCheck, Expand, MessageCircle } from 'lucide-react'
 import { audiences, catalogue, categories, type Audience, type CatalogueItem, type Category } from '../../data/catalogue'
 import { cn } from '../../lib/utils'
 import { createDesignAnchorId, createWhatsAppEnquiryUrl } from '../../lib/catalogueEnquiry'
-import { SectionHeading } from '../ui/SectionHeading'
+import { useI18n } from '../../i18n'
+import { useEnquiryList } from '../../state/enquiryList'
+import { SectionHead } from '../ui/SectionHead'
 import { DesignViewer } from './DesignViewer'
 
-export function Catalogue({ active, onSelect }: { active: Category; onSelect: (category: Category) => void }) {
-  const reduced = useReducedMotion()
-  const [selectedItem, setSelectedItem] = useState<CatalogueItem | null>(null)
+export function Catalogue({ active, onSelect }: { active: Category; onSelect: (c: Category) => void }) {
+  const { t, label } = useI18n()
+  const list = useEnquiryList()
+  const [selected, setSelected] = useState<CatalogueItem | null>(null)
   const [audience, setAudience] = useState<Audience>('All')
-  const items = useMemo(() => catalogue.filter(item => (active === 'All' || item.category === active) && (audience === 'All' || item.audience === audience)), [active, audience])
 
-  const selectAudience = (nextAudience: Audience) => {
-    setAudience(nextAudience)
-    if (nextAudience !== 'All' && active !== 'All' && !catalogue.some(item => item.audience === nextAudience && item.category === active)) onSelect('All')
+  const items = useMemo(() => catalogue.filter(i => (active === 'All' || i.category === active) && (audience === 'All' || i.audience === audience)), [active, audience])
+  const categoryAvailable = (c: Category) => c === 'All' || audience === 'All' || catalogue.some(i => i.audience === audience && i.category === c)
+  const pickAudience = (a: Audience) => {
+    setAudience(a)
+    if (a !== 'All' && active !== 'All' && !catalogue.some(i => i.audience === a && i.category === active)) onSelect('All')
   }
 
-  const categoryAvailable = (category: Category) => category === 'All' || audience === 'All' || catalogue.some(item => item.audience === audience && item.category === category)
-
   useEffect(() => {
-    let scrollTimer: number | undefined
-    let highlightTimer: number | undefined
-
-    const revealLinkedDesign = () => {
-      const anchorId = decodeURIComponent(window.location.hash.slice(1))
-      if (!anchorId.startsWith('design-')) return
-
+    let t1: number | undefined
+    let t2: number | undefined
+    const reveal = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      if (!id.startsWith('design-')) return
       setAudience('All')
       onSelect('All')
-      scrollTimer = window.setTimeout(() => {
-        const card = document.getElementById(anchorId)
+      t1 = window.setTimeout(() => {
+        const card = document.getElementById(id)
         if (!card) return
-        card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })
-        card.classList.add('design-deep-link-highlight')
-        highlightTimer = window.setTimeout(() => card.classList.remove('design-deep-link-highlight'), 2800)
-      }, 0)
+        card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+        card.classList.add('deep-link-highlight')
+        t2 = window.setTimeout(() => card.classList.remove('deep-link-highlight'), 2600)
+      }, 60)
     }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => { window.removeEventListener('hashchange', reveal); window.clearTimeout(t1); window.clearTimeout(t2) }
+  }, [onSelect])
 
-    revealLinkedDesign()
-    window.addEventListener('hashchange', revealLinkedDesign)
-    return () => {
-      window.removeEventListener('hashchange', revealLinkedDesign)
-      if (scrollTimer) window.clearTimeout(scrollTimer)
-      if (highlightTimer) window.clearTimeout(highlightTimer)
-    }
-  }, [onSelect, reduced])
-
-  return <>
-    <section id="catalogue" className="section-pad bg-[#0f0c0c]">
-      <div className="page-shell">
-        <SectionHeading eyebrow="The design room" title="Jewellery Catalogue" body="Browse our design inspirations, open a closer view, then enquire directly for current price and availability." />
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-gold/15 bg-white/[.04] p-3 sm:flex sm:items-center sm:gap-4 sm:rounded-full sm:p-2">
-          <p className="shrink-0 px-3 pb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-gold/70 sm:pb-0">Browse for</p>
-          <div className="scrollbar-none flex gap-1 overflow-x-auto" role="group" aria-label="Browse designs by wearer">
-            {audiences.map(option => <button key={option} aria-pressed={audience === option} onClick={() => selectAudience(option)} className={cn('focus-ring min-h-10 shrink-0 rounded-full px-4 text-xs font-medium transition', audience === option ? 'bg-[#f8f0e2] text-[#26191d] shadow-sm' : 'text-ivory/55 hover:bg-white/[.07] hover:text-ivory')}>{option === 'All' ? 'Everyone' : option}</button>)}
+  return (
+    <section id="catalogue" className="band bg-velvet-deep" aria-labelledby="catalogue-title">
+      <div className="shell">
+        <SectionHead id="catalogue-title" title={t('catalogueTitle')} body={t('catalogueBody')} />
+        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <span className="text-sm text-pearl/60">{t('browseFor')}</span>
+          <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label={t('browseFor')}>
+            {audiences.map(a => <button key={a} className="chip" aria-pressed={audience === a} onClick={() => pickAudience(a)}>{a === 'All' ? t('everyone') : label(a)}</button>)}
           </div>
         </div>
-        <div className="scrollbar-none -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-3 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist" aria-label="Catalogue categories">
-          {categories.map(category => {
-            const available = categoryAvailable(category)
-            return <button key={category} role="tab" aria-selected={active === category} disabled={!available} onClick={() => onSelect(category)} className={cn('focus-ring shrink-0 rounded-full border px-4 py-2.5 text-xs transition', active === category ? 'border-gold bg-gold text-ink' : 'border-gold/20 text-ivory/60 hover:border-gold/50 hover:text-ivory', !available && 'opacity-25')}>{category}</button>
-          })}
+        <div className="scrollbar-none -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label={t('catalogueTitle')}>
+          {categories.map(c => <button key={c} role="tab" className="chip" aria-selected={active === c} disabled={!categoryAvailable(c)} onClick={() => onSelect(c)}>{label(c)}</button>)}
         </div>
-        <p className="mt-1 text-center text-[10px] uppercase tracking-[.18em] text-ivory/35">Showing {items.length} {items.length === 1 ? 'design' : 'designs'}{audience !== 'All' ? ` for ${audience}` : ''}</p>
-        <motion.div layout className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-          {items.map((item, index) => <motion.article id={createDesignAnchorId(item)} layout key={item.id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={reduced ? undefined : { opacity: 1, y: 0 }} transition={{ delay: Math.min(index, 7) * .045 }} viewport={{ once: true, amount: .12 }} className="group overflow-hidden rounded-xl border border-gold/12 bg-panel">
-            <button onClick={() => setSelectedItem(item)} className="relative block aspect-[4/5] w-full overflow-hidden bg-wine/20 text-left" aria-label={`Open larger view of ${item.name}`}>
-              <img src={item.image} alt={item.alt} loading="lazy" style={{ objectPosition: item.imagePosition }} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]" />
-              <span className="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-center gap-2 rounded-full border border-white/20 bg-[#171013]/75 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[.14em] text-white opacity-0 shadow-lg backdrop-blur-md transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:inset-x-auto sm:bottom-4 sm:right-4"><Expand size={14} /> View design</span>
-            </button>
-            <div className="p-3.5 sm:p-5">
-              <p className="text-[9px] uppercase tracking-[.2em] text-gold/70 sm:text-[10px]">{item.category} <span className="px-1 text-ivory/20">•</span> {item.audience}</p>
-              <h3 className="mt-2 font-serif text-lg leading-tight text-ivory sm:text-xl">{item.name}</h3>
-              <p className="mt-2 hidden text-sm leading-6 text-ivory/50 sm:block">{item.description}</p>
-              <a href={createWhatsAppEnquiryUrl(item)} aria-label={`Enquire about ${item.name} on WhatsApp`} target="_blank" rel="noopener noreferrer" className="focus-ring mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-gold/30 px-2 text-[10px] font-semibold uppercase tracking-[.1em] text-gold transition hover:bg-gold hover:text-ink sm:text-xs"><MessageCircle size={15} /> <span className="hidden min-[360px]:inline">Enquire on </span>WhatsApp</a>
-            </div>
-          </motion.article>)}
-        </motion.div>
+        <p className="mt-4 text-sm text-pearl/55" aria-live="polite">{t('showing')} {items.length} {items.length === 1 ? t('design') : t('designs')}{audience !== 'All' ? ` ${t('for')} ${label(audience)}` : ''}</p>
+
+        {items.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-gold/25 p-10 text-center">
+            <p className="text-pearl/70">{t('noResults')}</p>
+            <button className="btn btn-line-gold mt-5" onClick={() => { setAudience('All'); onSelect('All') }}>{t('resetFilters')}</button>
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
+            {items.map(item => {
+              const saved = list.has(item.id)
+              return (
+                <article id={createDesignAnchorId(item)} key={item.id} className="group scroll-mt-28">
+                  <div className="relative">
+                    <button onClick={() => setSelected(item)} className="arch relative block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-wine ring-1 ring-gold/25 transition group-hover:ring-gold-hi" aria-label={`${t('viewLarge')}: ${item.name}`}>
+                      <img src={item.image} alt={item.alt} loading="lazy" decoding="async" style={{ objectPosition: item.imagePosition }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                      <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-velvet-deep/80 px-3 py-1.5 text-xs opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100"><Expand size={13} />{t('viewLarge')}</span>
+                    </button>
+                    <button onClick={() => list.toggle(item.id)} aria-pressed={saved} aria-label={`${saved ? t('savedAria') : t('saveAria')}: ${item.name}`} className={cn('absolute right-2 top-[14%] grid size-10 cursor-pointer place-items-center rounded-full border backdrop-blur transition', saved ? 'border-gold-hi bg-gold-hi text-velvet' : 'border-pearl/40 bg-velvet-deep/60 text-pearl hover:border-gold-hi hover:text-gold-hi')}>
+                      {saved ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
+                    </button>
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-xs text-gold">{label(item.category)} · {label(item.audience)}</p>
+                    <h3 className="mt-1.5 text-xl leading-snug">{item.name}</h3>
+                    <p className="mt-2 hidden text-sm leading-6 text-pearl/60 sm:block">{item.description}</p>
+                    <a href={createWhatsAppEnquiryUrl(item)} target="_blank" rel="noopener noreferrer" aria-label={`${t('enquireWa')}: ${item.name}`} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold/45 px-3 text-sm font-semibold text-gold-hi transition hover:bg-gold hover:text-velvet"><MessageCircle size={16} />{t('enquireWa')}</a>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
       </div>
+      <DesignViewer item={selected} onClose={() => setSelected(null)} />
     </section>
-    <DesignViewer item={selectedItem} onClose={() => setSelectedItem(null)} />
-  </>
+  )
 }

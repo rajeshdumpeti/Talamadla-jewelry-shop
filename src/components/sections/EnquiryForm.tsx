@@ -1,0 +1,56 @@
+import { useState, type FormEvent } from 'react'
+import { MessageCircle } from 'lucide-react'
+import { hello, whatsappHref } from '../../data/business'
+import { useI18n } from '../../i18n'
+
+export function EnquiryForm() {
+  const { t } = useI18n()
+  const whatOptions = t('formWhatOptions') as readonly string[]
+  const occasionOptions = t('formOccasionOptions') as readonly string[]
+  const [name, setName] = useState('')
+  const [what, setWhat] = useState(0)
+  const [occasion, setOccasion] = useState(0)
+  const [budget, setBudget] = useState('')
+  const [needBy, setNeedBy] = useState('')
+  const [details, setDetails] = useState('')
+  const [error, setError] = useState(false)
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    if (!name.trim()) return setError(true)
+    setError(false)
+    // The message is sent in English so the shop receives a consistent format.
+    const enWhat = ['Necklace or haaram', 'Earrings', 'Bangles or kada', 'Ring', 'Full bridal set', 'Something else'][what]
+    const enOcc = ['Wedding', 'Engagement', 'Festival', 'Birth or naming ceremony', 'Gift', 'Everyday wear'][occasion]
+    const lines = [`${hello},`, '', `My name is ${name.trim()}. I would like to enquire about a custom piece.`, '', `Looking for: ${enWhat}`, `Occasion: ${enOcc}`]
+    if (budget.trim()) lines.push(`Budget: ${budget.trim()}`)
+    if (needBy) lines.push(`Needed by: ${needBy}`)
+    if (details.trim()) lines.push('', `Details: ${details.trim()}`)
+    lines.push('', 'I will share a reference photo here. Thank you!')
+    window.open(whatsappHref(lines.join('\n')), '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <section id="enquire" className="band bg-wine/60" aria-labelledby="enquire-title">
+      <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 id="enquire-title" className="text-4xl sm:text-5xl">{t('formTitle')}</h2>
+          <p className="mt-5 max-w-md text-lg leading-8 text-pearl/75">{t('formBody')}</p>
+        </div>
+        <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="f-name" className="text-sm">{t('formName')}</label>
+            <input id="f-name" value={name} onChange={e => setName(e.target.value)} autoComplete="name" required aria-invalid={error} aria-describedby={error ? 'f-name-err' : undefined} className="field mt-2" />
+            {error && <p id="f-name-err" role="alert" className="mt-1.5 text-sm text-gold-hi">{t('formRequired')}</p>}
+          </div>
+          <div><label htmlFor="f-what" className="text-sm">{t('formWhat')}</label><select id="f-what" value={what} onChange={e => setWhat(Number(e.target.value))} className="field mt-2">{whatOptions.map((o, i) => <option key={o} value={i} className="text-velvet">{o}</option>)}</select></div>
+          <div><label htmlFor="f-occ" className="text-sm">{t('formOccasion')}</label><select id="f-occ" value={occasion} onChange={e => setOccasion(Number(e.target.value))} className="field mt-2">{occasionOptions.map((o, i) => <option key={o} value={i} className="text-velvet">{o}</option>)}</select></div>
+          <div><label htmlFor="f-budget" className="text-sm">{t('formBudget')}</label><input id="f-budget" value={budget} onChange={e => setBudget(e.target.value)} className="field mt-2" /></div>
+          <div><label htmlFor="f-date" className="text-sm">{t('formNeedBy')}</label><input id="f-date" type="date" value={needBy} onChange={e => setNeedBy(e.target.value)} className="field mt-2 [color-scheme:dark]" /></div>
+          <div className="sm:col-span-2"><label htmlFor="f-details" className="text-sm">{t('formDetails')}</label><textarea id="f-details" rows={3} value={details} onChange={e => setDetails(e.target.value)} maxLength={500} className="field mt-2" /></div>
+          <div className="sm:col-span-2"><button type="submit" className="btn btn-gold w-full sm:w-auto"><MessageCircle size={18} />{t('formSend')}</button></div>
+        </form>
+      </div>
+    </section>
+  )
+}
