@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { MessageCircle } from 'lucide-react'
-import { hello, whatsappHref } from '../../data/business'
+import { CalendarClock, MessageCircle } from 'lucide-react'
+import { bookVisitWhatsappHref, hello, whatsappHref } from '../../data/business'
 import { useI18n } from '../../i18n'
 
 export function EnquiryForm() {
@@ -36,6 +36,10 @@ export function EnquiryForm() {
         <div>
           <h2 id="enquire-title" className="text-4xl sm:text-5xl">{t('formTitle')}</h2>
           <p className="mt-5 max-w-md text-lg leading-8 text-pearl/75">{t('formBody')}</p>
+          <div className="mt-8 max-w-md border-t border-pearl/15 pt-6">
+            <p className="text-sm leading-6 text-pearl/70">{t('bookVisitNote')}</p>
+            <a className="btn btn-line-gold mt-4" href={bookVisitWhatsappHref} target="_blank" rel="noopener noreferrer"><CalendarClock size={17} />{t('bookVisit')}</a>
+          </div>
         </div>
         <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">

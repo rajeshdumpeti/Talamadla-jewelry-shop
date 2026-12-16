@@ -15,7 +15,7 @@ export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }
     [t('navCollections'), '#collections'], [t('navCatalogue'), '#catalogue'], [t('navEstimate'), '#estimate'], [t('navAbout'), '#about'], [t('navVisit'), '#visit'], [t('navContact'), '#contact'],
   ] as const
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-[var(--strip-h,0px)] z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
       <div className="shell flex h-[72px] items-center justify-between gap-3">
         <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
           <img src="/logo-mark.png" alt="" width={44} height={44} className="size-11 flex-none rounded-full" />

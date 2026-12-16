@@ -1,5 +1,5 @@
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
-import { business, generalWhatsappHref, phoneHref } from '../../data/business'
+import { CalendarClock, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { bookVisitWhatsappHref, business, generalWhatsappHref, phoneHref } from '../../data/business'
 import { useI18n } from '../../i18n'
 
 export function Footer() {
@@ -18,6 +18,7 @@ export function Footer() {
             <a className="btn btn-gold" href={phoneHref}><Phone size={17} />{t('callNow')}</a>
             <a className="btn btn-line" href={generalWhatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />{t('whatsappUs')}</a>
           </div>
+          <a className="btn btn-line-gold mt-3 w-full sm:w-auto" href={bookVisitWhatsappHref} target="_blank" rel="noopener noreferrer"><CalendarClock size={17} />{t('bookVisit')}</a>
         </div>
         <div>
           <p className="font-serif text-lg text-gold-hi">{t('footerLinks')}</p>

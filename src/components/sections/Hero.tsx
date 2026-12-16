@@ -8,7 +8,7 @@ export function Hero() {
   const { t } = useI18n()
   const reduced = useReducedMotion()
   return (
-    <section id="home" className="relative overflow-hidden pt-[72px]">
+    <section id="home" className="relative overflow-hidden pt-[calc(72px+var(--strip-h,0px))]">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-10 size-[640px] rounded-full bg-wine-soft/60 blur-3xl" />
       <div className="shell relative grid items-center gap-10 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-14 md:py-20">
         <div className="order-2 md:order-1">

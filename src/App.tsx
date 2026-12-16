@@ -3,6 +3,7 @@ import type { Category } from './data/catalogue'
 import { EMPTY_FILTER, filterToHash, hashToFilter, type CatalogueFilter, type Target } from './lib/search'
 import { scrollToId } from './lib/nav'
 import { useI18n } from './i18n'
+import { RateStrip } from './components/layout/RateStrip'
 import { Header } from './components/layout/Header'
 import { MobileBar } from './components/layout/MobileBar'
 import { Footer } from './components/layout/Footer'
@@ -46,6 +47,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="fixed left-4 top-[-5rem] z-[100] rounded bg-gold px-4 py-3 text-velvet transition-[top] focus:top-4">{t('skip')}</a>
+      <RateStrip />
       <Header onSearchApply={applyTarget} />
       <main id="main">
         <Hero />
