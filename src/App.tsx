@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { Category } from './data/catalogue'
+import { EMPTY_FILTER, filterToHash, hashToFilter, type CatalogueFilter, type Target } from './lib/search'
+import { scrollToId } from './lib/nav'
 import { useI18n } from './i18n'
 import { Header } from './components/layout/Header'
 import { MobileBar } from './components/layout/MobileBar'
@@ -15,16 +17,39 @@ import { Faq } from './components/sections/Faq'
 import { EnquiryDrawer } from './components/enquiry/EnquiryDrawer'
 
 export default function App() {
-  const [category, setCategory] = useState<Category>('All')
+  const [filter, setFilter] = useState<CatalogueFilter>(EMPTY_FILTER)
   const { t } = useI18n()
+
+  /** Single place that changes the catalogue filter, keeps the URL hash in step, and optionally scrolls to it. */
+  const commit = useCallback((next: CatalogueFilter, scroll: boolean) => {
+    setFilter(next)
+    const hash = filterToHash(next)
+    if (next.category || next.occasion || next.query) history.replaceState(null, '', hash)
+    else if (location.hash.startsWith('#catalogue?')) history.replaceState(null, '', '#catalogue')
+    if (scroll) scrollToId('catalogue')
+  }, [])
+  const selectCategory = useCallback((c: Category) => commit({ category: c === 'All' ? null : c, occasion: null, query: '' }, false), [commit])
+  const applyTarget = useCallback((tg: Target) => {
+    if (tg.kind === 'category') commit({ category: tg.category, occasion: null, query: '' }, true)
+    else if (tg.kind === 'occasion') commit({ category: null, occasion: tg.occasion, query: '' }, true)
+    else commit({ category: null, occasion: null, query: tg.query }, true)
+  }, [commit])
+
+  // Shared links such as /#catalogue?q=jhumka
+  useEffect(() => {
+    const read = () => { const f = hashToFilter(location.hash); if (f) { setFilter(f); scrollToId('catalogue') } }
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [])
   return (
     <>
       <a href="#main" className="fixed left-4 top-[-5rem] z-[100] rounded bg-gold px-4 py-3 text-velvet transition-[top] focus:top-4">{t('skip')}</a>
-      <Header />
+      <Header onSearchApply={applyTarget} />
       <main id="main">
         <Hero />
-        <Collections onSelect={setCategory} />
-        <Catalogue active={category} onSelect={setCategory} />
+        <Collections onSelect={selectCategory} />
+        <Catalogue active={filter.category ?? 'All'} filter={filter} onSelect={selectCategory} />
         <Estimate />
         <EnquiryForm />
         <About />

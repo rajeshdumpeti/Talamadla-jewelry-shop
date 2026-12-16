@@ -4,8 +4,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import { business } from '../../data/business'
 import { useI18n } from '../../i18n'
 import { useEnquiryList } from '../../state/enquiryList'
+import type { Target } from '../../lib/search'
+import { SearchControl } from '../search/Search'
 
-export function Header() {
+export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }) {
   const [open, setOpen] = useState(false)
   const { t, lang, setLang } = useI18n()
   const list = useEnquiryList()
@@ -26,6 +28,7 @@ export function Header() {
           {links.map(([label, href]) => <a key={href} href={href} className="py-2 text-sm text-pearl/75 transition hover:text-gold-hi">{label}</a>)}
         </nav>
         <div className="flex flex-none items-center gap-2">
+          <SearchControl onApply={onSearchApply} />
           <button onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label={t('langAria')} className="min-h-10 rounded-full border border-gold/40 px-3.5 text-sm text-gold-hi transition hover:bg-gold hover:text-velvet">{t('lang')}</button>
           <button onClick={() => list.setOpen(true)} aria-label={t('listOpen')} className="relative grid size-10 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
             <Bookmark size={18} />

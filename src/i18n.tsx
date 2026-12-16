@@ -1,3 +1,4 @@
+import { translateLabel } from './data/labels'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 export type Lang = 'en' | 'te'
@@ -38,6 +39,15 @@ const en = {
     ['How do I know today’s gold and silver rate?', 'Check the rate board when it is updated, or call or message us for the latest rate.'],
     ['Where is the shop and when is it open?', 'We are on Registration Office Road, NGO’s Colony, Kamareddy. Hours are Monday to Saturday, 10 AM to 8 PM. Please call ahead on Sundays.'],
   ],
+  searchOpen: 'Search designs', searchPlaceholder: 'Search jhumkas, haram, bridal…', searchInputLabel: 'Search the catalogue', searchClose: 'Close search', searchClear: 'Clear search',
+  groupBrowse: 'Categories and occasions', groupDesigns: 'Designs', groupCategories: 'Browse by category', popularTitle: 'Popular searches', recentTitle: 'Recent searches', clearRecent: 'Clear',
+  seeAll: 'See all results for', kindCategory: 'Category', kindOccasion: 'Occasion', kindTopic: 'Topic', alsoCalled: 'also called',
+  noMatchTitle: 'We could not find a match for', noMatchBody: 'Try another word or pick a category. You can also ask us directly and we will help you find it.', askUsWa: 'Ask us on WhatsApp', tryCategories: 'Popular categories',
+  resultsFor: 'Results for', occasionLabel: 'Occasion', clearFilter: 'Clear filter', searchHelp: 'Use the up and down arrow keys to move through suggestions, Enter to choose, Escape to close.',
+  newArrivals: 'New arrivals', newArrivalsBody: 'Recently added designs.', featuredTitle: 'Featured designs', featuredBody: 'A few designs we would like you to see first.', occasionTitle: 'Shop by occasion', occasionBody: 'Start from the celebration and see what suits it.',
+  recentlyViewed: 'Recently viewed', recentlyViewedBody: 'Pick up where you left off.', carouselPrev: 'Previous', carouselNext: 'Next', carouselLabel: 'carousel', badgeNew: 'New', viewDesign: 'View design', occasionCount: 'designs',
+  rateStrip: 'Today’s rates', perGram: '/g', rateStripUpdated: 'Updated',
+  bookVisit: 'Book a visit or video call', bookVisitNote: 'Message us on WhatsApp to choose a day and time to see designs in the shop or on a video call.',
   footerLinks: 'Quick links', footerAddress: 'Address', rights: 'All rights reserved.',
   call: 'Call', whatsapp: 'WhatsApp', callNow: 'Call now', whatsappUs: 'WhatsApp us', lang: 'తెలుగు', langAria: 'Switch to Telugu',
 } as const
@@ -80,15 +90,20 @@ const te: Dict = {
     ['ఈ రోజు బంగారం, వెండి రేటు ఎలా తెలుసుకోవాలి?', 'రేట్ బోర్డ్ అప్‌డేట్ అయినప్పుడు అక్కడ చూడండి, లేదా తాజా రేటు కోసం కాల్ లేదా మెసేజ్ చేయండి.'],
     ['షాప్ ఎక్కడ ఉంది, ఎప్పుడు తెరిచి ఉంటుంది?', 'రిజిస్ట్రేషన్ ఆఫీస్ రోడ్, NGO’s కాలనీ, కామారెడ్డిలో ఉన్నాము. సోమవారం నుండి శనివారం ఉదయం 10 నుండి రాత్రి 8 వరకు. ఆదివారం వచ్చే ముందు కాల్ చేయండి.'],
   ],
+  searchOpen: 'డిజైన్లు వెతకండి', searchPlaceholder: 'జూకాలు, హారం, వధువు… వెతకండి', searchInputLabel: 'కేటలాగ్‌లో వెతకండి', searchClose: 'శోధన మూసివేయండి', searchClear: 'శోధన తొలగించండి',
+  groupBrowse: 'వర్గాలు మరియు సందర్భాలు', groupDesigns: 'డిజైన్లు', groupCategories: 'వర్గం వారీగా చూడండి', popularTitle: 'ప్రసిద్ధ శోధనలు', recentTitle: 'ఇటీవలి శోధనలు', clearRecent: 'తొలగించండి',
+  seeAll: 'అన్ని ఫలితాలు చూడండి', kindCategory: 'వర్గం', kindOccasion: 'సందర్భం', kindTopic: 'అంశం', alsoCalled: 'ఇలా కూడా అంటారు',
+  noMatchTitle: 'ఇందుకు సరిపోయేవి దొరకలేదు', noMatchBody: 'వేరే పదం ప్రయత్నించండి లేదా ఒక వర్గం ఎంచుకోండి. మమ్మల్ని నేరుగా అడిగితే మేము వెతికి చెబుతాము.', askUsWa: 'WhatsApp లో మమ్మల్ని అడగండి', tryCategories: 'ప్రసిద్ధ వర్గాలు',
+  resultsFor: 'ఫలితాలు', occasionLabel: 'సందర్భం', clearFilter: 'ఫిల్టర్ తొలగించండి', searchHelp: 'సూచనల మధ్య కదలడానికి పైకి కిందికి బాణం కీలు, ఎంచుకోవడానికి Enter, మూసివేయడానికి Escape వాడండి.',
+  newArrivals: 'కొత్త డిజైన్లు', newArrivalsBody: 'ఇటీవల చేర్చిన డిజైన్లు.', featuredTitle: 'ప్రత్యేక డిజైన్లు', featuredBody: 'ముందుగా మీరు చూడాలని మేము కోరుకునే కొన్ని డిజైన్లు.', occasionTitle: 'సందర్భం వారీగా చూడండి', occasionBody: 'వేడుక నుండి మొదలుపెట్టి, దానికి నప్పేవి చూడండి.',
+  recentlyViewed: 'ఇటీవల చూసినవి', recentlyViewedBody: 'ఆపిన చోటు నుండి కొనసాగించండి.', carouselPrev: 'ముందుది', carouselNext: 'తర్వాతది', carouselLabel: 'క్యారౌసెల్', badgeNew: 'కొత్త', viewDesign: 'డిజైన్ చూడండి', occasionCount: 'డిజైన్లు',
+  rateStrip: 'ఈ రోజు రేట్లు', perGram: '/గ్రా', rateStripUpdated: 'తాజా తేదీ',
+  bookVisit: 'షాప్ సందర్శన లేదా వీడియో కాల్ బుక్ చేయండి', bookVisitNote: 'షాప్‌లో లేదా వీడియో కాల్‌లో డిజైన్లు చూడటానికి రోజు, సమయం ఎంచుకోవడానికి WhatsApp లో మాకు సందేశం పంపండి.',
   footerLinks: 'త్వరిత లింకులు', footerAddress: 'చిరునామా', rights: 'అన్ని హక్కులూ ఆరక్షితం.',
   call: 'కాల్', whatsapp: 'WhatsApp', callNow: 'కాల్ చేయండి', whatsappUs: 'WhatsApp చేయండి', lang: 'English', langAria: 'Switch to English',
 }
 
 const dicts = { en, te } as const
-const catTe: Record<string, string> = {
-  All: 'అన్నీ', 'Bridal Jewellery': 'వధువు ఆభరణాలు', 'Necklace Sets': 'నెక్లెస్ సెట్లు', Earrings: 'చెవి ఆభరణాలు', 'Bangles & Bracelets': 'గాజులు & బ్రాస్‌లెట్లు', Rings: 'ఉంగరాలు', 'Temple Jewellery': 'టెంపుల్ ఆభరణాలు', 'Kids Jewellery': 'పిల్లల ఆభరణాలు', 'Silver Collection': 'వెండి కలెక్షన్', 'Custom Jewellery Designs': 'కస్టమ్ డిజైన్లు',
-  Women: 'మహిళలు', Men: 'పురుషులు', Kids: 'పిల్లలు', Pair: 'జంట',
-}
 
 type Key = keyof typeof en
 type I18n = { lang: Lang; setLang: (l: Lang) => void; t: <K extends Key>(k: K) => (typeof en)[K]; label: (s: string) => string }
@@ -109,7 +124,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const value = useMemo<I18n>(() => ({
     lang, setLang,
     t: (k => dicts[lang][k] as never) as I18n['t'],
-    label: s => (lang === 'te' ? catTe[s] ?? s : s),
+    label: s => translateLabel(lang, s),
   }), [lang, setLang])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

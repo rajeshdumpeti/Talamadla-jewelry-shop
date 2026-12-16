@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Bookmark, BookmarkCheck, Expand, MessageCircle } from 'lucide-react'
 import { audiences, catalogue, categories, type Audience, type CatalogueItem, type Category } from '../../data/catalogue'
+import { searchDesigns, type CatalogueFilter } from '../../lib/search'
+import { NoResults } from '../search/NoResults'
+import { recordViewed } from '../../lib/recentlyViewed'
 import { cn } from '../../lib/utils'
 import { createDesignAnchorId, createWhatsAppEnquiryUrl } from '../../lib/catalogueEnquiry'
 import { useI18n } from '../../i18n'
@@ -8,13 +11,18 @@ import { useEnquiryList } from '../../state/enquiryList'
 import { SectionHead } from '../ui/SectionHead'
 import { DesignViewer } from './DesignViewer'
 
-export function Catalogue({ active, onSelect }: { active: Category; onSelect: (c: Category) => void }) {
+export function Catalogue({ active, filter, onSelect }: { active: Category; filter: CatalogueFilter; onSelect: (c: Category) => void }) {
   const { t, label } = useI18n()
   const list = useEnquiryList()
   const [selected, setSelected] = useState<CatalogueItem | null>(null)
   const [audience, setAudience] = useState<Audience>('All')
 
-  const items = useMemo(() => catalogue.filter(i => (active === 'All' || i.category === active) && (audience === 'All' || i.audience === audience)), [active, audience])
+  const { query, occasion } = filter
+  const items = useMemo(() => {
+    const pool = query ? searchDesigns(query).map(r => r.item) : catalogue
+    return pool.filter(i => (active === 'All' || i.category === active) && (audience === 'All' || i.audience === audience) && (!occasion || i.occasions.includes(occasion)))
+  }, [active, audience, query, occasion])
+  const refined = Boolean(query || occasion)
   const categoryAvailable = (c: Category) => c === 'All' || audience === 'All' || catalogue.some(i => i.audience === audience && i.category === c)
   const pickAudience = (a: Audience) => {
     setAudience(a)
@@ -55,11 +63,17 @@ export function Catalogue({ active, onSelect }: { active: Category; onSelect: (c
         <div className="scrollbar-none -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label={t('catalogueTitle')}>
           {categories.map(c => <button key={c} role="tab" className="chip" aria-selected={active === c} disabled={!categoryAvailable(c)} onClick={() => onSelect(c)}>{label(c)}</button>)}
         </div>
+        {refined && (
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <span className="rounded-full border border-gold/40 px-3.5 py-1.5 text-sm text-gold-hi">{query ? `${t('resultsFor')} “${query}”` : `${t('occasionLabel')}: ${label(occasion!)}`}</span>
+            <button className="text-sm text-pearl/70 underline underline-offset-4 hover:text-gold-hi" onClick={() => onSelect('All')}>{t('clearFilter')}</button>
+          </div>
+        )}
         <p className="mt-4 text-sm text-pearl/55" aria-live="polite">{t('showing')} {items.length} {items.length === 1 ? t('design') : t('designs')}{audience !== 'All' ? ` ${t('for')} ${label(audience)}` : ''}</p>
 
         {items.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-gold/25 p-10 text-center">
-            <p className="text-pearl/70">{t('noResults')}</p>
+          <div className="mt-10 rounded-2xl border border-gold/25 p-6 text-center sm:p-10">
+            {query ? <NoResults query={query} /> : <p className="text-pearl/70">{t('noResults')}</p>}
             <button className="btn btn-line-gold mt-5" onClick={() => { setAudience('All'); onSelect('All') }}>{t('resetFilters')}</button>
           </div>
         ) : (
@@ -69,7 +83,7 @@ export function Catalogue({ active, onSelect }: { active: Category; onSelect: (c
               return (
                 <article id={createDesignAnchorId(item)} key={item.id} className="group scroll-mt-28">
                   <div className="relative">
-                    <button onClick={() => setSelected(item)} className="arch relative block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-wine ring-1 ring-gold/25 transition group-hover:ring-gold-hi" aria-label={`${t('viewLarge')}: ${item.name}`}>
+                    <button onClick={() => { setSelected(item); recordViewed(item.id) }} className="arch relative block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-wine ring-1 ring-gold/25 transition group-hover:ring-gold-hi" aria-label={`${t('viewLarge')}: ${item.name}`}>
                       <img src={item.image} alt={item.alt} loading="lazy" decoding="async" style={{ objectPosition: item.imagePosition }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                       <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-velvet-deep/80 px-3 py-1.5 text-xs opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100"><Expand size={13} />{t('viewLarge')}</span>
                     </button>

@@ -68,3 +68,6 @@ html[lang='te'] {
 @keyframes pulse-ring { 0% { outline-color: rgb(230 193 111 / 1); } 100% { outline-color: rgb(230 193 111 / 0); } }
 @keyframes sheen { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
 .sheen::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 38%; background: linear-gradient(90deg, transparent, rgb(255 244 214 / 0.38), transparent); transform: translateX(-130%) skewX(-18deg); animation: sheen 1.6s 1.4s ease-in-out 1 both; pointer-events: none; }
+
+@keyframes search-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.search-in { animation: search-in 0.18s ease-out; }

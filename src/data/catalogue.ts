@@ -1,5 +1,9 @@
+import { categoryImages } from './categoryImages'
+
 export const categories = ['All', 'Bridal Jewellery', 'Necklace Sets', 'Earrings', 'Bangles & Bracelets', 'Rings', 'Temple Jewellery', 'Kids Jewellery', 'Silver Collection', 'Custom Jewellery Designs'] as const
 export type Category = (typeof categories)[number]
+export const occasions = ['Bridal', 'Daily wear', 'Gifting', 'Festival'] as const
+export type Occasion = (typeof occasions)[number]
 export type DesignCategory = Exclude<Category, 'All'>
 export const audiences = ['All', 'Women', 'Men', 'Kids', 'Pair'] as const
 export type Audience = (typeof audiences)[number]
@@ -14,6 +18,12 @@ export type CatalogueItem = {
   alt: string
   description: string
   imagePosition?: string
+  /** Occasions this design suits. Placeholder choices: the shop owner should review. */
+  occasions: Occasion[]
+  /** Shown in 'Featured designs' on the home page. Placeholder picks, owner to review. */
+  featured?: boolean
+  /** Shown in 'New arrivals' on the home page. Placeholder picks, owner to confirm what is actually new. */
+  isNew?: boolean
 }
 
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
@@ -23,28 +33,28 @@ const hero = assetUrl('images/hero/hero-jewellery.webp')
 export const heroImage = hero
 
 export const catalogue: CatalogueItem[] = [
-  { id: 'rajamouli-bridal-haaram', name: 'Rajamouli Bridal Haaram', category: 'Bridal Jewellery', audience: 'Women', image: hero, alt: 'Ornate gold bridal necklace and jhumka earrings', description: 'A grand, layered look for milestone celebrations.', imagePosition: '70% center' },
-  { id: 'padma-bridal-ensemble', name: 'Padma Bridal Ensemble', category: 'Bridal Jewellery', audience: 'Women', image: gold, alt: 'Temple-inspired bridal gold jewellery set', description: 'Temple motifs with rich traditional detailing.', imagePosition: 'center 35%' },
-  { id: 'lakshmi-heritage-set', name: 'Lakshmi Heritage Set', category: 'Necklace Sets', audience: 'Women', image: gold, alt: 'Gold necklace set with Lakshmi pendant', description: 'An elegant necklace set shaped by heritage artistry.', imagePosition: 'center 28%' },
-  { id: 'manga-mala', name: 'Manga Mala', category: 'Necklace Sets', audience: 'Women', image: hero, alt: 'Detailed mango motif gold necklace', description: 'A graceful silhouette with repeating traditional motifs.', imagePosition: '68% 40%' },
-  { id: 'kumuda-jhumkas', name: 'Kumuda Jhumkas', category: 'Earrings', audience: 'Women', image: hero, alt: 'Pair of intricate gold jhumka earrings', description: 'Statement jhumkas with delicate pearl drops.', imagePosition: '88% 67%' },
-  { id: 'pushpa-drops', name: 'Pushpa Drops', category: 'Earrings', audience: 'Women', image: gold, alt: 'Gold floral drop earrings with coloured stones', description: 'Floral details designed for festive dressing.', imagePosition: '86% 69%' },
-  { id: 'vamika-gold-bangles', name: 'Vamika Gold Bangles', category: 'Bangles & Bracelets', audience: 'Women', image: gold, alt: 'Pair of carved traditional gold bangles', description: 'Textured gold bangles with sculpted detailing.', imagePosition: '19% 58%' },
-  { id: 'rani-kada-pair', name: 'Rani Kada Pair', category: 'Bangles & Bracelets', audience: 'Women', image: gold, alt: 'Antique gold kada bangles with coloured stones', description: 'Bold kada forms for a confident traditional look.', imagePosition: '18% 62%' },
-  { id: 'swarna-bloom-ring', name: 'Swarna Bloom Ring', category: 'Rings', audience: 'Women', image: gold, alt: 'Large floral gold statement ring', description: 'A sculptural floral ring with an antique finish.', imagePosition: '42% 76%' },
-  { id: 'ratna-cocktail-ring', name: 'Ratna Cocktail Ring', category: 'Rings', audience: 'Women', image: gold, alt: 'Ornate gold ring inspired by Indian floral motifs', description: 'A distinctive centrepiece for special occasions.', imagePosition: '41% 77%' },
-  { id: 'devi-temple-haaram', name: 'Devi Temple Haaram', category: 'Temple Jewellery', audience: 'Women', image: gold, alt: 'Temple gold necklace with deity pendant', description: 'Intricate temple iconography in a regal composition.', imagePosition: '61% 40%' },
-  { id: 'gaja-lakshmi-pendant', name: 'Gaja Lakshmi Pendant', category: 'Temple Jewellery', audience: 'Women', image: hero, alt: 'Traditional temple pendant in antique gold', description: 'A heritage pendant with deeply worked details.', imagePosition: '66% 59%' },
-  { id: 'little-star-bracelet', name: 'Little Star Bracelet', category: 'Kids Jewellery', audience: 'Kids', image: silver, alt: 'Delicate silver bracelet suitable for children', description: 'A light, playful bracelet for little celebrations.', imagePosition: '58% 35%' },
-  { id: 'tiny-blossom-bangles', name: 'Tiny Blossom Bangles', category: 'Kids Jewellery', audience: 'Kids', image: silver, alt: 'Small detailed silver bangles', description: 'Charming bangles with a softly detailed finish.', imagePosition: '23% 55%' },
-  { id: 'noor-silver-anklets', name: 'Noor Silver Anklets', category: 'Silver Collection', audience: 'Women', image: silver, alt: 'Pair of ornate handcrafted silver anklets', description: 'Traditional anklets with rhythmic drop detailing.', imagePosition: '50% 79%' },
-  { id: 'chandrika-silver-set', name: 'Chandrika Silver Set', category: 'Silver Collection', audience: 'Women', image: silver, alt: 'Oxidised silver earrings and bangles', description: 'Polished and oxidised textures in one refined set.', imagePosition: '63% 58%' },
-  { id: 'heirloom-motif-concept', name: 'Heirloom Motif Concept', category: 'Custom Jewellery Designs', audience: 'Women', image: hero, alt: 'Customisable ornate gold jewellery concept', description: 'A starting point for a design inspired by your reference.', imagePosition: '73% 50%' },
-  { id: 'signature-temple-concept', name: 'Signature Temple Concept', category: 'Custom Jewellery Designs', audience: 'Women', image: gold, alt: 'Custom temple jewellery design inspiration', description: 'Discuss motifs, proportions and finish with our team.', imagePosition: 'center 42%' },
-  { id: 'classic-mens-kada', name: 'Classic Men’s Kada', category: 'Bangles & Bracelets', audience: 'Men', image: gold, alt: 'Traditional gold kada design for men', description: 'A confident, clean-lined kada design.', imagePosition: '17% 58%' },
-  { id: 'heritage-signet-ring', name: 'Heritage Signet Ring', category: 'Rings', audience: 'Men', image: gold, alt: 'Heritage-inspired gold signet ring for men', description: 'A substantial ring with traditional character.', imagePosition: '42% 76%' },
-  { id: 'together-gold-bands', name: 'Together Gold Bands', category: 'Rings', audience: 'Pair', image: gold, alt: 'Coordinated gold ring design for a couple', description: 'Coordinated bands for shared celebrations.', imagePosition: '42% 76%' },
-  { id: 'his-and-hers-bracelet-pair', name: 'His & Hers Bracelet Pair', category: 'Bangles & Bracelets', audience: 'Pair', image: gold, alt: 'Coordinated gold bracelet designs for a couple', description: 'Complementary bracelet ideas designed as a pair.', imagePosition: '18% 60%' },
+  { id: 'rajamouli-bridal-haaram', name: 'Rajamouli Bridal Haaram', category: 'Bridal Jewellery', audience: 'Women', image: hero, alt: 'Ornate gold bridal necklace and jhumka earrings', description: 'A grand, layered look for milestone celebrations.', imagePosition: '70% center', occasions: ['Bridal', 'Festival'], featured: true },
+  { id: 'padma-bridal-ensemble', name: 'Padma Bridal Ensemble', category: 'Bridal Jewellery', audience: 'Women', image: gold, alt: 'Temple-inspired bridal gold jewellery set', description: 'Temple motifs with rich traditional detailing.', imagePosition: 'center 35%', occasions: ['Bridal'], featured: true },
+  { id: 'lakshmi-heritage-set', name: 'Lakshmi Heritage Set', category: 'Necklace Sets', audience: 'Women', image: gold, alt: 'Gold necklace set with Lakshmi pendant', description: 'An elegant necklace set shaped by heritage artistry.', imagePosition: 'center 28%', occasions: ['Festival', 'Gifting'] },
+  { id: 'manga-mala', name: 'Manga Mala', category: 'Necklace Sets', audience: 'Women', image: hero, alt: 'Detailed mango motif gold necklace', description: 'A graceful silhouette with repeating traditional motifs.', imagePosition: '68% 40%', occasions: ['Festival'] },
+  { id: 'kumuda-jhumkas', name: 'Kumuda Jhumkas', category: 'Earrings', audience: 'Women', image: hero, alt: 'Pair of intricate gold jhumka earrings', description: 'Statement jhumkas with delicate pearl drops.', imagePosition: '88% 67%', occasions: ['Festival', 'Gifting'], featured: true, isNew: true },
+  { id: 'pushpa-drops', name: 'Pushpa Drops', category: 'Earrings', audience: 'Women', image: gold, alt: 'Gold floral drop earrings with coloured stones', description: 'Floral details designed for festive dressing.', imagePosition: '86% 69%', occasions: ['Festival', 'Daily wear'], isNew: true },
+  { id: 'vamika-gold-bangles', name: 'Vamika Gold Bangles', category: 'Bangles & Bracelets', audience: 'Women', image: gold, alt: 'Pair of carved traditional gold bangles', description: 'Textured gold bangles with sculpted detailing.', imagePosition: '19% 58%', occasions: ['Festival', 'Gifting'] },
+  { id: 'rani-kada-pair', name: 'Rani Kada Pair', category: 'Bangles & Bracelets', audience: 'Women', image: gold, alt: 'Antique gold kada bangles with coloured stones', description: 'Bold kada forms for a confident traditional look.', imagePosition: '18% 62%', occasions: ['Bridal', 'Festival'] },
+  { id: 'swarna-bloom-ring', name: 'Swarna Bloom Ring', category: 'Rings', audience: 'Women', image: gold, alt: 'Large floral gold statement ring', description: 'A sculptural floral ring with an antique finish.', imagePosition: '42% 76%', occasions: ['Gifting'] },
+  { id: 'ratna-cocktail-ring', name: 'Ratna Cocktail Ring', category: 'Rings', audience: 'Women', image: gold, alt: 'Ornate gold ring inspired by Indian floral motifs', description: 'A distinctive centrepiece for special occasions.', imagePosition: '41% 77%', occasions: ['Festival', 'Gifting'], isNew: true },
+  { id: 'devi-temple-haaram', name: 'Devi Temple Haaram', category: 'Temple Jewellery', audience: 'Women', image: gold, alt: 'Temple gold necklace with deity pendant', description: 'Intricate temple iconography in a regal composition.', imagePosition: '61% 40%', occasions: ['Bridal', 'Festival'], featured: true },
+  { id: 'gaja-lakshmi-pendant', name: 'Gaja Lakshmi Pendant', category: 'Temple Jewellery', audience: 'Women', image: hero, alt: 'Traditional temple pendant in antique gold', description: 'A heritage pendant with deeply worked details.', imagePosition: '66% 59%', occasions: ['Gifting', 'Festival'] },
+  { id: 'little-star-bracelet', name: 'Little Star Bracelet', category: 'Kids Jewellery', audience: 'Kids', image: silver, alt: 'Delicate silver bracelet suitable for children', description: 'A light, playful bracelet for little celebrations.', imagePosition: '58% 35%', occasions: ['Gifting', 'Daily wear'], isNew: true },
+  { id: 'tiny-blossom-bangles', name: 'Tiny Blossom Bangles', category: 'Kids Jewellery', audience: 'Kids', image: silver, alt: 'Small detailed silver bangles', description: 'Charming bangles with a softly detailed finish.', imagePosition: '23% 55%', occasions: ['Gifting', 'Daily wear'] },
+  { id: 'noor-silver-anklets', name: 'Noor Silver Anklets', category: 'Silver Collection', audience: 'Women', image: silver, alt: 'Pair of ornate handcrafted silver anklets', description: 'Traditional anklets with rhythmic drop detailing.', imagePosition: '50% 79%', occasions: ['Daily wear', 'Gifting'] },
+  { id: 'chandrika-silver-set', name: 'Chandrika Silver Set', category: 'Silver Collection', audience: 'Women', image: silver, alt: 'Oxidised silver earrings and bangles', description: 'Polished and oxidised textures in one refined set.', imagePosition: '63% 58%', occasions: ['Daily wear', 'Gifting'], featured: true, isNew: true },
+  { id: 'heirloom-motif-concept', name: 'Heirloom Motif Concept', category: 'Custom Jewellery Designs', audience: 'Women', image: hero, alt: 'Customisable ornate gold jewellery concept', description: 'A starting point for a design inspired by your reference.', imagePosition: '73% 50%', occasions: ['Bridal'] },
+  { id: 'signature-temple-concept', name: 'Signature Temple Concept', category: 'Custom Jewellery Designs', audience: 'Women', image: gold, alt: 'Custom temple jewellery design inspiration', description: 'Discuss motifs, proportions and finish with our team.', imagePosition: 'center 42%', occasions: ['Bridal', 'Festival'] },
+  { id: 'classic-mens-kada', name: 'Classic Men’s Kada', category: 'Bangles & Bracelets', audience: 'Men', image: gold, alt: 'Traditional gold kada design for men', description: 'A confident, clean-lined kada design.', imagePosition: '17% 58%', occasions: ['Daily wear', 'Gifting'] },
+  { id: 'heritage-signet-ring', name: 'Heritage Signet Ring', category: 'Rings', audience: 'Men', image: gold, alt: 'Heritage-inspired gold signet ring for men', description: 'A substantial ring with traditional character.', imagePosition: '42% 76%', occasions: ['Gifting', 'Daily wear'] },
+  { id: 'together-gold-bands', name: 'Together Gold Bands', category: 'Rings', audience: 'Pair', image: gold, alt: 'Coordinated gold ring design for a couple', description: 'Coordinated bands for shared celebrations.', imagePosition: '42% 76%', occasions: ['Bridal', 'Gifting'], isNew: true },
+  { id: 'his-and-hers-bracelet-pair', name: 'His & Hers Bracelet Pair', category: 'Bangles & Bracelets', audience: 'Pair', image: gold, alt: 'Coordinated gold bracelet designs for a couple', description: 'Complementary bracelet ideas designed as a pair.', imagePosition: '18% 60%', occasions: ['Gifting'], featured: true },
 ]
 
 export const collectionBlurbs: Record<string, string> = {
@@ -59,9 +69,9 @@ export const collectionBlurbs: Record<string, string> = {
   'Custom Jewellery Designs': 'Share a reference and begin a personal conversation.',
 }
 
-export const collectionCards = categories.slice(1).map((title, index) => ({
+export const collectionCards = categories.slice(1).map(title => ({
   title: title as DesignCategory,
   description: collectionBlurbs[title],
-  image: title === 'Silver Collection' || title === 'Kids Jewellery' ? silver : index % 2 ? hero : gold,
-  position: catalogue.find(i => i.category === title)?.imagePosition,
+  image: categoryImages[title as DesignCategory].src,
+  position: categoryImages[title as DesignCategory].position,
 }))

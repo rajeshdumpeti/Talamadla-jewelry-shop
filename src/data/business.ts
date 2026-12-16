@@ -26,3 +26,4 @@ export function whatsappHref(message: string) {
 export const hello = `Hello ${business.whatsappGreetingName}`
 export const generalWhatsappHref = whatsappHref(`${hello}, I would like to know more about your jewellery collections.`)
 export const rateWhatsappHref = whatsappHref(`${hello}, please share today’s gold and silver rates.`)
+export const bookVisitWhatsappHref = whatsappHref(`${hello}, I would like to book a visit to the shop or a video call to see designs. A day and time that suits me: `)
