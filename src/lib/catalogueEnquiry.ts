@@ -1,20 +1,28 @@
 import { business, hello, whatsappHref } from '../data/business'
 import type { CatalogueItem } from '../data/catalogue'
 
-type EnquiryDesign = Pick<CatalogueItem, 'id' | 'name'>
+type EnquiryDesign = Pick<CatalogueItem, 'no' | 'name'>
 
-export const createDesignAnchorId = (design: Pick<EnquiryDesign, 'id'>) => `design-${design.id}`
+/** Anchor for a design card. Old links like #design-kumuda-jhumkas still work (see Catalogue). */
+export const createDesignAnchorId = (design: Pick<EnquiryDesign, 'no'>) => `design-${design.no}`
+
+/** "No. 112 - Kumuda Jhumkas". Messages to the shop are always in English. */
+export const designLine = (design: EnquiryDesign) => `No. ${design.no} - ${design.name}`
 
 export function createDesignUrl(design: EnquiryDesign) {
   return `${business.siteUrl}#${createDesignAnchorId(design)}`
 }
 
 export function createWhatsAppEnquiryUrl(design: EnquiryDesign) {
-  return whatsappHref(`${hello},\n\nI’m interested in this design:\n*${design.name}*\n\nCould you please share the price and availability?\n\nView the design:\n${createDesignUrl(design)}\n\nThank you!`)
+  return whatsappHref(`${hello},\n\nI’m interested in this design:\n*${designLine(design)}*\n\nCould you please share the price and availability?\n\nView the design:\n${createDesignUrl(design)}\n\nThank you!`)
 }
 
 export function createListEnquiryUrl(designs: EnquiryDesign[], note?: string) {
-  const lines = designs.map((d, i) => `${i + 1}. *${d.name}*\n${createDesignUrl(d)}`).join('\n\n')
+  const lines = designs.map((d, i) => `${i + 1}. *${designLine(d)}*\n${createDesignUrl(d)}`).join('\n\n')
   const extra = note?.trim() ? `\n\nNote: ${note.trim()}` : ''
   return whatsappHref(`${hello},\n\nI’m interested in these designs:\n\n${lines}${extra}\n\nCould you please share the price and availability?\n\nThank you!`)
+}
+
+export function createNumberEnquiryUrl(no: number | string) {
+  return whatsappHref(`${hello}, I am looking for design number ${no} on your website but could not find it. Could you please help me?`)
 }

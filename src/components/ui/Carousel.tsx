@@ -103,7 +103,7 @@ export function Carousel({ label, children, autoplayMs, itemClass = 'w-[62vw] ma
             <div className="absolute inset-y-0 rounded-full bg-gold-hi" style={{ width: `${state.ratio * 100}%`, left: `${state.pos * (1 - state.ratio) * 100}%` }} />
           </div>
           {autoplayMs && !reduced && (
-            <button onClick={() => setUserPaused(v => !v)} aria-label={userPaused ? t('carouselPlay') : t('carouselPause')} className="grid size-9 flex-none place-items-center rounded-full border border-gold/40 text-gold-hi hover:bg-gold hover:text-velvet">
+            <button onClick={() => setUserPaused(v => !v)} aria-label={userPaused ? t('carouselPlay') : t('carouselPause')} className="grid size-11 flex-none place-items-center rounded-full border border-gold/40 text-gold-hi hover:bg-gold hover:text-velvet">
               {userPaused ? <Play size={14} /> : <Pause size={14} />}
             </button>
           )}

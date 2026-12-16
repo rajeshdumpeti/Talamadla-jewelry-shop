@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/check-catalogue.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "check:catalogue": "node scripts/check-catalogue.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

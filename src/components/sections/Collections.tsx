@@ -21,8 +21,8 @@ export function Collections({ onSelect }: { onSelect: (c: Category) => void }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-velvet-deep/80 via-transparent to-transparent" />
               </div>
               <p className="mt-4 font-serif text-xl">{label(card.title)}</p>
-              {lang === 'en' && <p className="mt-1 text-sm leading-6 text-pearl/60">{card.description}</p>}
-              <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-gold-hi">{t('viewDesigns')}<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+              {lang === 'en' && <p className="mt-1 text-base leading-6 text-pearl/60">{card.description}</p>}
+              <span className="mt-2 inline-flex items-center gap-1.5 text-base text-gold-hi">{t('viewDesigns')}<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
             </button>
           </li>
         ))}

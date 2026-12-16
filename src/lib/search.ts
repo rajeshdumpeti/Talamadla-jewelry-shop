@@ -1,6 +1,7 @@
 import { catalogue, categories, occasions, type CatalogueItem, type DesignCategory, type Occasion } from '../data/catalogue'
 import { concepts, popularSearches, type Concept } from '../data/searchSynonyms'
 import { translateLabel } from '../data/labels'
+import { findByNo, parseDesignNumber } from './designNo'
 
 type Lang = 'en' | 'te'
 
@@ -77,6 +78,16 @@ function score(qTokens: string[], terms: Term[]): number {
 /* ---------- public API ---------- */
 
 export function searchDesigns(query: string): { item: CatalogueItem; score: number }[] {
+  // A design number ("112", "#112", "No. 112") goes straight to that design.
+  const no = parseDesignNumber(query)
+  if (no !== null) {
+    const digits = String(no)
+    const exact = findByNo(no)
+    if (exact) return [{ item: exact, score: 1000 }]
+    if (digits.length >= 3) return []
+    // Still typing: "11" lists 110 to 119.
+    return catalogue.filter(i => String(i.no).startsWith(digits)).map(item => ({ item, score: 500 - item.no / 1000 })).sort((a, b) => b.score - a.score)
+  }
   const q = tokens(query)
   if (!q.length) return []
   return itemIndex

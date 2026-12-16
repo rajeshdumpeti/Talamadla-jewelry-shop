@@ -3,8 +3,9 @@ import { createPortal } from 'react-dom'
 import { ArrowRight, Clock, Search as SearchIcon, X } from 'lucide-react'
 import { categoryImages } from '../../data/categoryImages'
 import type { CatalogueItem } from '../../data/catalogue'
-import { createDesignAnchorId } from '../../lib/catalogueEnquiry'
-import { goToHash } from '../../lib/nav'
+import { openDesign as openDesignViewer } from '../../lib/nav'
+import { parseDesignNumber } from '../../lib/designNo'
+import { DesignNo } from '../ui/DesignNo'
 import { addRecent, categoryTargets, clearRecent, getRecent, normalize, popularTargets, searchDesigns, searchTopics, type Target } from '../../lib/search'
 import { useI18n } from '../../i18n'
 import { cn } from '../../lib/utils'
@@ -35,7 +36,7 @@ export function SearchControl({ onApply }: { onApply: (t: Target) => void }) {
 
   return (
     <>
-      <button ref={opener} onClick={() => setOpen(true)} aria-label={t('searchOpen')} aria-haspopup="dialog" aria-expanded={open} title={`${t('searchOpen')} ( / )`} className="grid size-10 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
+      <button ref={opener} onClick={() => setOpen(true)} aria-label={t('searchOpen')} aria-haspopup="dialog" aria-expanded={open} title={`${t('searchOpen')} ( / )`} className="grid size-11 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
         <SearchIcon size={18} />
       </button>
       {open && createPortal(<SearchPanel onClose={close} onApply={onApply} />, document.body)}
@@ -57,6 +58,7 @@ function SearchPanel({ onClose, onApply }: { onClose: () => void; onApply: (t: T
   const topics = useMemo(() => searchTopics(q, lang), [q, lang])
   const designs = useMemo(() => searchDesigns(q), [q])
   const shown = designs.slice(0, 5)
+  const numHit = parseDesignNumber(q) !== null && designs.length === 1 ? designs[0].item : null
   const cats = useMemo(() => {
     const all = categoryTargets(lang)
     const hit = new Set(topics.filter(x => x.target.kind === 'category').map(x => (x.target as { category: string }).category))
@@ -66,7 +68,7 @@ function SearchPanel({ onClose, onApply }: { onClose: () => void; onApply: (t: T
 
   const applyQuery = (text: string) => { const v = text.trim(); if (!v) return; setRecent(addRecent(v)); onApply({ kind: 'query', query: v }); onClose() }
   const applyTarget = (tg: Target) => { if (tg.kind === 'query') return applyQuery(tg.query); if (typed) setRecent(addRecent(q)); onApply(tg); onClose() }
-  const openDesign = (item: CatalogueItem) => { if (typed) setRecent(addRecent(q)); onClose(); goToHash(`#${createDesignAnchorId(item)}`) }
+  const openDesign = (item: CatalogueItem) => { if (typed && parseDesignNumber(q) === null) setRecent(addRecent(q)); onClose(); openDesignViewer(item.no) }
 
   // Flat, ordered list of everything the arrow keys can reach.
   const opts: Opt[] = []
@@ -82,21 +84,21 @@ function SearchPanel({ onClose, onApply }: { onClose: () => void; onApply: (t: T
       <div id={id} role="option" aria-selected={on} className={optClass(on)} onMouseDown={e => e.preventDefault()} onClick={() => applyTarget(tp.target)}>
         <SearchIcon size={16} className="flex-none text-gold" />
         <span className="min-w-0 flex-1 truncate">{tp.label}{tp.via && <span className="text-pearl/50"> · {t('alsoCalled')} “{tp.via}”</span>}</span>
-        <span className="flex-none text-xs text-gold">{tp.type === 'category' ? t('kindCategory') : tp.type === 'occasion' ? t('kindOccasion') : t('kindTopic')}</span>
+        <span className="flex-none text-sm text-gold">{tp.type === 'category' ? t('kindCategory') : tp.type === 'occasion' ? t('kindOccasion') : t('kindTopic')}</span>
       </div>) })) })
     if (shown.length) sections.push({ key: 'designs', title: t('groupDesigns'), titleId: `${uid}-g-designs`, items: [
       ...shown.map(({ item }) => ({ id: item.id, run: () => openDesign(item), node: (id: string, on: boolean) => (
         <div id={id} role="option" aria-selected={on} className={optClass(on)} onMouseDown={e => e.preventDefault()} onClick={() => openDesign(item)}>
           <img src={item.image} alt="" width={44} height={44} loading="lazy" decoding="async" style={{ objectPosition: item.imagePosition }} className="size-11 flex-none rounded-lg object-cover ring-1 ring-gold/30" />
-          <span className="min-w-0 flex-1"><span className="block truncate">{item.name}</span><span className="block truncate text-xs text-gold">{label(item.category)}</span></span>
+          <span className="min-w-0 flex-1"><span className="block truncate">{item.name}</span><span className="block truncate text-sm text-gold">{label(item.category)}</span></span><DesignNo no={item.no} size="sm" className="flex-none" />
         </div>) })),
-      { id: 'all', run: () => applyQuery(q), node: (id, on) => <div id={id} role="option" aria-selected={on} className={cn(optClass(on), 'font-semibold text-gold-hi')} onMouseDown={e => e.preventDefault()} onClick={() => applyQuery(q)}><span className="flex-1 truncate">{t('seeAll')} “{q.trim()}” ({designs.length})</span><ArrowRight size={16} /></div> },
+      ...(numHit ? [] : [{ id: 'all', run: () => applyQuery(q), node: (id: string, on: boolean) => <div id={id} role="option" aria-selected={on} className={cn(optClass(on), 'font-semibold text-gold-hi')} onMouseDown={e => e.preventDefault()} onClick={() => applyQuery(q)}><span className="flex-1 truncate">{t('seeAll')} “{q.trim()}” ({designs.length})</span><ArrowRight size={16} /></div> }]),
     ] })
   }
   sections.push({ key: 'cats', title: noResults ? t('tryCategories') : t('groupCategories'), titleId: `${uid}-g-cats`, row: true, items: cats.map(c => ({ id: c.category, run: () => applyTarget({ kind: 'category', category: c.category }), node: (id, on) => (
-    <div id={id} role="option" aria-selected={on} onMouseDown={e => e.preventDefault()} onClick={() => applyTarget({ kind: 'category', category: c.category })} className={cn('w-[104px] flex-none cursor-pointer md:w-[96px] rounded-xl p-1.5 text-center transition', on ? 'bg-wine ring-1 ring-gold/60' : 'hover:bg-wine/60')}>
+    <div id={id} role="option" aria-selected={on} onMouseDown={e => e.preventDefault()} onClick={() => applyTarget({ kind: 'category', category: c.category })} className={cn('w-[108px] flex-none cursor-pointer md:w-[100px] rounded-xl p-1.5 text-center transition', on ? 'bg-wine ring-1 ring-gold/60' : 'hover:bg-wine/60')}>
       <img src={categoryImages[c.category].src} alt="" width={92} height={112} loading="lazy" decoding="async" style={{ objectPosition: categoryImages[c.category].position }} className="arch mx-auto h-[112px] w-[92px] object-cover ring-1 ring-gold/30 md:h-[84px] md:w-[70px]" />
-      <span className="mt-2 line-clamp-2 block text-xs leading-4">{c.label}</span>
+      <span className="mt-2 line-clamp-2 block text-sm leading-5">{c.label}</span>
     </div>) })) })
 
   const rendered = sections.map(sec => ({ ...sec, nodes: sec.items.map(it => { const id = reg(it.id, it.run); return { id, it } }) }))
@@ -134,6 +136,7 @@ function SearchPanel({ onClose, onApply }: { onClose: () => void; onApply: (t: T
     else if (e.key === 'Enter') {
       e.preventDefault()
       if (active >= 0 && opts[active]) { const k = opts[active].id; rendered.flatMap(s => s.nodes).find(x => x.id === k)?.it.run() }
+      else if (numHit) openDesign(numHit)
       else applyQuery(q)
     }
   }
@@ -146,7 +149,7 @@ function SearchPanel({ onClose, onApply }: { onClose: () => void; onApply: (t: T
           <div className="flex min-h-12 flex-1 items-center gap-2 rounded-xl border border-gold/40 bg-black/20 px-3 focus-within:border-gold-hi focus-within:shadow-[0_0_0_3px_rgb(201_154_59/0.25)]">
             <SearchIcon size={18} className="flex-none text-gold" />
             <input ref={input} value={q} onChange={e => setQ(e.target.value)} onKeyDown={onInputKey} role="combobox" aria-expanded="true" aria-controls={listId} aria-activedescendant={activeId} aria-autocomplete="list" aria-describedby={`${uid}-help`} aria-label={t('searchInputLabel')} placeholder={t('searchPlaceholder')} enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} className="min-w-0 flex-1 bg-transparent py-3 text-base text-pearl outline-none placeholder:text-pearl/40" />
-            {q && <button onClick={() => { setQ(''); input.current?.focus() }} aria-label={t('searchClear')} className="grid size-8 flex-none place-items-center rounded-full text-pearl/70 hover:text-gold-hi"><X size={16} /></button>}
+            {q && <button onClick={() => { setQ(''); input.current?.focus() }} aria-label={t('searchClear')} className="grid size-11 flex-none place-items-center rounded-full text-pearl/70 hover:text-gold-hi"><X size={16} /></button>}
           </div>
           <button onClick={onClose} aria-label={t('searchClose')} className="grid size-11 flex-none place-items-center rounded-full border border-pearl/25 hover:border-gold-hi hover:text-gold-hi"><X size={18} /></button>
         </div>
@@ -168,8 +171,8 @@ function Group({ sec, activeId, onClearRecent, clearLabel }: { sec: Rendered; ac
   return (
     <div role="group" aria-labelledby={sec.titleId} className="mt-1">
       <div className="flex items-center justify-between px-3 pb-1 pt-2">
-        <p id={sec.titleId} className="text-xs font-semibold uppercase tracking-wider text-gold">{sec.title}</p>
-        {sec.key === 'recent' && <button onClick={onClearRecent} className="text-xs text-pearl/60 underline-offset-2 hover:text-gold-hi hover:underline">{clearLabel}</button>}
+        <p id={sec.titleId} className="text-sm font-semibold uppercase tracking-wider text-gold">{sec.title}</p>
+        {sec.key === 'recent' && <button onClick={onClearRecent} className="min-h-11 px-2 text-sm text-pearl/70 underline-offset-2 hover:text-gold-hi hover:underline">{clearLabel}</button>}
       </div>
       <div className={sec.row ? 'scrollbar-none flex gap-2 overflow-x-auto px-1 pb-1' : sec.key === 'popular' || sec.key === 'recent' ? 'grid sm:grid-cols-2' : 'grid'}>
         {sec.nodes.map(({ id, it }) => <div key={id} className={sec.row ? 'flex-none' : ''}>{it.node(id, id === activeId)}</div>)}

@@ -39,7 +39,7 @@ const en = {
     ['How do I know today’s gold and silver rate?', 'Check the rate board when it is updated, or call or message us for the latest rate.'],
     ['Where is the shop and when is it open?', 'We are on Registration Office Road, NGO’s Colony, Kamareddy. Hours are Monday to Saturday, 10 AM to 8 PM. Please call ahead on Sundays.'],
   ],
-  searchOpen: 'Search designs', searchPlaceholder: 'Search jhumkas, haram, bridal…', searchInputLabel: 'Search the catalogue', searchClose: 'Close search', searchClear: 'Clear search',
+  searchOpen: 'Search designs', searchPlaceholder: 'Search jhumkas, bridal… or a number like 112', searchInputLabel: 'Search the catalogue', searchClose: 'Close search', searchClear: 'Clear search',
   groupBrowse: 'Categories and occasions', groupDesigns: 'Designs', groupCategories: 'Browse by category', popularTitle: 'Popular searches', recentTitle: 'Recent searches', clearRecent: 'Clear',
   seeAll: 'See all results for', kindCategory: 'Category', kindOccasion: 'Occasion', kindTopic: 'Topic', alsoCalled: 'also called',
   noMatchTitle: 'We could not find a match for', noMatchBody: 'Try another word or pick a category. You can also ask us directly and we will help you find it.', askUsWa: 'Ask us on WhatsApp', tryCategories: 'Popular categories',
@@ -48,8 +48,11 @@ const en = {
   recentlyViewed: 'Recently viewed', recentlyViewedBody: 'Pick up where you left off.', carouselPrev: 'Previous', carouselNext: 'Next', carouselLabel: 'carousel', carouselPause: 'Pause automatic scrolling', carouselPlay: 'Play automatic scrolling', carouselSlide: 'Scroll position', badgeNew: 'New', viewDesign: 'View design', occasionCount: 'designs',
   rateStrip: 'Today’s rates', perGram: '/g', rateStripUpdated: 'Updated',
   bookVisit: 'Book a visit or video call', bookVisitNote: 'Message us on WhatsApp to choose a day and time to see designs in the shop or on a video call.',
+  noLabel: 'No.', haveNumber: 'Have a design number?', enterIt: 'Enter it', numberLabel: 'Design number', numberPlaceholder: 'e.g. 112', numberOpen: 'Open design',
+  numberNotFound: 'We could not find a design with number', numberNotFoundHelp: 'Please check the number. You can also ask us on WhatsApp and we will help.', numberNeed: 'Type the design number, for example 112.',
+  callAbout: 'Call about {no}', waAbout: 'WhatsApp about {no}', numberSearchHint: 'Design number',
   footerLinks: 'Quick links', footerAddress: 'Address', rights: 'All rights reserved.',
-  call: 'Call', whatsapp: 'WhatsApp', callNow: 'Call now', whatsappUs: 'WhatsApp us', lang: 'తెలుగు', langAria: 'Switch to Telugu',
+  call: 'Call', whatsapp: 'WhatsApp', callNow: 'Call now', whatsappUs: 'WhatsApp us', lang: 'తెలుగు', langShort: 'తె', langAria: 'Switch to Telugu',
 } as const
 
 type Dict = { [K in keyof typeof en]: (typeof en)[K] extends readonly unknown[] ? readonly (readonly string[])[] | readonly string[] : string }
@@ -90,7 +93,7 @@ const te: Dict = {
     ['ఈ రోజు బంగారం, వెండి రేటు ఎలా తెలుసుకోవాలి?', 'రేట్ బోర్డ్ అప్‌డేట్ అయినప్పుడు అక్కడ చూడండి, లేదా తాజా రేటు కోసం కాల్ లేదా మెసేజ్ చేయండి.'],
     ['షాప్ ఎక్కడ ఉంది, ఎప్పుడు తెరిచి ఉంటుంది?', 'రిజిస్ట్రేషన్ ఆఫీస్ రోడ్, NGO’s కాలనీ, కామారెడ్డిలో ఉన్నాము. సోమవారం నుండి శనివారం ఉదయం 10 నుండి రాత్రి 8 వరకు. ఆదివారం వచ్చే ముందు కాల్ చేయండి.'],
   ],
-  searchOpen: 'డిజైన్లు వెతకండి', searchPlaceholder: 'జూకాలు, హారం, వధువు… వెతకండి', searchInputLabel: 'కేటలాగ్‌లో వెతకండి', searchClose: 'శోధన మూసివేయండి', searchClear: 'శోధన తొలగించండి',
+  searchOpen: 'డిజైన్లు వెతకండి', searchPlaceholder: 'జూకాలు, వధువు… లేదా 112 వంటి నంబర్ వెతకండి', searchInputLabel: 'కేటలాగ్‌లో వెతకండి', searchClose: 'శోధన మూసివేయండి', searchClear: 'శోధన తొలగించండి',
   groupBrowse: 'వర్గాలు మరియు సందర్భాలు', groupDesigns: 'డిజైన్లు', groupCategories: 'వర్గం వారీగా చూడండి', popularTitle: 'ప్రసిద్ధ శోధనలు', recentTitle: 'ఇటీవలి శోధనలు', clearRecent: 'తొలగించండి',
   seeAll: 'అన్ని ఫలితాలు చూడండి', kindCategory: 'వర్గం', kindOccasion: 'సందర్భం', kindTopic: 'అంశం', alsoCalled: 'ఇలా కూడా అంటారు',
   noMatchTitle: 'ఇందుకు సరిపోయేవి దొరకలేదు', noMatchBody: 'వేరే పదం ప్రయత్నించండి లేదా ఒక వర్గం ఎంచుకోండి. మమ్మల్ని నేరుగా అడిగితే మేము వెతికి చెబుతాము.', askUsWa: 'WhatsApp లో మమ్మల్ని అడగండి', tryCategories: 'ప్రసిద్ధ వర్గాలు',
@@ -99,8 +102,11 @@ const te: Dict = {
   recentlyViewed: 'ఇటీవల చూసినవి', recentlyViewedBody: 'ఆపిన చోటు నుండి కొనసాగించండి.', carouselPrev: 'ముందుది', carouselNext: 'తర్వాతది', carouselLabel: 'క్యారౌసెల్', carouselPause: 'ఆటోమేటిక్ స్క్రోలింగ్ ఆపండి', carouselPlay: 'ఆటోమేటిక్ స్క్రోలింగ్ మొదలుపెట్టండి', carouselSlide: 'స్క్రోల్ స్థానం', badgeNew: 'కొత్త', viewDesign: 'డిజైన్ చూడండి', occasionCount: 'డిజైన్లు',
   rateStrip: 'ఈ రోజు రేట్లు', perGram: '/గ్రా', rateStripUpdated: 'తాజా తేదీ',
   bookVisit: 'షాప్ సందర్శన లేదా వీడియో కాల్ బుక్ చేయండి', bookVisitNote: 'షాప్‌లో లేదా వీడియో కాల్‌లో డిజైన్లు చూడటానికి రోజు, సమయం ఎంచుకోవడానికి WhatsApp లో మాకు సందేశం పంపండి.',
+  noLabel: 'నం.', haveNumber: 'డిజైన్ నంబర్ ఉందా?', enterIt: 'ఇక్కడ నమోదు చేయండి', numberLabel: 'డిజైన్ నంబర్', numberPlaceholder: 'ఉదా. 112', numberOpen: 'డిజైన్ తెరవండి',
+  numberNotFound: 'ఈ నంబర్ ఉన్న డిజైన్ దొరకలేదు', numberNotFoundHelp: 'దయచేసి నంబర్ సరిచూడండి. WhatsApp లో మమ్మల్ని అడగవచ్చు, మేము సహాయం చేస్తాము.', numberNeed: 'డిజైన్ నంబర్ టైప్ చేయండి, ఉదా. 112.',
+  callAbout: '{no} గురించి కాల్ చేయండి', waAbout: '{no} గురించి WhatsApp చేయండి', numberSearchHint: 'డిజైన్ నంబర్',
   footerLinks: 'త్వరిత లింకులు', footerAddress: 'చిరునామా', rights: 'అన్ని హక్కులూ ఆరక్షితం.',
-  call: 'కాల్', whatsapp: 'WhatsApp', callNow: 'కాల్ చేయండి', whatsappUs: 'WhatsApp చేయండి', lang: 'English', langAria: 'Switch to English',
+  call: 'కాల్', whatsapp: 'WhatsApp', callNow: 'కాల్ చేయండి', whatsappUs: 'WhatsApp చేయండి', lang: 'English', langShort: 'EN', langAria: 'Switch to English',
 }
 
 const dicts = { en, te } as const

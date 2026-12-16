@@ -20,21 +20,21 @@ export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }
         <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
           <img src="/logo-mark.png" alt="" width={44} height={44} className="size-11 flex-none rounded-full" />
           <span className="min-w-0 leading-tight">
-            <span className="block truncate font-serif text-[15px] sm:text-lg">{business.name}</span>
-            <span className="block truncate text-xs text-gold">{business.subtitle}</span>
+            <span className="block truncate font-serif text-sm sm:text-lg">{business.name}</span>
+            <span className="block truncate text-sm text-gold">{business.subtitle}</span>
           </span>
         </a>
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
-          {links.map(([label, href]) => <a key={href} href={href} className="py-2 text-sm text-pearl/75 transition hover:text-gold-hi">{label}</a>)}
+          {links.map(([label, href]) => <a key={href} href={href} className="py-3 text-base text-pearl/80 transition hover:text-gold-hi">{label}</a>)}
         </nav>
-        <div className="flex flex-none items-center gap-2">
+        <div className="flex flex-none items-center gap-1.5 sm:gap-2">
           <SearchControl onApply={onSearchApply} />
-          <button onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label={t('langAria')} className="min-h-10 rounded-full border border-gold/40 px-3.5 text-sm text-gold-hi transition hover:bg-gold hover:text-velvet">{t('lang')}</button>
-          <button onClick={() => list.setOpen(true)} aria-label={t('listOpen')} className="relative grid size-10 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
+          <button onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label={t('langAria')} className="min-h-11 min-w-11 rounded-full border border-gold/40 px-3 text-base text-gold-hi transition hover:bg-gold hover:text-velvet"><span className="sm:hidden">{t('langShort')}</span><span className="hidden sm:inline">{t('lang')}</span></button>
+          <button onClick={() => list.setOpen(true)} aria-label={t('listOpen')} className="relative grid size-11 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
             <Bookmark size={18} />
             {list.ids.length > 0 && <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-gold-hi px-1 text-[11px] font-bold text-velvet">{list.ids.length}</span>}
           </button>
-          <button className="grid size-10 place-items-center rounded-full border border-gold/40 text-gold-hi xl:hidden" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('menuClose') : t('menuOpen')}>
+          <button className="grid size-11 place-items-center rounded-full border border-gold/40 text-gold-hi xl:hidden" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('menuClose') : t('menuOpen')}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>

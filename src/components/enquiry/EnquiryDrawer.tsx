@@ -3,6 +3,7 @@ import { MessageCircle, Trash2, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { createListEnquiryUrl } from '../../lib/catalogueEnquiry'
 import { useI18n } from '../../i18n'
+import { DesignNo } from '../ui/DesignNo'
 import { useEnquiryList } from '../../state/enquiryList'
 
 export function EnquiryDrawer() {
@@ -48,9 +49,9 @@ export function EnquiryDrawer() {
                 <ul className="min-h-0 flex-1 divide-y divide-pearl/10 overflow-y-auto px-5">
                   {list.items.map(item => (
                     <li key={item.id} className="flex items-center gap-4 py-4">
-                      <img src={item.image} alt="" className="size-16 flex-none rounded-lg object-cover" style={{ objectPosition: item.imagePosition }} />
-                      <div className="min-w-0 flex-1"><p className="truncate font-serif text-lg">{item.name}</p><p className="text-xs text-gold">{label(item.category)}</p></div>
-                      <button onClick={() => list.remove(item.id)} aria-label={`${t('remove')}: ${item.name}`} className="grid size-10 flex-none cursor-pointer place-items-center rounded-full text-pearl/60 hover:bg-pearl/10 hover:text-gold-hi"><Trash2 size={17} /></button>
+                      <img src={item.image} alt="" loading="lazy" decoding="async" className="size-16 flex-none rounded-lg object-cover" style={{ objectPosition: item.imagePosition }} />
+                      <div className="min-w-0 flex-1"><DesignNo no={item.no} size="md" /><p className="mt-1 truncate font-serif text-lg">{item.name}</p><p className="text-sm text-gold">{label(item.category)}</p></div>
+                      <button onClick={() => list.remove(item.id)} aria-label={`${t('remove')}: ${t('noLabel')} ${item.no} ${item.name}`} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full text-pearl/60 hover:bg-pearl/10 hover:text-gold-hi"><Trash2 size={17} /></button>
                     </li>
                   ))}
                 </ul>
@@ -58,7 +59,7 @@ export function EnquiryDrawer() {
                   <label htmlFor="list-note" className="text-sm text-pearl/70">{t('listNote')}</label>
                   <textarea id="list-note" value={note} onChange={e => setNote(e.target.value)} rows={2} maxLength={300} className="field mt-2" />
                   <a href={createListEnquiryUrl(list.items, note)} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-4 w-full"><MessageCircle size={18} />{t('listSend')}</a>
-                  <button onClick={list.clear} className="mt-3 w-full cursor-pointer py-2 text-sm text-pearl/60 hover:text-gold-hi">{t('listClear')}</button>
+                  <button onClick={list.clear} className="mt-3 min-h-11 w-full cursor-pointer py-2 text-base text-pearl/70 hover:text-gold-hi">{t('listClear')}</button>
                 </div>
               </>
             )}

@@ -6,7 +6,7 @@ import { useEnquiryList } from '../../state/enquiryList'
 export function MobileBar() {
   const { t } = useI18n()
   const list = useEnquiryList()
-  const cell = 'flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-gold-hi'
+  const cell = 'flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-sm font-semibold text-gold-hi'
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-gold/30 bg-velvet-deep/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
       <a className={cell} href={phoneHref}><Phone size={18} />{t('call')}</a>

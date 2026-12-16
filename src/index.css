@@ -28,6 +28,8 @@ html[lang='te'] {
   html { scroll-behavior: smooth; scroll-padding-top: calc(88px + var(--strip-h, 0px)); background: var(--color-velvet-deep); -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-width: 320px; background: var(--color-velvet); color: var(--color-pearl); font-family: var(--font-sans); line-height: 1.6; text-rendering: optimizeLegibility; overflow-x: hidden; }
   html[lang='te'] body { line-height: 1.8; }
+  /* Telugu letters look smaller than Latin ones at the same size, so everything in rem scales up a little. */
+  html[lang='te'] { font-size: 106.25%; }
   h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; text-wrap: balance; }
   html[lang='te'] :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
   p { text-wrap: pretty; }
@@ -50,7 +52,7 @@ html[lang='te'] {
   .btn-line-gold { border: 1px solid rgb(201 154 59 / 0.6); color: var(--color-gold-hi); }
   .btn-line-gold:hover { background: var(--color-gold); color: var(--color-velvet); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .chip { min-height: 2.5rem; flex: none; border-radius: 999px; border: 1px solid rgb(201 154 59 / 0.25); padding: 0.4rem 1rem; font-size: 0.85rem; color: rgb(243 235 221 / 0.75); transition: all 0.2s; cursor: pointer; }
+  .chip { min-height: 2.75rem; flex: none; border-radius: 999px; border: 1px solid rgb(201 154 59 / 0.25); padding: 0.4rem 1rem; font-size: 1rem; color: rgb(243 235 221 / 0.8); transition: all 0.2s; cursor: pointer; }
   .chip:hover:not(:disabled) { border-color: var(--color-gold); color: var(--color-pearl); }
   .chip[aria-selected='true'], .chip[aria-pressed='true'] { background: var(--color-pearl); border-color: var(--color-pearl); color: var(--color-velvet); font-weight: 600; }
   .chip:disabled { opacity: 0.3; cursor: not-allowed; }

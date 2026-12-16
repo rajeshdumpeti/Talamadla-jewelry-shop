@@ -9,6 +9,7 @@ import { MobileBar } from './components/layout/MobileBar'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/sections/Hero'
 import { Collections } from './components/sections/Collections'
+import { NumberLookup } from './components/search/NumberLookup'
 import { HomeRows } from './components/sections/HomeRows'
 import { Catalogue } from './components/catalogue/Catalogue'
 import { Estimate } from './components/sections/Estimate'
@@ -51,6 +52,7 @@ export default function App() {
       <Header onSearchApply={applyTarget} />
       <main id="main">
         <Hero />
+        <div className="border-y border-gold/20 bg-wine/40 py-6"><div className="shell"><NumberLookup /></div></div>
         <Collections onSelect={selectCategory} />
         <HomeRows onOccasion={o => applyTarget({ kind: 'occasion', occasion: o })} />
         <Catalogue active={filter.category ?? 'All'} filter={filter} onSelect={selectCategory} />

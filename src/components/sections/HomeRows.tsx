@@ -4,17 +4,19 @@ import { occasionImages } from '../../data/categoryImages'
 import { createDesignAnchorId } from '../../lib/catalogueEnquiry'
 import { useRecentlyViewed } from '../../lib/recentlyViewed'
 import { useI18n } from '../../i18n'
+import { DesignNo } from '../ui/DesignNo'
 import { Carousel } from '../ui/Carousel'
 
 function DesignCard({ item, badge }: { item: CatalogueItem; badge?: string }) {
   const { t, label } = useI18n()
   return (
-    <a href={`#${createDesignAnchorId(item)}`} className="group block" aria-label={`${t('viewDesign')}: ${item.name}`} draggable={false}>
+    <a href={`#${createDesignAnchorId(item)}`} className="group block" aria-label={`${t('viewDesign')}: ${t('noLabel')} ${item.no} ${item.name}`} draggable={false}>
       <div className="arch relative aspect-[4/5] overflow-hidden bg-wine ring-1 ring-gold/25 transition group-hover:ring-gold-hi">
         <img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: item.imagePosition }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-        {badge && <span className="absolute left-3 top-[16%] rounded-full bg-gold-hi px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-velvet">{badge}</span>}
+        {badge && <span className="absolute left-3 top-[16%] rounded-full bg-gold-hi px-2.5 py-0.5 text-sm font-bold uppercase tracking-wide text-velvet">{badge}</span>}
       </div>
-      <p className="mt-3 text-xs text-gold">{label(item.category)}</p>
+      <DesignNo no={item.no} size="md" className="mt-3" />
+      <p className="mt-2 text-sm text-gold">{label(item.category)}</p>
       <p className="mt-1 font-serif text-lg leading-snug">{item.name}</p>
     </a>
   )
