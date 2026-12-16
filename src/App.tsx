@@ -8,6 +8,7 @@ import { MobileBar } from './components/layout/MobileBar'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/sections/Hero'
 import { Collections } from './components/sections/Collections'
+import { HomeRows } from './components/sections/HomeRows'
 import { Catalogue } from './components/catalogue/Catalogue'
 import { Estimate } from './components/sections/Estimate'
 import { EnquiryForm } from './components/sections/EnquiryForm'
@@ -49,6 +50,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Collections onSelect={selectCategory} />
+        <HomeRows onOccasion={o => applyTarget({ kind: 'occasion', occasion: o })} />
         <Catalogue active={filter.category ?? 'All'} filter={filter} onSelect={selectCategory} />
         <Estimate />
         <EnquiryForm />
