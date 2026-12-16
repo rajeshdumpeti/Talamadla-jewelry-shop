@@ -112,9 +112,11 @@ export function Catalogue({ active, filter, onSelect }: { active: Category; filt
                     </button>
                   </div>
                   <div className="mt-4">
-                    <DesignNo no={item.no} size="lg" />
-                    <p className="mt-3 text-sm text-gold">{label(item.category)} · {label(item.audience)}</p>
-                    <h3 className="mt-1.5 text-xl leading-snug">{item.name}</h3>
+                    <p className="text-sm text-gold">{label(item.category)} · {label(item.audience)}</p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                      <h3 className="text-xl leading-snug">{item.name}</h3>
+                      <DesignNo no={item.no} size="sm" />
+                    </div>
                     <p className="mt-2 hidden text-base leading-7 text-pearl/70 sm:block">{item.description}</p>
                     <a href={createWhatsAppEnquiryUrl(item)} target="_blank" rel="noopener noreferrer" aria-label={`${t('enquireWa')}: ${t('noLabel')} ${item.no} ${item.name}`} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold/45 px-3 text-base font-semibold text-gold-hi transition hover:bg-gold hover:text-velvet"><MessageCircle size={16} className="hidden sm:block" />{t('enquireWa')}</a>
                   </div>

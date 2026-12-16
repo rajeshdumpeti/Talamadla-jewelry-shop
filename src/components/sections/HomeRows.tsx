@@ -15,9 +15,11 @@ function DesignCard({ item, badge }: { item: CatalogueItem; badge?: string }) {
         <img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: item.imagePosition }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         {badge && <span className="absolute left-3 top-[16%] rounded-full bg-gold-hi px-2.5 py-0.5 text-sm font-bold uppercase tracking-wide text-velvet">{badge}</span>}
       </div>
-      <DesignNo no={item.no} size="md" className="mt-3" />
-      <p className="mt-2 text-sm text-gold">{label(item.category)}</p>
-      <p className="mt-1 font-serif text-lg leading-snug">{item.name}</p>
+      <p className="mt-3 text-sm text-gold">{label(item.category)}</p>
+      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <p className="font-serif text-lg leading-snug">{item.name}</p>
+        <DesignNo no={item.no} size="sm" />
+      </div>
     </a>
   )
 }
