@@ -13,7 +13,7 @@ export function Hero() {
       <div className="shell relative grid items-center gap-10 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-14 md:py-20">
         <div className="order-2 md:order-1">
           <p className="mb-5 flex items-center gap-2 text-sm text-gold-hi"><MapPin size={16} />{t('heroPlace')}</p>
-          <motion.h1 initial={reduced ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease: [0.2, 0.7, 0.2, 1] }} className="text-[clamp(2.6rem,6.4vw,5.2rem)]">{t('heroTitle')}</motion.h1>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease: [0.2, 0.7, 0.2, 1] }} className="text-[clamp(2.28rem,5.6vw,4.55rem)]">{t('heroTitle')}</motion.h1>
           <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.85 }} className="mt-6 max-w-[34rem] text-lg leading-8 text-pearl/75">{t('heroSub')}</motion.p>
           <motion.div initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.05 }} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a className="btn btn-gold" href="#catalogue">{t('heroCta')}<ArrowDown size={17} /></a>

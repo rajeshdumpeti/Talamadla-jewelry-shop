@@ -6,6 +6,19 @@
 @import 'tailwindcss';
 
 @theme {
+
+  /* One knob for text size across the whole site. 1 = Tailwind's default sizes; spacing and tap targets are not affected. */
+  --type-scale: 0.875;
+  --text-xs: calc(0.75rem * var(--type-scale));
+  --text-sm: calc(0.875rem * var(--type-scale));
+  --text-base: calc(1rem * var(--type-scale));
+  --text-lg: calc(1.125rem * var(--type-scale));
+  --text-xl: calc(1.25rem * var(--type-scale));
+  --text-2xl: calc(1.5rem * var(--type-scale));
+  --text-3xl: calc(1.875rem * var(--type-scale));
+  --text-4xl: calc(2.25rem * var(--type-scale));
+  --text-5xl: calc(3rem * var(--type-scale));
+  --text-6xl: calc(3.75rem * var(--type-scale));
   --color-velvet: #2a0e15;
   --color-velvet-deep: #1f0a10;
   --color-wine: #4a1424;
@@ -26,7 +39,7 @@ html[lang='te'] {
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: calc(88px + var(--strip-h, 0px)); background: var(--color-velvet-deep); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-width: 320px; background: var(--color-velvet); color: var(--color-pearl); font-family: var(--font-sans); line-height: 1.6; text-rendering: optimizeLegibility; overflow-x: hidden; }
+  body { margin: 0; font-size: calc(1rem * var(--type-scale)); min-width: 320px; background: var(--color-velvet); color: var(--color-pearl); font-family: var(--font-sans); line-height: 1.6; text-rendering: optimizeLegibility; overflow-x: hidden; }
   html[lang='te'] body { line-height: 1.8; }
   /* Telugu letters look smaller than Latin ones at the same size, so everything in rem scales up a little. */
   html[lang='te'] { font-size: 106.25%; }
@@ -43,7 +56,7 @@ html[lang='te'] {
 @layer components {
   .shell { width: min(100% - 2rem, 1200px); margin-inline: auto; }
   .band { padding-block: clamp(4rem, 8vw, 7rem); }
-  .btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 999px; padding: 0.75rem 1.5rem; font-size: 0.9rem; font-weight: 600; transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s; cursor: pointer; }
+  .btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 999px; padding: 0.75rem 1.5rem; font-size: calc(0.9rem * var(--type-scale)); font-weight: 600; transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s; cursor: pointer; }
   .btn:active { transform: scale(0.98); }
   .btn-gold { background: linear-gradient(115deg, #b78529, #e6c16f 52%, #c4922f); color: var(--color-velvet); }
   .btn-gold:hover { background: linear-gradient(115deg, #c4922f, #f0d086 52%, #cf9d3a); }
@@ -52,7 +65,7 @@ html[lang='te'] {
   .btn-line-gold { border: 1px solid rgb(201 154 59 / 0.6); color: var(--color-gold-hi); }
   .btn-line-gold:hover { background: var(--color-gold); color: var(--color-velvet); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .chip { min-height: 2.75rem; flex: none; border-radius: 999px; border: 1px solid rgb(201 154 59 / 0.25); padding: 0.4rem 1rem; font-size: 1rem; color: rgb(243 235 221 / 0.8); transition: all 0.2s; cursor: pointer; }
+  .chip { min-height: 2.75rem; flex: none; border-radius: 999px; border: 1px solid rgb(201 154 59 / 0.25); padding: 0.4rem 1rem; font-size: calc(1rem * var(--type-scale)); color: rgb(243 235 221 / 0.8); transition: all 0.2s; cursor: pointer; }
   .chip:hover:not(:disabled) { border-color: var(--color-gold); color: var(--color-pearl); }
   .chip[aria-selected='true'], .chip[aria-pressed='true'] { background: var(--color-pearl); border-color: var(--color-pearl); color: var(--color-velvet); font-weight: 600; }
   .chip:disabled { opacity: 0.3; cursor: not-allowed; }
