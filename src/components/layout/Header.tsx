@@ -16,7 +16,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
       <div className="shell flex h-[72px] items-center justify-between gap-3">
         <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
-          <span aria-hidden className="grid size-11 flex-none place-items-center rounded-full border border-gold/60 font-serif text-2xl italic text-gold-hi">T</span>
+          <img src="/logo-mark.png" alt="" width={44} height={44} className="size-11 flex-none rounded-full" />
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-serif text-[15px] sm:text-lg">{business.name}</span>
             <span className="block truncate text-xs text-gold">{business.subtitle}</span>

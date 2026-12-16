@@ -1,6 +1,6 @@
 # Talamadla Venkaiah & Sons, Jewelry Works
 
-Catalogue and enquiry website for the shop in Kamareddy. Built with Vite, React, Tailwind and Motion. Deploys to GitHub Pages on every push to `main`.
+Catalogue and enquiry website for the shop in Kamareddy. Built with Vite, React, Tailwind and Motion. Hosted on Netlify at https://talamadlavenkaiahandsons.com. Every push to `main` deploys automatically; other branches get preview links.
 
 ## What visitors can do
 - Browse designs by collection, category and who it is for, and open a zoomable preview.
@@ -30,3 +30,11 @@ npm install
 npm run dev
 npm run build
 ```
+
+## Deploy (Netlify, free plan)
+1. Netlify, then Add new project, then Import from GitHub, and pick this repo. `netlify.toml` already sets the build (`npm run build`, publish `dist`).
+2. Project configuration, then Domain management, then Add a domain: `talamadlavenkaiahandsons.com`. Make the bare domain primary so `www` redirects to it.
+3. At the domain registrar, add the DNS records Netlify shows (usually an `A` record for the bare domain and a `CNAME` for `www`). HTTPS is issued automatically.
+4. From then on, `git push` to `main` is the whole deploy process.
+
+Brand: the logo source is in `brand/`. The header and favicon use a round crop of the crest (`public/logo-mark.png`). Replace it with a higher-resolution file when the original is available.

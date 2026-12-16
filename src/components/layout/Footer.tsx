@@ -9,6 +9,7 @@ export function Footer() {
     <footer id="contact" className="border-t border-gold/25 bg-velvet-deep pb-24 pt-16 md:pb-10">
       <div className="shell grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
+          <img src="/logo-mark.png" alt="" width={72} height={72} className="mb-4 size-[72px] rounded-full" />
           <p className="font-serif text-3xl">{business.name}</p>
           <p className="mt-1 text-sm text-gold">{business.subtitle}</p>
           <p className="mt-5 max-w-sm font-serif text-lg italic text-pearl/70">{business.tagline}</p>

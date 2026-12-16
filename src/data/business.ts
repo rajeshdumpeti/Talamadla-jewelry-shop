@@ -15,7 +15,7 @@ export const business = {
     { days: 'Monday to Saturday', time: '10:00 AM to 8:00 PM' },
     { days: 'Sunday', time: 'Please call ahead' },
   ],
-  siteUrl: 'https://rajeshdumpeti.github.io/Talamadla-jewelry-shop/',
+  siteUrl: 'https://talamadlavenkaiahandsons.com/',
 } as const
 
 export const phoneHref = `tel:${business.ownerPhone}`

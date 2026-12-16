@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajeshdumpeti.github.io/Talamadla-jewelry-shop/sitemap.xml
+Sitemap: https://talamadlavenkaiahandsons.com/sitemap.xml
