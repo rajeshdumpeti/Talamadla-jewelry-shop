@@ -113,9 +113,9 @@ export function Catalogue({ active, filter, onSelect }: { active: Category; filt
                   </div>
                   <div className="mt-4">
                     <p className="text-sm text-gold">{label(item.category)} · {label(item.audience)}</p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                      <h3 className="text-xl leading-snug">{item.name}</h3>
-                      <DesignNo no={item.no} size="sm" />
+                    <div className="mt-1.5 flex items-start justify-between gap-2">
+                      <h3 className="min-w-0 text-lg leading-snug [overflow-wrap:anywhere] sm:text-xl">{item.name}</h3>
+                      <DesignNo no={item.no} size="sm" className="mt-0.5 flex-none border max-sm:px-2 max-sm:text-sm" />
                     </div>
                     <p className="mt-2 hidden text-base leading-7 text-pearl/70 sm:block">{item.description}</p>
                     <a href={createWhatsAppEnquiryUrl(item)} target="_blank" rel="noopener noreferrer" aria-label={`${t('enquireWa')}: ${t('noLabel')} ${item.no} ${item.name}`} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold/45 px-3 text-base font-semibold text-gold-hi transition hover:bg-gold hover:text-velvet"><MessageCircle size={16} className="hidden sm:block" />{t('enquireWa')}</a>

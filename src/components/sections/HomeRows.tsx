@@ -16,9 +16,9 @@ function DesignCard({ item, badge }: { item: CatalogueItem; badge?: string }) {
         {badge && <span className="absolute left-3 top-[16%] rounded-full bg-gold-hi px-2.5 py-0.5 text-sm font-bold uppercase tracking-wide text-velvet">{badge}</span>}
       </div>
       <p className="mt-3 text-sm text-gold">{label(item.category)}</p>
-      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <p className="font-serif text-lg leading-snug">{item.name}</p>
-        <DesignNo no={item.no} size="sm" />
+      <div className="mt-1 flex items-start justify-between gap-2">
+        <p className="min-w-0 font-serif text-lg leading-snug [overflow-wrap:anywhere]">{item.name}</p>
+        <DesignNo no={item.no} size="sm" className="mt-0.5 flex-none border max-sm:px-2 max-sm:text-sm" />
       </div>
     </a>
   )
