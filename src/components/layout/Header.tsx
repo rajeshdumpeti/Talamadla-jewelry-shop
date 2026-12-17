@@ -6,26 +6,29 @@ import { useI18n } from '../../i18n'
 import { useEnquiryList } from '../../state/enquiryList'
 import type { Target } from '../../lib/search'
 import { SearchControl } from '../search/Search'
+import { Link } from '../ui/Link'
+import { useRoute } from '../../lib/router'
 
 export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }) {
   const [open, setOpen] = useState(false)
   const { t, lang, setLang } = useI18n()
   const list = useEnquiryList()
+  const route = useRoute()
   const links = [
-    [t('navCollections'), '#collections'], [t('navCatalogue'), '#catalogue'], [t('navEstimate'), '#estimate'], [t('navAbout'), '#about'], [t('navVisit'), '#visit'], [t('navContact'), '#contact'],
+    [t('navCollections'), '/#collections'], [t('navCatalogue'), '/catalogue'], [t('navAbout'), '/#about'], [t('navVisit'), '/#visit'], [t('navContact'), '#contact'],
   ] as const
   return (
     <header className="fixed inset-x-0 top-[var(--strip-h,0px)] z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
       <div className="shell flex h-[72px] items-center justify-between gap-3">
-        <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
+        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
           <img src="/logo-mark.png" alt="" width={44} height={44} className="size-11 flex-none rounded-full" />
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-serif text-sm sm:text-lg">{business.name}</span>
             <span className="block truncate text-sm text-gold">{business.subtitle}</span>
           </span>
-        </a>
+        </Link>
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
-          {links.map(([label, href]) => <a key={href} href={href} className="py-3 text-base text-pearl/80 transition hover:text-gold-hi">{label}</a>)}
+          {links.map(([label, href]) => <Link key={href} to={href} aria-current={href === '/catalogue' && route.name === 'catalogue' ? 'page' : undefined} className="py-3 text-base text-pearl/80 transition hover:text-gold-hi aria-[current=page]:text-gold-hi">{label}</Link>)}
         </nav>
         <div className="flex flex-none items-center gap-1.5 sm:gap-2">
           <SearchControl onApply={onSearchApply} />
@@ -43,7 +46,7 @@ export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }
         {open && (
           <motion.nav id="mobile-menu" aria-label="Mobile" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-gold/15 bg-velvet-deep xl:hidden">
             <div className="shell flex flex-col py-2">
-              {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} className="border-b border-pearl/10 py-4 text-base text-pearl/85">{label}</a>)}
+              {links.map(([label, href]) => <Link key={href} to={href} onClick={() => setOpen(false)} className="border-b border-pearl/10 py-4 text-base text-pearl/85">{label}</Link>)}
             </div>
           </motion.nav>
         )}

@@ -1,28 +1,30 @@
-// Fails the build if any design in src/data/catalogue.ts has a missing,
-// duplicate, non-integer or below-100 design number.
-import { readFileSync } from 'node:fs'
+// Fails the build if the design numbers are wrong:
+//  - a number is missing, duplicated, not a whole number, or below 100
+//  - a design in the list has no number in the lock file (or the lock gives it another one)
+//  - a number in the lock file is given to two photos, or is at or above the "next" counter (could be reused)
+//  - a design's pictures are missing from public/catalogue
+import { readFileSync, existsSync } from 'node:fs'
 
-const file = new URL('../src/data/catalogue.ts', import.meta.url)
-const lines = readFileSync(file, 'utf8').split('\n')
-const seen = new Map()
+const manifest = JSON.parse(readFileSync(new URL('../src/data/catalogue.manifest.json', import.meta.url), 'utf8'))
+const lock = JSON.parse(readFileSync(new URL('../src/data/design-numbers.lock.json', import.meta.url), 'utf8'))
 const problems = []
-let designs = 0
 
-lines.forEach((line, i) => {
-  const id = line.match(/^\s*\{ id: '([^']+)'/)?.[1]
-  if (!id) return
-  designs++
-  const raw = line.match(/\bno:\s*([^,\s}]+)/)?.[1]
-  if (raw === undefined) return problems.push(`line ${i + 1}: "${id}" has no design number (no:)`)
-  const no = Number(raw)
-  if (!Number.isInteger(no) || no < 100) return problems.push(`line ${i + 1}: "${id}" has an invalid number "${raw}" (must be a whole number from 100)`)
-  if (seen.has(no)) return problems.push(`line ${i + 1}: number ${no} is used by both "${seen.get(no)}" and "${id}"`)
-  seen.set(no, id)
-})
+const seen = new Set()
+for (const it of manifest.items) {
+  if (!Number.isInteger(it.no) || it.no < 100) problems.push(`design ${it.no}: number must be a whole number from 100`)
+  if (seen.has(it.no)) problems.push(`design number ${it.no} is used twice`)
+  seen.add(it.no)
+  if (it.no >= lock.next) problems.push(`design ${it.no} is at or above the lock's next number (${lock.next})`)
+  for (const f of [`${it.no}-t.webp`, `${it.no}-m.webp`]) if (!existsSync(new URL(`../public/catalogue/${f}`, import.meta.url))) problems.push(`missing picture public/catalogue/${f}`)
+}
+const locked = Object.values(lock.numbers)
+if (new Set(locked).size !== locked.length) problems.push('the lock file gives one number to two photos')
+for (const n of locked) if (n >= lock.next) problems.push(`lock number ${n} is at or above next (${lock.next})`)
+for (const n of seen) if (!locked.includes(n)) problems.push(`design ${n} is not in the lock file. Run npm run catalogue`)
+if (manifest.items.length === 0) problems.push('the catalogue is empty')
 
-if (designs === 0) problems.push('no designs found. Did the catalogue format change?')
 if (problems.length) {
-  console.error('Catalogue number check FAILED:\n  ' + problems.join('\n  '))
+  console.error('Catalogue number check FAILED:\n  ' + problems.slice(0, 20).join('\n  '))
   process.exit(1)
 }
-console.log(`Catalogue numbers OK: ${designs} designs, ${Math.min(...seen.keys())} to ${Math.max(...seen.keys())}.`)
+console.log(`Catalogue numbers OK: ${manifest.items.length} designs, ${Math.min(...seen)} to ${Math.max(...seen)}, next number ${lock.next}.`)

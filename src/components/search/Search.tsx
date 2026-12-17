@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, Clock, Search as SearchIcon, X } from 'lucide-react'
-import { categoryImages } from '../../data/categoryImages'
+import { collectionCards } from '../../data/catalogue'
 import type { CatalogueItem } from '../../data/catalogue'
 import { openDesign as openDesignViewer } from '../../lib/nav'
 import { parseDesignNumber } from '../../lib/designNo'
@@ -84,20 +84,20 @@ function SearchPanel({ onClose, onApply }: { onClose: () => void; onApply: (t: T
       <div id={id} role="option" aria-selected={on} className={optClass(on)} onMouseDown={e => e.preventDefault()} onClick={() => applyTarget(tp.target)}>
         <SearchIcon size={16} className="flex-none text-gold" />
         <span className="min-w-0 flex-1 truncate">{tp.label}{tp.via && <span className="text-pearl/50"> · {t('alsoCalled')} “{tp.via}”</span>}</span>
-        <span className="flex-none text-sm text-gold">{tp.type === 'category' ? t('kindCategory') : tp.type === 'occasion' ? t('kindOccasion') : t('kindTopic')}</span>
+        <span className="flex-none text-sm text-gold">{tp.type === 'category' ? t('kindCategory') : t('kindTopic')}</span>
       </div>) })) })
     if (shown.length) sections.push({ key: 'designs', title: t('groupDesigns'), titleId: `${uid}-g-designs`, items: [
       ...shown.map(({ item }) => ({ id: item.id, run: () => openDesign(item), node: (id: string, on: boolean) => (
         <div id={id} role="option" aria-selected={on} className={optClass(on)} onMouseDown={e => e.preventDefault()} onClick={() => openDesign(item)}>
-          <img src={item.image} alt="" width={44} height={44} loading="lazy" decoding="async" style={{ objectPosition: item.imagePosition }} className="size-11 flex-none rounded-lg object-cover ring-1 ring-gold/30" />
-          <span className="min-w-0 flex-1"><span className="block truncate">{item.name}</span><span className="block truncate text-sm text-gold">{label(item.category)}</span></span><DesignNo no={item.no} size="sm" className="flex-none" />
+          <img src={item.image} alt="" width={44} height={44} loading="lazy" decoding="async" style={{ backgroundColor: item.color }} className="size-11 flex-none rounded-lg object-cover ring-1 ring-gold/30" />
+          <span className="min-w-0 flex-1"><span className="block truncate">{label(item.category)}</span></span><DesignNo no={item.no} size="sm" className="flex-none" />
         </div>) })),
       ...(numHit ? [] : [{ id: 'all', run: () => applyQuery(q), node: (id: string, on: boolean) => <div id={id} role="option" aria-selected={on} className={cn(optClass(on), 'font-semibold text-gold-hi')} onMouseDown={e => e.preventDefault()} onClick={() => applyQuery(q)}><span className="flex-1 truncate">{t('seeAll')} “{q.trim()}” ({designs.length})</span><ArrowRight size={16} /></div> }]),
     ] })
   }
   sections.push({ key: 'cats', title: noResults ? t('tryCategories') : t('groupCategories'), titleId: `${uid}-g-cats`, row: true, items: cats.map(c => ({ id: c.category, run: () => applyTarget({ kind: 'category', category: c.category }), node: (id, on) => (
     <div id={id} role="option" aria-selected={on} onMouseDown={e => e.preventDefault()} onClick={() => applyTarget({ kind: 'category', category: c.category })} className={cn('w-[108px] flex-none cursor-pointer md:w-[100px] rounded-xl p-1.5 text-center transition', on ? 'bg-wine ring-1 ring-gold/60' : 'hover:bg-wine/60')}>
-      <img src={categoryImages[c.category].src} alt="" width={92} height={112} loading="lazy" decoding="async" style={{ objectPosition: categoryImages[c.category].position }} className="arch mx-auto h-[112px] w-[92px] object-cover ring-1 ring-gold/30 md:h-[84px] md:w-[70px]" />
+      <img src={collectionCards.find(k => k.title === c.category)?.image} alt="" width={92} height={112} loading="lazy" decoding="async" className="arch mx-auto h-[112px] w-[92px] object-cover ring-1 ring-gold/30 md:h-[84px] md:w-[70px]" />
       <span className="mt-2 line-clamp-2 block text-sm leading-5">{c.label}</span>
     </div>) })) })
 

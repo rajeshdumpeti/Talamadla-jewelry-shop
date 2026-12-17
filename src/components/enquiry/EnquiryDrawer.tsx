@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { MessageCircle, Trash2, X } from 'lucide-react'
+import { ChevronRight, MessageCircle, Trash2, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { createListEnquiryUrl } from '../../lib/catalogueEnquiry'
 import { useI18n } from '../../i18n'
 import { DesignNo } from '../ui/DesignNo'
+import { openDesign } from '../../lib/nav'
 import { useEnquiryList } from '../../state/enquiryList'
 
 export function EnquiryDrawer() {
@@ -48,10 +49,13 @@ export function EnquiryDrawer() {
               <>
                 <ul className="min-h-0 flex-1 divide-y divide-pearl/10 overflow-y-auto px-5">
                   {list.items.map(item => (
-                    <li key={item.id} className="flex items-center gap-4 py-4">
-                      <img src={item.image} alt="" loading="lazy" decoding="async" className="size-16 flex-none rounded-lg object-cover" style={{ objectPosition: item.imagePosition }} />
-                      <div className="min-w-0 flex-1"><DesignNo no={item.no} size="md" /><p className="mt-1 truncate font-serif text-lg">{item.name}</p><p className="text-sm text-gold">{label(item.category)}</p></div>
-                      <button onClick={() => list.remove(item.id)} aria-label={`${t('remove')}: ${t('noLabel')} ${item.no} ${item.name}`} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full text-pearl/60 hover:bg-pearl/10 hover:text-gold-hi"><Trash2 size={17} /></button>
+                    <li key={item.id} className="flex items-center gap-2 py-3">
+                      <button onClick={() => { list.setOpen(false); openDesign(item.no, { fromList: true }) }} aria-label={`${t('viewLarge')}: ${t('noLabel')} ${item.no}, ${label(item.category)}`} className="flex min-h-16 min-w-0 flex-1 cursor-pointer items-center gap-4 rounded-xl p-1 text-left transition hover:bg-pearl/5">
+                        <img src={item.image} alt="" loading="lazy" decoding="async" className="size-16 flex-none rounded-lg object-cover" style={{ backgroundColor: item.color }} />
+                        <div className="min-w-0 flex-1"><DesignNo no={item.no} size="md" /><p className="mt-1 truncate font-serif text-lg">{label(item.category)}</p></div>
+                        <ChevronRight size={18} className="flex-none text-gold" />
+                      </button>
+                      <button onClick={() => list.remove(item.id)} aria-label={`${t('remove')}: ${t('noLabel')} ${item.no}`} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full text-pearl/60 hover:bg-pearl/10 hover:text-gold-hi"><Trash2 size={17} /></button>
                     </li>
                   ))}
                 </ul>

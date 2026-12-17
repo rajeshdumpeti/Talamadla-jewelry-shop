@@ -51,6 +51,10 @@ const en = {
   noLabel: 'No.', haveNumber: 'Have a design number?', enterIt: 'Enter it', numberLabel: 'Design number', numberPlaceholder: 'e.g. 112', numberOpen: 'Open design',
   numberNotFound: 'We could not find a design with number', numberNotFoundHelp: 'Please check the number. You can also ask us on WhatsApp and we will help.', numberNeed: 'Type the design number, for example 112.',
   callAbout: 'Call about {no}', waAbout: 'WhatsApp about {no}', numberSearchHint: 'Design number',
+  catAll: 'All', showMore: 'Show more', showingOf: 'Showing', ofWord: 'of', shareWa: 'Share on WhatsApp', moreLike: 'More like this', prevDesign: 'Previous design', nextDesign: 'Next design', categoriesNav: 'Categories',
+  sendPhotoTitle: 'Did not find what you wanted?', sendPhotoBody: 'Send us a photo or tell us what you are looking for, and we will see what is possible.', sendPhotoBtn: 'Send a photo on WhatsApp',
+  browseAll: 'Browse all designs', sheetBadge: 'Sheet', sheetNote: 'This photo shows many pieces. Tell us which one you like when you call or message.', designsCount: 'designs', loadingMore: 'Loading more designs',
+  catalogueSeoTitle: 'Gold jewellery designs', shareMessage: 'Have a look at this design from Talamadla Venkaiah & Sons',
   footerLinks: 'Quick links', footerAddress: 'Address', rights: 'All rights reserved.',
   call: 'Call', whatsapp: 'WhatsApp', callNow: 'Call now', whatsappUs: 'WhatsApp us', lang: 'తెలుగు', langShort: 'తె', langAria: 'Switch to Telugu',
 } as const
@@ -105,6 +109,10 @@ const te: Dict = {
   noLabel: 'నం.', haveNumber: 'డిజైన్ నంబర్ ఉందా?', enterIt: 'ఇక్కడ నమోదు చేయండి', numberLabel: 'డిజైన్ నంబర్', numberPlaceholder: 'ఉదా. 112', numberOpen: 'డిజైన్ తెరవండి',
   numberNotFound: 'ఈ నంబర్ ఉన్న డిజైన్ దొరకలేదు', numberNotFoundHelp: 'దయచేసి నంబర్ సరిచూడండి. WhatsApp లో మమ్మల్ని అడగవచ్చు, మేము సహాయం చేస్తాము.', numberNeed: 'డిజైన్ నంబర్ టైప్ చేయండి, ఉదా. 112.',
   callAbout: '{no} గురించి కాల్ చేయండి', waAbout: '{no} గురించి WhatsApp చేయండి', numberSearchHint: 'డిజైన్ నంబర్',
+  catAll: 'అన్నీ', showMore: 'ఇంకా చూపండి', showingOf: 'చూపిస్తున్నవి', ofWord: 'లో', shareWa: 'WhatsApp లో షేర్ చేయండి', moreLike: 'ఇలాంటివి మరిన్ని', prevDesign: 'ముందు డిజైన్', nextDesign: 'తర్వాత డిజైన్', categoriesNav: 'వర్గాలు',
+  sendPhotoTitle: 'మీకు కావలసినది దొరకలేదా?', sendPhotoBody: 'ఫోటో పంపండి లేదా మీకు ఏమి కావాలో చెప్పండి, ఏమి సాధ్యమో చూస్తాము.', sendPhotoBtn: 'WhatsApp లో ఫోటో పంపండి',
+  browseAll: 'అన్ని డిజైన్లు చూడండి', sheetBadge: 'షీట్', sheetNote: 'ఈ ఫోటోలో చాలా ఆభరణాలు ఉన్నాయి. కాల్ లేదా మెసేజ్ చేసేటప్పుడు మీకు నచ్చినది ఏదో చెప్పండి.', designsCount: 'డిజైన్లు', loadingMore: 'మరిన్ని డిజైన్లు లోడ్ అవుతున్నాయి',
+  catalogueSeoTitle: 'బంగారు ఆభరణాల డిజైన్లు', shareMessage: 'తాళమడ్ల వెంకయ్య & సన్స్ నుండి ఈ డిజైన్ చూడండి',
   footerLinks: 'త్వరిత లింకులు', footerAddress: 'చిరునామా', rights: 'అన్ని హక్కులూ ఆరక్షితం.',
   call: 'కాల్', whatsapp: 'WhatsApp', callNow: 'కాల్ చేయండి', whatsappUs: 'WhatsApp చేయండి', lang: 'English', langShort: 'EN', langAria: 'Switch to English',
 }

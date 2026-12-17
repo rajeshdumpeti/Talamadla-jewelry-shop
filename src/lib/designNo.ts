@@ -1,6 +1,6 @@
-import { catalogue, type CatalogueItem } from '../data/catalogue'
+import { byNo, type CatalogueItem } from '../data/catalogue'
 
-export const findByNo = (no: number): CatalogueItem | undefined => catalogue.find(i => i.no === no)
+export const findByNo = (no: number): CatalogueItem | undefined => byNo.get(no)
 
 /** Telugu digits to ordinary digits, so "౧౧౨" works like "112". */
 const asciiDigits = (s: string) => s.replace(/[౦-౯]/g, c => String(c.charCodeAt(0) - 0x0c66))

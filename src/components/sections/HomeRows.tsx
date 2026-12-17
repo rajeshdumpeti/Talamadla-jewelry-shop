@@ -1,26 +1,25 @@
 import { ArrowRight } from 'lucide-react'
-import { catalogue, occasions, type CatalogueItem, type Occasion } from '../../data/catalogue'
-import { occasionImages } from '../../data/categoryImages'
-import { createDesignAnchorId } from '../../lib/catalogueEnquiry'
+import { catalogue, featuredItems, newItems, type CatalogueItem } from '../../data/catalogue'
 import { useRecentlyViewed } from '../../lib/recentlyViewed'
+import { catalogueUrl, designUrl } from '../../lib/router'
 import { useI18n } from '../../i18n'
-import { DesignNo } from '../ui/DesignNo'
 import { Carousel } from '../ui/Carousel'
+import { DesignNo } from '../ui/DesignNo'
+import { Link } from '../ui/Link'
 
-function DesignCard({ item, badge }: { item: CatalogueItem; badge?: string }) {
+function DesignTile({ item, badge }: { item: CatalogueItem; badge?: string }) {
   const { t, label } = useI18n()
   return (
-    <a href={`#${createDesignAnchorId(item)}`} className="group block" aria-label={`${t('viewDesign')}: ${t('noLabel')} ${item.no} ${item.name}`} draggable={false}>
-      <div className="arch relative aspect-[4/5] overflow-hidden bg-wine ring-1 ring-gold/25 transition group-hover:ring-gold-hi">
-        <img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: item.imagePosition }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+    <Link to={designUrl(item.no)} modal noScroll className="group block" aria-label={`${t('viewDesign')}: ${t('noLabel')} ${item.no}, ${label(item.category)}`} draggable={false}>
+      <div className="arch relative aspect-[4/5] overflow-hidden ring-1 ring-gold/25 transition group-hover:ring-gold-hi" style={{ backgroundColor: item.color }}>
+        <img src={item.image} alt="" width={item.w} height={item.h} loading="lazy" decoding="async" draggable={false} className={`h-full w-full transition duration-700 group-hover:scale-105 ${item.sheet ? 'object-contain' : 'object-cover'}`} />
         {badge && <span className="absolute left-3 top-[16%] rounded-full bg-gold-hi px-2.5 py-0.5 text-sm font-bold uppercase tracking-wide text-velvet">{badge}</span>}
       </div>
-      <p className="mt-3 text-sm text-gold">{label(item.category)}</p>
-      <div className="mt-1 flex items-start justify-between gap-2">
-        <p className="min-w-0 font-serif text-lg leading-snug [overflow-wrap:anywhere]">{item.name}</p>
-        <DesignNo no={item.no} size="sm" className="mt-0.5 flex-none border max-sm:px-2 max-sm:text-sm" />
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <p className="min-w-0 font-serif text-lg leading-snug [overflow-wrap:anywhere]">{label(item.category)}</p>
+        <DesignNo no={item.no} size="sm" className="flex-none border max-sm:px-2 max-sm:text-sm" />
       </div>
-    </a>
+    </Link>
   )
 }
 
@@ -36,36 +35,19 @@ function Row({ id, title, body, children }: { id: string; title: string; body?: 
   )
 }
 
-/** Home page rows between the collections and the full catalogue. */
-export function HomeRows({ onOccasion }: { onOccasion: (o: Occasion) => void }) {
-  const { t, label } = useI18n()
+/** Home page rows between the categories and the rest of the page. */
+export function HomeRows() {
+  const { t } = useI18n()
   const viewed = useRecentlyViewed()
-  const fresh = catalogue.filter(i => i.isNew)
-  const featured = catalogue.filter(i => i.featured)
   const recent = viewed.map(id => catalogue.find(i => i.id === id)).filter((i): i is CatalogueItem => Boolean(i))
   return (
     <div className="border-y border-gold/10 bg-velvet-deep/50">
-      {fresh.length > 0 && <Row id="row-new" title={t('newArrivals')} body={t('newArrivalsBody')}><Carousel label={t('newArrivals')}>{fresh.map(i => <DesignCard key={i.id} item={i} badge={t('badgeNew')} />)}</Carousel></Row>}
-      {featured.length > 0 && <Row id="row-featured" title={t('featuredTitle')} body={t('featuredBody')}><Carousel label={t('featuredTitle')} autoplayMs={6500}>{featured.map(i => <DesignCard key={i.id} item={i} />)}</Carousel></Row>}
-      <Row id="row-occasion" title={t('occasionTitle')} body={t('occasionBody')}>
-        <Carousel label={t('occasionTitle')} itemClass="w-[46vw] max-w-[220px] sm:w-[210px]">
-          {occasions.map(o => {
-            const n = catalogue.filter(i => i.occasions.includes(o)).length
-            const img = occasionImages[o]
-            return (
-              <button key={o} onClick={() => onOccasion(o)} className="group block w-full cursor-pointer text-left" aria-label={`${label(o)}, ${n} ${t('occasionCount')}`}>
-                <div className="arch relative aspect-[3/4] overflow-hidden bg-wine ring-1 ring-gold/30 transition group-hover:ring-gold-hi">
-                  <img src={img.src} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: img.position }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-velvet-deep/85 via-transparent to-transparent" />
-                  <p className="absolute inset-x-0 bottom-4 text-center font-serif text-2xl">{label(o)}</p>
-                </div>
-                <span className="mt-3 flex items-center justify-center gap-1.5 text-sm text-gold-hi">{n} {t('occasionCount')}<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
-              </button>
-            )
-          })}
-        </Carousel>
-      </Row>
-      {recent.length > 0 && <Row id="row-recent" title={t('recentlyViewed')} body={t('recentlyViewedBody')}><Carousel label={t('recentlyViewed')}>{recent.map(i => <DesignCard key={i.id} item={i} />)}</Carousel></Row>}
+      {newItems.length > 0 && <Row id="row-new" title={t('newArrivals')} body={t('newArrivalsBody')}><Carousel label={t('newArrivals')}>{newItems.map(i => <DesignTile key={i.no} item={i} badge={t('badgeNew')} />)}</Carousel></Row>}
+      {featuredItems.length > 0 && <Row id="row-featured" title={t('featuredTitle')} body={t('featuredBody')}><Carousel label={t('featuredTitle')} autoplayMs={6500}>{featuredItems.map(i => <DesignTile key={i.no} item={i} />)}</Carousel></Row>}
+      {recent.length > 0 && <Row id="row-recent" title={t('recentlyViewed')} body={t('recentlyViewedBody')}><Carousel label={t('recentlyViewed')}>{recent.map(i => <DesignTile key={i.no} item={i} />)}</Carousel></Row>}
+      <div className="shell pb-12 pt-2 text-center">
+        <Link to={catalogueUrl()} className="btn btn-gold min-h-14 px-8 text-base">{t('browseAll')} ({catalogue.length})<ArrowRight size={18} /></Link>
+      </div>
     </div>
   )
 }

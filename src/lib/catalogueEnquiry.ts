@@ -3,14 +3,16 @@ import type { CatalogueItem } from '../data/catalogue'
 
 type EnquiryDesign = Pick<CatalogueItem, 'no' | 'name'>
 
-/** Anchor for a design card. Old links like #design-kumuda-jhumkas still work (see Catalogue). */
+/** Anchor id of a design card on the page. */
 export const createDesignAnchorId = (design: Pick<EnquiryDesign, 'no'>) => `design-${design.no}`
+
 
 /** "No. 112 - Kumuda Jhumkas". Messages to the shop are always in English. */
 export const designLine = (design: EnquiryDesign) => `No. ${design.no} - ${design.name}`
 
+/** Link customers can open and share: https://site/catalogue/112 */
 export function createDesignUrl(design: EnquiryDesign) {
-  return `${business.siteUrl}#${createDesignAnchorId(design)}`
+  return `${business.siteUrl}catalogue/${design.no}`
 }
 
 export function createWhatsAppEnquiryUrl(design: EnquiryDesign) {

@@ -1,4 +1,4 @@
-import { catalogue, categories, occasions, type CatalogueItem, type DesignCategory, type Occasion } from '../data/catalogue'
+import { catalogue, categories, type CatalogueItem, type DesignCategory } from '../data/catalogue'
 import { concepts, popularSearches, type Concept } from '../data/searchSynonyms'
 import { translateLabel } from '../data/labels'
 import { findByNo, parseDesignNumber } from './designNo'
@@ -46,20 +46,18 @@ const addTerms = (map: Map<string, Term>, text: string, w: number) => {
 
 function conceptsFor(item: CatalogueItem, words: Set<string>): Concept[] {
   return concepts.filter(c =>
-    c.category?.includes(item.category) || c.audience?.includes(item.audience) || c.occasion?.some(o => item.occasions.includes(o)) ||
+    c.category?.includes(item.category) ||
     c.words.some(w => !w.includes(' ') && words.has(normalize(w))))
 }
 
 const itemIndex = catalogue.map(item => {
   const terms = new Map<string, Term>()
-  const own = new Set(tokens(`${item.name} ${item.alt} ${item.description} ${item.category} ${item.audience}`))
+  const own = new Set(tokens(`${item.name} ${item.alt} ${item.category}`))
   addTerms(terms, item.name, 3)
   addTerms(terms, item.category, 2)
   addTerms(terms, translateLabel('te', item.category), 2)
-  addTerms(terms, item.audience, 1.5)
-  addTerms(terms, item.occasions.join(' '), 1.5)
   for (const c of conceptsFor(item, own)) for (const w of [...c.words, ...c.te]) addTerms(terms, w, 1.6)
-  addTerms(terms, `${item.alt} ${item.description}`, 1)
+  addTerms(terms, item.alt, 1)
   return { item, terms: [...terms.values()] }
 })
 
@@ -98,10 +96,9 @@ export function searchDesigns(query: string): { item: CatalogueItem; score: numb
 
 export type Target =
   | { kind: 'category'; category: DesignCategory }
-  | { kind: 'occasion'; occasion: Occasion }
   | { kind: 'query'; query: string }
 
-export type Topic = { id: string; type: 'category' | 'occasion' | 'topic'; label: string; target: Target; score: number; via?: string }
+export type Topic = { id: string; type: 'category' | 'topic'; label: string; target: Target; score: number; via?: string }
 
 type TopicDef = { id: string; type: Topic['type']; target: (lang: Lang) => Target; label: (lang: Lang) => string; terms: Term[]; synonymWords: string[] }
 
@@ -117,10 +114,6 @@ const topicDefs: TopicDef[] = [
     const linked = concepts.filter(k => k.category?.includes(c as DesignCategory))
     const syn = linked.flatMap(k => [...k.words, ...k.te])
     return { id: `cat-${c}`, type: 'category', target: () => ({ kind: 'category', category: c as DesignCategory }), label: l => translateLabel(l, c), terms: termsOf([c, translateLabel('te', c)], syn), synonymWords: syn }
-  }),
-  ...occasions.map((o): TopicDef => {
-    const syn = concepts.filter(k => k.occasion?.includes(o)).flatMap(k => [...k.words, ...k.te])
-    return { id: `occ-${o}`, type: 'occasion', target: () => ({ kind: 'occasion', occasion: o }), label: l => translateLabel(l, o), terms: termsOf([o, translateLabel('te', o)], syn), synonymWords: syn }
   }),
   ...concepts.filter(k => k.topic && !k.category).map((k): TopicDef => ({
     id: `topic-${k.key}`, type: 'topic', target: l => ({ kind: 'query', query: l === 'te' ? k.te[0] : k.words[0] }), label: l => k.label[l], terms: termsOf([k.label.en, k.label.te], [...k.words, ...k.te]), synonymWords: [...k.words, ...k.te],
@@ -167,30 +160,3 @@ export function addRecent(q: string): string[] {
   return next
 }
 export function clearRecent() { try { localStorage.removeItem(RECENT_KEY) } catch { /* ignore */ } }
-
-/* ---------- URL hash ---------- */
-
-export type CatalogueFilter = { category: DesignCategory | null; occasion: Occasion | null; query: string }
-export const EMPTY_FILTER: CatalogueFilter = { category: null, occasion: null, query: '' }
-
-export function filterToHash(f: Partial<CatalogueFilter>): string {
-  const p = new URLSearchParams()
-  if (f.query) p.set('q', f.query)
-  if (f.category) p.set('cat', f.category)
-  if (f.occasion) p.set('occ', f.occasion)
-  const s = p.toString()
-  return s ? `#catalogue?${s}` : '#catalogue'
-}
-
-/** Reads #catalogue?q=...&cat=...&occ=... Returns null for any other hash. */
-export function hashToFilter(hash: string): CatalogueFilter | null {
-  const h = decodeURIComponent(hash.startsWith('#') ? hash.slice(1) : hash)
-  if (!h.startsWith('catalogue?')) return null
-  const p = new URLSearchParams(h.slice('catalogue?'.length))
-  const cat = p.get('cat'), occ = p.get('occ')
-  return {
-    query: (p.get('q') || '').slice(0, 80),
-    category: categories.includes(cat as never) && cat !== 'All' ? (cat as DesignCategory) : null,
-    occasion: (occasions as readonly string[]).includes(occ || '') ? (occ as Occasion) : null,
-  }
-}

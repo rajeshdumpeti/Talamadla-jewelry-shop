@@ -1,10 +1,11 @@
 import { CalendarClock, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { bookVisitWhatsappHref, business, generalWhatsappHref, phoneHref } from '../../data/business'
 import { useI18n } from '../../i18n'
+import { Link } from '../ui/Link'
 
 export function Footer() {
   const { t } = useI18n()
-  const links = [[t('navCollections'), '#collections'], [t('navCatalogue'), '#catalogue'], [t('navEstimate'), '#estimate'], [t('navAbout'), '#about'], [t('navVisit'), '#visit']] as const
+  const links = [[t('navCollections'), '/#collections'], [t('navCatalogue'), '/catalogue'], [t('navAbout'), '/#about'], [t('navVisit'), '/#visit']] as const
   return (
     <footer id="contact" className="border-t border-gold/25 bg-velvet-deep pb-24 pt-16 md:pb-10">
       <div className="shell grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
@@ -22,7 +23,7 @@ export function Footer() {
         </div>
         <div>
           <p className="font-serif text-lg text-gold-hi">{t('footerLinks')}</p>
-          <ul className="mt-3 grid text-pearl/80">{links.map(([l, h]) => <li key={h}><a className="inline-flex min-h-11 min-w-11 items-center text-base hover:text-gold-hi" href={h}>{l}</a></li>)}</ul>
+          <ul className="mt-3 grid text-pearl/80">{links.map(([l, h]) => <li key={h}><Link className="inline-flex min-h-11 min-w-11 items-center text-base hover:text-gold-hi" to={h}>{l}</Link></li>)}</ul>
         </div>
         <div>
           <p className="font-serif text-lg text-gold-hi">{t('footerAddress')}</p>

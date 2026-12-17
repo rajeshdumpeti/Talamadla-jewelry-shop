@@ -67,7 +67,8 @@ html[lang='te'] {
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .chip { min-height: 2.75rem; flex: none; border-radius: 999px; border: 1px solid rgb(201 154 59 / 0.25); padding: 0.4rem 1rem; font-size: calc(1rem * var(--type-scale)); color: rgb(243 235 221 / 0.8); transition: all 0.2s; cursor: pointer; }
   .chip:hover:not(:disabled) { border-color: var(--color-gold); color: var(--color-pearl); }
-  .chip[aria-selected='true'], .chip[aria-pressed='true'] { background: var(--color-pearl); border-color: var(--color-pearl); color: var(--color-velvet); font-weight: 600; }
+  .chip { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .chip[aria-selected='true'], .chip[aria-pressed='true'], .chip[aria-current='page'] { background: var(--color-pearl); border-color: var(--color-pearl); color: var(--color-velvet); font-weight: 600; }
   .chip:disabled { opacity: 0.3; cursor: not-allowed; }
   .arch { border-radius: 50% 50% 0.9rem 0.9rem / 34% 34% 0.9rem 0.9rem; }
   .field { width: 100%; min-height: 3rem; border-radius: 0.75rem; border: 1px solid rgb(243 235 221 / 0.22); background: rgb(0 0 0 / 0.18); padding: 0.65rem 0.9rem; color: var(--color-pearl); font-size: 1rem; }

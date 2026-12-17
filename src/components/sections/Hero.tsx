@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { business, phoneHref } from '../../data/business'
 import { heroImage } from '../../data/catalogue'
 import { useI18n } from '../../i18n'
+import { Link } from '../ui/Link'
 
 export function Hero() {
   const { t } = useI18n()
@@ -16,7 +17,7 @@ export function Hero() {
           <motion.h1 initial={reduced ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease: [0.2, 0.7, 0.2, 1] }} className="text-[clamp(2.28rem,5.6vw,4.55rem)]">{t('heroTitle')}</motion.h1>
           <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.85 }} className="mt-6 max-w-[34rem] text-lg leading-8 text-pearl/75">{t('heroSub')}</motion.p>
           <motion.div initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.05 }} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a className="btn btn-gold" href="#catalogue">{t('heroCta')}<ArrowDown size={17} /></a>
+            <Link className="btn btn-gold" to="/catalogue">{t('heroCta')}<ArrowDown size={17} /></Link>
             <a className="btn btn-line" href={phoneHref}><Phone size={17} />{t('heroCall')}</a>
           </motion.div>
           <p className="mt-8 font-serif text-lg italic text-pearl/55">{business.tagline}</p>
