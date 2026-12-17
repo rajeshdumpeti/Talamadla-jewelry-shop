@@ -1,3 +1,5 @@
+@import '@fontsource/playfair-display/800.css';
+@import '@fontsource/playfair-display/700-italic.css';
 @import '@fontsource-variable/fraunces/index.css';
 @import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource-variable/hanken-grotesk/index.css';
@@ -56,6 +58,10 @@ html[lang='te'] {
 @layer components {
   .shell { width: min(100% - 2rem, 1200px); margin-inline: auto; }
   .band { padding-block: clamp(4rem, 8vw, 7rem); }
+  /* Shop name lettering, matched to the signboard and printed material customers know. */
+  .brand-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; letter-spacing: 0.005em; background: linear-gradient(180deg, #fbe7a1 0%, #e9c46a 45%, #b9852c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-sub { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4em; color: var(--color-pearl); }
+  .brand-tagline { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; background: linear-gradient(180deg, #fbe7a1 0%, #e0b24f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 999px; padding: 0.75rem 1.5rem; font-size: calc(0.9rem * var(--type-scale)); font-weight: 600; transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s; cursor: pointer; }
   .btn:active { transform: scale(0.98); }
   .btn-gold { background: linear-gradient(115deg, #b78529, #e6c16f 52%, #c4922f); color: var(--color-velvet); }

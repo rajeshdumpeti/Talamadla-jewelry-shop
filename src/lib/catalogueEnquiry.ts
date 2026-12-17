@@ -19,11 +19,14 @@ export function createWhatsAppEnquiryUrl(design: EnquiryDesign) {
   return whatsappHref(`${hello},\n\nI’m interested in this design:\n*${designLine(design)}*\n\nCould you please share the price and availability?\n\nView the design:\n${createDesignUrl(design)}\n\nThank you!`)
 }
 
-export function createListEnquiryUrl(designs: EnquiryDesign[], note?: string) {
+export function createListEnquiryMessage(designs: EnquiryDesign[], note?: string, withPhotos = false) {
   const lines = designs.map((d, i) => `${i + 1}. *${designLine(d)}*\n${createDesignUrl(d)}`).join('\n\n')
   const extra = note?.trim() ? `\n\nNote: ${note.trim()}` : ''
-  return whatsappHref(`${hello},\n\nI’m interested in these designs:\n\n${lines}${extra}\n\nCould you please share the price and availability?\n\nThank you!`)
+  const photos = withPhotos ? '\n\nI am also sharing photos of designs I like.' : ''
+  return `${hello},\n\nI’m interested in these designs:\n\n${lines}${extra}${photos}\n\nCould you please share the price and availability?\n\nThank you!`
 }
+
+export const createListEnquiryUrl = (designs: EnquiryDesign[], note?: string) => whatsappHref(createListEnquiryMessage(designs, note))
 
 export function createNumberEnquiryUrl(no: number | string) {
   return whatsappHref(`${hello}, I am looking for design number ${no} on your website but could not find it. Could you please help me?`)

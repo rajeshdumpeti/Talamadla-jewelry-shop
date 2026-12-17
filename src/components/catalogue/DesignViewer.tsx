@@ -28,6 +28,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const areaRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
+  const activeThumb = useRef<HTMLButtonElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
@@ -43,7 +44,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const index = item ? nav.findIndex(i => i.no === item.no) : -1
   const prev = index > 0 ? nav[index - 1] : undefined
   const next = index >= 0 && index < nav.length - 1 ? nav[index + 1] : undefined
-  const similar = useMemo(() => (item ? catalogue.filter(i => i.categorySlug === item.categorySlug && i.no !== item.no).slice(0, 14) : []), [item])
+  const similar = useMemo(() => (item ? catalogue.filter(i => i.categorySlug === item.categorySlug) : []), [item])
 
   const updateBounds = useCallback(() => {
     const a = frameRef.current, i = imgRef.current
@@ -68,6 +69,9 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
     big.onload = () => { if (alive) setSrc(item.imageLarge) }
     return () => { alive = false }
   }, [item])
+
+  // Keep the current design's thumbnail in view in the strip.
+  useEffect(() => { activeThumb.current?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [item])
 
   // Get the neighbouring pictures ready so next and previous feel instant.
   useEffect(() => {
@@ -196,12 +200,12 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                   </div>
                 </div>
               </div>
-              {similar.length > 0 && (
+              {similar.length > 1 && (
                 <div className="flex-none border-t border-pearl/10 px-3 pb-1 pt-2 sm:px-6">
                   <p className="text-sm text-gold">{t('moreLike')}</p>
                   <div className="scrollbar-none mt-1.5 flex gap-2 overflow-x-auto pb-1">
                     {similar.map(s => (
-                      <button key={s.no} onClick={() => go(s)} aria-label={`${t('noLabel')} ${s.no}`} className="relative size-14 flex-none cursor-pointer overflow-hidden rounded-lg ring-1 ring-gold/30 hover:ring-gold-hi" style={{ backgroundColor: s.color }}>
+                      <button key={s.no} ref={s.no === item.no ? activeThumb : undefined} onClick={() => go(s)} aria-label={`${t('noLabel')} ${s.no}`} aria-current={s.no === item.no ? 'true' : undefined} className={`relative size-14 flex-none cursor-pointer overflow-hidden rounded-lg hover:ring-gold-hi ${s.no === item.no ? 'opacity-100 ring-2 ring-gold-hi' : 'opacity-80 ring-1 ring-gold/30'}`} style={{ backgroundColor: s.color }}>
                         <img src={s.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
                       </button>
                     ))}
