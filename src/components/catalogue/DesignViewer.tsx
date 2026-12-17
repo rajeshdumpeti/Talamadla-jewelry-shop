@@ -29,8 +29,11 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const imgRef = useRef<HTMLImageElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const down = useRef({ x: 0, y: 0 })
   const pinch = useRef<{ dist: number; zoom: number } | null>(null)
   const [pinching, setPinching] = useState(false)
+  const [full, setFull] = useState(false)
+  const moved = useRef(false)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -54,6 +57,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   useEffect(() => {
     if (!item) return
     setZoom(1)
+    setFull(false)
     setSrc(item.image)
     recordViewed(item.id)
     let alive = true
@@ -76,11 +80,11 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') { if (full) setFull(false); else onClose() }
       if (e.key === '+' || e.key === '=') setZoom(v => Math.min(4, v + 0.25))
       if (e.key === '-') setZoom(v => Math.max(1, v - 0.25))
-      if (e.key === 'ArrowLeft' && zoom === 1) go(prev)
-      if (e.key === 'ArrowRight' && zoom === 1) go(next)
+      if (e.key === 'ArrowLeft' && zoom === 1 && !full) go(prev)
+      if (e.key === 'ArrowRight' && zoom === 1 && !full) go(next)
       if (e.key === 'Tab' && dialogRef.current) {
         const f = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]'))
         if (!f.length) return
@@ -91,7 +95,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
     }
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = prevOverflow; window.removeEventListener('keydown', onKey); prevFocus?.focus?.() }
-  }, [item, onClose, go, prev, next, zoom])
+  }, [item, onClose, go, prev, next, zoom, full])
 
   useEffect(() => {
     if (!item) return
@@ -111,6 +115,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const onDown = (e: ReactPointerEvent) => {
     if ((e.target as HTMLElement).closest('button')) return
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointers.current.size === 1) { moved.current = false; down.current = { x: e.clientX, y: e.clientY } }
     if (pointers.current.size === 2) {
       // Two fingers: pinch to zoom. This cancels any swipe that had started.
       swipe.current = null
@@ -120,6 +125,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   }
   const onMove = (e: ReactPointerEvent) => {
     if (!pointers.current.has(e.pointerId)) return
+    if (Math.hypot(e.clientX - down.current.x, e.clientY - down.current.y) > 10) moved.current = true
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (pinch.current && pointers.current.size === 2) setZoom(Math.min(4, Math.max(1, pinch.current.zoom * (spread() / pinch.current.dist))))
   }
@@ -127,6 +133,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
     const wasPinching = !!pinch.current
     pointers.current.delete(e.pointerId)
     if (wasPinching) {
+      moved.current = true
       if (pointers.current.size < 2) { pinch.current = null; setPinching(false); setZoom(v => (v < 1.08 ? 1 : v)) }
       swipe.current = null
       return
@@ -163,7 +170,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                 <button autoFocus onClick={onClose} aria-label={t('close')} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-pearl/25 transition hover:border-gold-hi hover:text-gold-hi"><X size={20} /></button>
               </div>
               <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] px-3 pb-14 pt-3 sm:px-5 sm:pt-5">
-                <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} width={item.w} height={item.h} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onDoubleClick={() => (zoom > 1 ? reset() : setZoom(2))} draggable={false} className={`max-h-full max-w-full select-none rounded-2xl object-contain shadow-2xl ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
+                <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} width={item.w} height={item.h} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onClick={() => { if (!moved.current && !pinching) setFull(true) }} draggable={false} className={`max-h-full max-w-full select-none rounded-2xl object-contain shadow-2xl ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
                 {zoom > 1 && <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-velvet-deep/80 px-3 py-1.5 text-xs text-pearl/80">{t('dragHint')}</p>}
                 {prev && <button onClick={() => go(prev)} aria-label={t('prevDesign')} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronLeft size={22} /></button>}
                 {next && <button onClick={() => go(next)} aria-label={t('nextDesign')} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronRight size={22} /></button>}
@@ -209,6 +216,13 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
               </div>
             </motion.section>
           </div>
+          {full && (
+            <div className="fixed inset-0 z-10 grid place-items-center bg-black p-2 sm:p-6" role="group" aria-label={numberLabel} onClick={() => setFull(false)}>
+              <img src={src || item.image} alt={item.alt} className="max-h-full max-w-full select-none object-contain" draggable={false} />
+              <button autoFocus onClick={() => setFull(false)} aria-label={t('close')} className="absolute right-3 top-3 grid size-12 cursor-pointer place-items-center rounded-full border border-pearl/30 bg-velvet-deep/85 backdrop-blur hover:border-gold-hi hover:text-gold-hi sm:right-5 sm:top-5"><X size={22} /></button>
+              <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-velvet-deep/80 px-4 py-1.5 text-sm text-pearl/85">{numberLabel}</span>
+            </div>
+          )}
         </div>
       )}
     </AnimatePresence>

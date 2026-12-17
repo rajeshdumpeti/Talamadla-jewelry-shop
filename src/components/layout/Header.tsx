@@ -21,8 +21,7 @@ export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }
     <header className="fixed inset-x-0 top-[var(--strip-h,0px)] z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
       <div className="shell flex h-[72px] items-center justify-between gap-2 sm:gap-3">
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={`${business.name} home`}>
-          <img src="/logo-mark.webp" alt="" width={40} height={40} className="size-10 flex-none rounded-lg sm:hidden" />
-          <img src="/logo-emblem.webp" alt="" width={92} height={45} className="hidden h-11 w-auto flex-none sm:block" />
+          <img src="/logo-emblem.webp" alt="" width={66} height={44} className="h-9 w-auto flex-none sm:h-11" />
           <span className="min-w-0 leading-tight">
             <span className="line-clamp-2 font-serif text-[13px] leading-[1.15] sm:text-lg sm:leading-tight">{business.name}</span>
             <span className="block truncate text-xs text-gold sm:text-sm">{business.subtitle}</span>

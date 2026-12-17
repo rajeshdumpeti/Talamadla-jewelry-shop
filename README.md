@@ -38,3 +38,11 @@ npm run build
 4. From then on, `git push` to `main` is the whole deploy process.
 
 Brand: the logo source is in `brand/`. The header and favicon use a round crop of the crest (`public/logo-mark.png`). Replace it with a higher-resolution file when the original is available.
+
+## Suspending the site (kill switch)
+
+Setting `VITE_SITE_SUSPENDED=true` at build time replaces the whole site with a "This website is temporarily unavailable — contact the administrator" page (`src/Suspended.tsx`). Optionally set `VITE_ADMIN_CONTACT` (an email or phone number) to show a contact button.
+
+- **Try it locally:** `VITE_SITE_SUSPENDED=true npm run dev`, or put the line in `.env.local` (git-ignored) and restart `npm run dev`. Delete the line to go back to normal.
+- **On Netlify:** Site configuration → Environment variables → add `VITE_SITE_SUSPENDED` = `true`, then Deploys → Trigger deploy → *Clear cache and deploy site*. To restore, delete the variable (or set it to `false`) and redeploy.
+- This is a front-end gate. For a hard block, also use Netlify's own controls (pause/lock the site, or remove the domain).
