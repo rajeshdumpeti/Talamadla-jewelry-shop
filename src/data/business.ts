@@ -1,5 +1,6 @@
 export const business = {
   name: "Talamadla Venkaiah & Sons",
+  tagline: "Purity in every ornament, trust in every bond.",
   proprietor: "Talamadla Rajamouli",
   whatsappGreetingName: "Rajamouli",
   ownerPhone: "+18176730107",
