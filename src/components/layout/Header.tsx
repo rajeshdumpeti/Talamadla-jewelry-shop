@@ -23,8 +23,7 @@ export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={`${business.name} home`}>
           <img src="/logo-emblem.webp" alt="" width={66} height={44} className="h-9 w-auto flex-none sm:h-11" />
           <span className="min-w-0 leading-tight">
-            <span className="line-clamp-2 font-serif text-[13px] leading-[1.15] sm:text-lg sm:leading-tight">{business.name}</span>
-            <span className="block truncate text-xs text-gold sm:text-sm">{business.subtitle}</span>
+            <span className="line-clamp-2 font-serif text-[15px] leading-[1.15] sm:text-xl sm:leading-tight">{business.name}</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">

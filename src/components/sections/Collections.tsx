@@ -10,7 +10,7 @@ export function Collections() {
   return (
     <section className="band" aria-labelledby="collections-title">
       <div className="shell"><SectionHead id="collections-title" title={t('collectionsTitle')} body={t('collectionsBody')} /></div>
-      <ul className="scrollbar-none mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:px-[max(1rem,calc((100vw-1200px)/2))]" style={{ scrollPaddingInline: '1rem' }}>
+      <ul className="scrollbar-none mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:px-[max(1rem,calc((100vw-1200px)/2))]" style={{ scrollPaddingInline: 'max(1rem, calc((100vw - 1200px) / 2))' }}>
         {collectionCards.map(card => (
           <li key={card.slug} className="w-[62vw] max-w-[270px] flex-none snap-start sm:w-[250px]">
             <Link to={catalogueUrl({ category: card.slug })} className="group block w-full text-left" aria-label={`${label(card.title)}, ${card.count} ${t('designsCount')}`} draggable={false}>

@@ -70,6 +70,14 @@ html[lang='te'] {
   .chip { display: inline-flex; align-items: center; gap: 0.4rem; }
     .chip[aria-selected='true'], .chip[aria-pressed='true'], .chip[aria-current='page'], .chip[aria-selected='true']:hover, .chip[aria-pressed='true']:hover, .chip[aria-current='page']:hover { background: var(--color-pearl); border-color: var(--color-pearl); color: var(--color-velvet); font-weight: 600; }
   .chip:disabled { opacity: 0.3; cursor: not-allowed; }
+  .showcase-track { will-change: transform; }
+  .showcase-up { animation: showcase-up 60s linear infinite; }
+  .showcase-down { animation: showcase-down 60s linear infinite; }
+  .showcase-left { animation: showcase-left 70s linear infinite; }
+  .showcase:hover .showcase-track, .showcase:focus-within .showcase-track, .showcase:active .showcase-track { animation-play-state: paused; }
+  .showcase-mask { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
+  .showcase-mask-x { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .showcase-track { animation: none !important; } .showcase-mask-x { overflow-x: auto; } .showcase-mask > div { overflow-y: auto; } }
   .arch { border-radius: 50% 50% 0.9rem 0.9rem / 34% 34% 0.9rem 0.9rem; }
   .field { width: 100%; min-height: 3rem; border-radius: 0.75rem; border: 1px solid rgb(243 235 221 / 0.22); background: rgb(0 0 0 / 0.18); padding: 0.65rem 0.9rem; color: var(--color-pearl); font-size: 1rem; }
   .field::placeholder { color: rgb(243 235 221 / 0.4); }
@@ -81,6 +89,9 @@ html[lang='te'] {
   .deep-link-highlight { outline: 2px solid var(--color-gold-hi); outline-offset: 6px; border-radius: 1rem; animation: pulse-ring 2.4s ease-out; }
 }
 
+@keyframes showcase-up { to { transform: translateY(-50%); } }
+@keyframes showcase-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes showcase-left { to { transform: translateX(-50%); } }
 @keyframes pulse-ring { 0% { outline-color: rgb(230 193 111 / 1); } 100% { outline-color: rgb(230 193 111 / 0); } }
 @keyframes sheen { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
 .sheen::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 38%; background: linear-gradient(90deg, transparent, rgb(255 244 214 / 0.38), transparent); transform: translateX(-130%) skewX(-18deg); animation: sheen 1.6s 1.4s ease-in-out 1 both; pointer-events: none; }

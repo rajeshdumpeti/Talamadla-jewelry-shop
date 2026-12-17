@@ -8,6 +8,7 @@ import { recordViewed } from '../../lib/recentlyViewed'
 import { useI18n } from '../../i18n'
 import { useEnquiryList } from '../../state/enquiryList'
 import { DesignNo } from '../ui/DesignNo'
+import { FullImage } from './FullImage'
 
 type Props = {
   item: CatalogueItem | null
@@ -27,6 +28,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const areaRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
+  const frameRef = useRef<HTMLDivElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const down = useRef({ x: 0, y: 0 })
@@ -44,7 +46,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const similar = useMemo(() => (item ? catalogue.filter(i => i.categorySlug === item.categorySlug && i.no !== item.no).slice(0, 14) : []), [item])
 
   const updateBounds = useCallback(() => {
-    const a = areaRef.current, i = imgRef.current
+    const a = frameRef.current, i = imgRef.current
     if (!a || !i) return
     const h = Math.max(0, (i.offsetWidth * zoom - a.clientWidth) / 2)
     const v = Math.max(0, (i.offsetHeight * zoom - a.clientHeight) / 2)
@@ -101,7 +103,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
     if (!item) return
     const frame = requestAnimationFrame(updateBounds)
     const ro = new ResizeObserver(updateBounds)
-    if (areaRef.current) ro.observe(areaRef.current)
+    if (frameRef.current) ro.observe(frameRef.current)
     return () => { cancelAnimationFrame(frame); ro.disconnect() }
   }, [item, updateBounds, src])
 
@@ -169,8 +171,11 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                 </div>
                 <button autoFocus onClick={onClose} aria-label={t('close')} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-pearl/25 transition hover:border-gold-hi hover:text-gold-hi"><X size={20} /></button>
               </div>
-              <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] px-3 pb-14 pt-3 sm:px-5 sm:pt-5">
-                <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} width={item.w} height={item.h} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onClick={() => { if (!moved.current && !pinching) setFull(true) }} draggable={false} className={`max-h-full max-w-full select-none rounded-2xl object-contain shadow-2xl ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
+              <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden [container-type:size] bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] px-3 pb-14 pt-3 sm:px-5 sm:pt-5">
+                <div ref={frameRef} className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/25 bg-velvet-deep shadow-2xl" style={{ width: 'min(100cqw, 80cqh)' }}>
+                  <img src={item.image} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-2xl" />
+                                  <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onClick={() => { if (!moved.current && !pinching) setFull(true) }} draggable={false} className={`relative size-full select-none object-contain ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
+                </div>
                 {zoom > 1 && <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-velvet-deep/80 px-3 py-1.5 text-xs text-pearl/80">{t('dragHint')}</p>}
                 {prev && <button onClick={() => go(prev)} aria-label={t('prevDesign')} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronLeft size={22} /></button>}
                 {next && <button onClick={() => go(next)} aria-label={t('nextDesign')} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronRight size={22} /></button>}
@@ -216,13 +221,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
               </div>
             </motion.section>
           </div>
-          {full && (
-            <div className="fixed inset-0 z-10 grid place-items-center bg-black p-2 sm:p-6" role="group" aria-label={numberLabel} onClick={() => setFull(false)}>
-              <img src={src || item.image} alt={item.alt} className="max-h-full max-w-full select-none object-contain" draggable={false} />
-              <button autoFocus onClick={() => setFull(false)} aria-label={t('close')} className="absolute right-3 top-3 grid size-12 cursor-pointer place-items-center rounded-full border border-pearl/30 bg-velvet-deep/85 backdrop-blur hover:border-gold-hi hover:text-gold-hi sm:right-5 sm:top-5"><X size={22} /></button>
-              <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-velvet-deep/80 px-4 py-1.5 text-sm text-pearl/85">{numberLabel}</span>
-            </div>
-          )}
+          {full && <FullImage src={src || item.imageLarge} alt={item.alt} label={numberLabel} onClose={() => setFull(false)} />}
         </div>
       )}
     </AnimatePresence>
