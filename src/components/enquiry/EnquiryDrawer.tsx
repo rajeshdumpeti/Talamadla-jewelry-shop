@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronRight, MessageCircle, Trash2, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { createListEnquiryUrl } from '../../lib/catalogueEnquiry'
+import { createListEnquiryMessage } from '../../lib/catalogueEnquiry'
+import { sendOnWhatsApp, usePhotos } from '../../lib/photos'
+import { PhotoPicker } from './PhotoPicker'
 import { useI18n } from '../../i18n'
 import { DesignNo } from '../ui/DesignNo'
 import { openDesign } from '../../lib/nav'
@@ -12,6 +14,7 @@ export function EnquiryDrawer() {
   const list = useEnquiryList()
   const reduced = useReducedMotion()
   const [note, setNote] = useState('')
+  const extra = usePhotos()
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -62,7 +65,8 @@ export function EnquiryDrawer() {
                 <div className="flex-none border-t border-pearl/10 p-5">
                   <label htmlFor="list-note" className="text-sm text-pearl/70">{t('listNote')}</label>
                   <textarea id="list-note" value={note} onChange={e => setNote(e.target.value)} rows={2} maxLength={300} className="field mt-2" />
-                  <a href={createListEnquiryUrl(list.items, note)} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-4 w-full"><MessageCircle size={18} />{t('listSend')}</a>
+                  <PhotoPicker state={extra} className="mt-4 text-center" />
+                  <button type="button" onClick={() => sendOnWhatsApp(createListEnquiryMessage(list.items, note, extra.photos.length > 0), extra.photos)} className="btn btn-gold mt-4 w-full"><MessageCircle size={18} />{t('listSend')}</button>
                   <button onClick={list.clear} className="mt-3 min-h-11 w-full cursor-pointer py-2 text-base text-pearl/70 hover:text-gold-hi">{t('listClear')}</button>
                 </div>
               </>

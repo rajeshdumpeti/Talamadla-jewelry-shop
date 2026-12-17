@@ -11,9 +11,13 @@ export function Footer() {
     <footer id="contact" className="border-t border-gold/25 bg-velvet-deep pt-14 md:pt-16">
       <div className="shell grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_1fr] lg:gap-12">
         <div className="sm:col-span-2 lg:col-span-1">
-          <img src="/logo-emblem.webp" alt="" width={108} height={72} loading="lazy" decoding="async" className="mb-4 h-[72px] w-auto" />
-          <p className="font-serif text-2xl leading-tight sm:text-3xl">{business.name}</p>
-          <p className="mt-4 max-w-sm font-serif text-lg italic text-pearl/70">{business.tagline}</p>
+          <div className="inline-flex max-w-full flex-col items-center text-center">
+            <img src="/logo-emblem.webp" alt="" width={108} height={72} loading="lazy" decoding="async" className="mb-3 h-[72px] w-auto" />
+            <p className="brand-name text-3xl leading-[1.1] sm:text-4xl">Talamadla<br />Venkaiah &amp; Sons</p>
+            <p className="brand-sub mt-2 text-xs sm:text-sm">Jewelry Works</p>
+            <div aria-hidden className="my-3 h-px w-40 bg-gradient-to-r from-transparent via-gold to-transparent" />
+            <p className="brand-tagline max-w-xs text-lg leading-snug sm:text-xl">{business.tagline}</p>
+          </div>
           <p className="mt-5 text-sm text-pearl/70">{t('proprietor')}: <span className="text-pearl">{business.proprietor}</span></p>
         </div>
         <nav aria-label={t('footerLinks')}>

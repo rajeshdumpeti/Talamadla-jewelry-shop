@@ -1,6 +1,5 @@
 export const business = {
   name: "Talamadla Venkaiah & Sons",
-  tagline: "Purity in every ornament, trust in every bond.",
   proprietor: "Talamadla Rajamouli",
   whatsappGreetingName: "Rajamouli",
   ownerPhone: "+18176730107",
@@ -34,6 +33,5 @@ export const rateWhatsappHref = whatsappHref(
 export const bookVisitWhatsappHref = whatsappHref(
   `${hello}, I would like to book a visit to the shop or a video call to see designs. A day and time that suits me: `,
 );
-export const sendPhotoWhatsappHref = whatsappHref(
-  `${hello}, I could not find the design I want on your website. I will send a photo of what I am looking for. Could you please help?`,
-);
+export const sendPhotoMessage = `${hello}, I could not find the design I want on your website. Here is a photo of what I am looking for. Could you please help?`;
+export const sendPhotoWhatsappHref = whatsappHref(sendPhotoMessage);
