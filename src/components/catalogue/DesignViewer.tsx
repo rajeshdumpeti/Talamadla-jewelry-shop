@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, MessageCircle, Minus, Phone, Plus, RotateCcw, Share2, X } from 'lucide-react'
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, MessageCircle, Minus, Phone, Plus, RotateCcw, Share2, X, ZoomIn } from 'lucide-react'
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { phoneHref } from '../../data/business'
 import { catalogue, type CatalogueItem } from '../../data/catalogue'
@@ -28,6 +28,9 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const areaRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ dist: number; zoom: number } | null>(null)
+  const [pinching, setPinching] = useState(false)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -101,12 +104,42 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
   const reset = () => { setZoom(1); animate(x, 0, { duration: 0.2 }); animate(y, 0, { duration: 0.2 }) }
   const saved = item ? list.has(item.id) : false
 
-  const onDown = (e: ReactPointerEvent) => { if (zoom === 1 && !(e.target as HTMLElement).closest('button')) swipe.current = { x: e.clientX, y: e.clientY } }
+  const spread = () => {
+    const [a, b] = Array.from(pointers.current.values())
+    return Math.hypot(a.x - b.x, a.y - b.y)
+  }
+  const onDown = (e: ReactPointerEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointers.current.size === 2) {
+      // Two fingers: pinch to zoom. This cancels any swipe that had started.
+      swipe.current = null
+      pinch.current = { dist: spread() || 1, zoom }
+      setPinching(true)
+    } else if (pointers.current.size === 1 && zoom === 1) swipe.current = { x: e.clientX, y: e.clientY }
+  }
+  const onMove = (e: ReactPointerEvent) => {
+    if (!pointers.current.has(e.pointerId)) return
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pinch.current && pointers.current.size === 2) setZoom(Math.min(4, Math.max(1, pinch.current.zoom * (spread() / pinch.current.dist))))
+  }
   const onUp = (e: ReactPointerEvent) => {
+    const wasPinching = !!pinch.current
+    pointers.current.delete(e.pointerId)
+    if (wasPinching) {
+      if (pointers.current.size < 2) { pinch.current = null; setPinching(false); setZoom(v => (v < 1.08 ? 1 : v)) }
+      swipe.current = null
+      return
+    }
     const s = swipe.current; swipe.current = null
     if (!s || zoom !== 1) return
     const dx = e.clientX - s.x, dy = e.clientY - s.y
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? next : prev)
+  }
+  const onCancel = (e: ReactPointerEvent) => {
+    pointers.current.delete(e.pointerId)
+    if (pointers.current.size < 2) { pinch.current = null; setPinching(false) }
+    swipe.current = null
   }
 
   const numberLabel = item ? `${t('noLabel')} ${item.no}` : ''
@@ -129,16 +162,26 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                 </div>
                 <button autoFocus onClick={onClose} aria-label={t('close')} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-pearl/25 transition hover:border-gold-hi hover:text-gold-hi"><X size={20} /></button>
               </div>
-              <div ref={areaRef} onPointerDown={onDown} onPointerUp={onUp} className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] p-3 sm:p-5">
-                <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} width={item.w} height={item.h} style={{ x, y }} animate={{ scale: zoom }} transition={{ type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onDoubleClick={() => (zoom > 1 ? reset() : setZoom(2))} draggable={false} className={`max-h-full max-w-full select-none rounded-2xl object-contain shadow-2xl ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
+              <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] px-3 pb-14 pt-3 sm:px-5 sm:pt-5">
+                <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} width={item.w} height={item.h} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onDoubleClick={() => (zoom > 1 ? reset() : setZoom(2))} draggable={false} className={`max-h-full max-w-full select-none rounded-2xl object-contain shadow-2xl ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
                 {zoom > 1 && <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-velvet-deep/80 px-3 py-1.5 text-xs text-pearl/80">{t('dragHint')}</p>}
                 {prev && <button onClick={() => go(prev)} aria-label={t('prevDesign')} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronLeft size={22} /></button>}
                 {next && <button onClick={() => go(next)} aria-label={t('nextDesign')} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronRight size={22} /></button>}
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-pearl/20 bg-velvet-deep/90 p-1 shadow-xl backdrop-blur">
-                  <button onClick={() => setZoom(v => Math.max(1, v - 0.25))} disabled={zoom <= 1} aria-label={t('zoomOut')} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-pearl/10 disabled:cursor-not-allowed disabled:opacity-30"><Minus size={18} /></button>
-                  <span className="w-12 text-center text-xs tabular-nums">{Math.round(zoom * 100)}%</span>
-                  <button onClick={() => setZoom(v => Math.min(4, v + 0.25))} disabled={zoom >= 4} aria-label={t('zoomIn')} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-pearl/10 disabled:cursor-not-allowed disabled:opacity-30"><Plus size={18} /></button>
-                  <button onClick={reset} aria-label={t('resetZoom')} className="grid size-11 cursor-pointer place-items-center rounded-full border-l border-pearl/15 hover:bg-pearl/10"><RotateCcw size={16} /></button>
+                <div className="absolute inset-x-0 bottom-2.5 flex justify-center">
+                  {/* Phones and tablets: two-finger pinch. Mouse users get the - / + buttons. */}
+                  <div className="pointer-fine:hidden">
+                    {zoom > 1 ? (
+                      <button onClick={reset} aria-label={t('resetZoom')} className="flex h-9 cursor-pointer items-center gap-2 rounded-full border border-pearl/25 bg-velvet-deep/90 px-4 text-sm"><RotateCcw size={15} />{Math.round(zoom * 100)}%</button>
+                    ) : (
+                      <p className="flex h-9 items-center gap-2 rounded-full bg-velvet-deep/70 px-4 text-sm text-pearl/75"><ZoomIn size={15} />{t('pinchHint')}</p>
+                    )}
+                  </div>
+                  <div className="hidden h-10 items-center rounded-full border border-pearl/20 bg-velvet-deep/90 px-1 pointer-fine:flex">
+                    <button onClick={() => setZoom(v => Math.max(1, v - 0.25))} disabled={zoom <= 1} aria-label={t('zoomOut')} className="grid size-8 cursor-pointer place-items-center rounded-full hover:bg-pearl/10 disabled:cursor-not-allowed disabled:opacity-30"><Minus size={16} /></button>
+                    <span className="w-14 text-center text-sm tabular-nums">{Math.round(zoom * 100)}%</span>
+                    <button onClick={() => setZoom(v => Math.min(4, v + 0.25))} disabled={zoom >= 4} aria-label={t('zoomIn')} className="grid size-8 cursor-pointer place-items-center rounded-full hover:bg-pearl/10 disabled:cursor-not-allowed disabled:opacity-30"><Plus size={16} /></button>
+                    <button onClick={reset} disabled={zoom === 1} aria-label={t('resetZoom')} className="ml-1 grid size-8 cursor-pointer place-items-center rounded-full border-l border-pearl/15 hover:bg-pearl/10 disabled:opacity-30"><RotateCcw size={14} /></button>
+                  </div>
                 </div>
               </div>
               {similar.length > 0 && (

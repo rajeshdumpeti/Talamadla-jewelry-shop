@@ -36,7 +36,7 @@ export function SearchControl({ onApply }: { onApply: (t: Target) => void }) {
 
   return (
     <>
-      <button ref={opener} onClick={() => setOpen(true)} aria-label={t('searchOpen')} aria-haspopup="dialog" aria-expanded={open} title={`${t('searchOpen')} ( / )`} className="grid size-11 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
+      <button ref={opener} onClick={() => setOpen(true)} aria-label={t('searchOpen')} aria-haspopup="dialog" aria-expanded={open} title={`${t('searchOpen')} ( / )`} className="grid size-9 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet sm:size-11">
         <SearchIcon size={18} />
       </button>
       {open && createPortal(<SearchPanel onClose={close} onApply={onApply} />, document.body)}

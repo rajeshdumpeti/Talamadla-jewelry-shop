@@ -19,25 +19,26 @@ export function Header({ onSearchApply }: { onSearchApply: (t: Target) => void }
   ] as const
   return (
     <header className="fixed inset-x-0 top-[var(--strip-h,0px)] z-50 border-b border-gold/20 bg-velvet-deep/90 backdrop-blur-xl">
-      <div className="shell flex h-[72px] items-center justify-between gap-3">
-        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${business.name} home`}>
-          <img src="/logo-mark.png" alt="" width={44} height={44} className="size-11 flex-none rounded-full" />
+      <div className="shell flex h-[72px] items-center justify-between gap-2 sm:gap-3">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={`${business.name} home`}>
+          <img src="/logo-mark.webp" alt="" width={40} height={40} className="size-10 flex-none rounded-lg sm:hidden" />
+          <img src="/logo-emblem.webp" alt="" width={92} height={45} className="hidden h-11 w-auto flex-none sm:block" />
           <span className="min-w-0 leading-tight">
-            <span className="block truncate font-serif text-sm sm:text-lg">{business.name}</span>
-            <span className="block truncate text-sm text-gold">{business.subtitle}</span>
+            <span className="line-clamp-2 font-serif text-[13px] leading-[1.15] sm:text-lg sm:leading-tight">{business.name}</span>
+            <span className="block truncate text-xs text-gold sm:text-sm">{business.subtitle}</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
           {links.map(([label, href]) => <Link key={href} to={href} aria-current={href === '/catalogue' && route.name === 'catalogue' ? 'page' : undefined} className="py-3 text-base text-pearl/80 transition hover:text-gold-hi aria-[current=page]:text-gold-hi">{label}</Link>)}
         </nav>
-        <div className="flex flex-none items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-none items-center gap-1 sm:gap-2">
           <SearchControl onApply={onSearchApply} />
-          <button onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label={t('langAria')} className="min-h-11 min-w-11 rounded-full border border-gold/40 px-3 text-base text-gold-hi transition hover:bg-gold hover:text-velvet"><span className="sm:hidden">{t('langShort')}</span><span className="hidden sm:inline">{t('lang')}</span></button>
-          <button onClick={() => list.setOpen(true)} aria-label={t('listOpen')} className="relative grid size-11 place-items-center rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
+          <button onClick={() => setLang(lang === 'en' ? 'te' : 'en')} aria-label={t('langAria')} className="grid size-9 place-items-center rounded-full border border-gold/40 text-sm sm:size-auto sm:min-h-11 sm:min-w-11 sm:px-3 sm:text-base text-gold-hi transition hover:bg-gold hover:text-velvet"><span className="sm:hidden">{t('langShort')}</span><span className="hidden sm:inline">{t('lang')}</span></button>
+          <button onClick={() => list.setOpen(true)} aria-label={t('listOpen')} className="relative grid size-9 place-items-center sm:size-11 rounded-full border border-gold/40 text-gold-hi transition hover:bg-gold hover:text-velvet">
             <Bookmark size={18} />
             {list.ids.length > 0 && <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-gold-hi px-1 text-[11px] font-bold text-velvet">{list.ids.length}</span>}
           </button>
-          <button className="grid size-11 place-items-center rounded-full border border-gold/40 text-gold-hi xl:hidden" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('menuClose') : t('menuOpen')}>
+          <button className="grid size-9 place-items-center rounded-full border border-gold/40 text-gold-hi sm:size-11 xl:hidden" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('menuClose') : t('menuOpen')}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
