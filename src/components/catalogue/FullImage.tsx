@@ -20,8 +20,11 @@ export function FullImage({ src, alt, label, onClose }: { src: string; alt: stri
   const updateBounds = useCallback(() => {
     const a = areaRef.current, i = imgRef.current
     if (!a || !i) return
-    const h = Math.max(0, (i.offsetWidth * zoom - a.clientWidth) / 2)
-    const v = Math.max(0, (i.offsetHeight * zoom - a.clientHeight) / 2)
+    // Size of the picture as drawn (object-contain leaves empty space inside the element).
+    const ratio = i.naturalWidth && i.naturalHeight ? i.naturalWidth / i.naturalHeight : i.offsetWidth / i.offsetHeight
+    const w = Math.min(i.offsetWidth, i.offsetHeight * ratio), hh = Math.min(i.offsetHeight, i.offsetWidth / ratio)
+    const h = Math.max(0, (w * zoom - a.clientWidth) / 2)
+    const v = Math.max(0, (hh * zoom - a.clientHeight) / 2)
     setBounds({ left: -h, right: h, top: -v, bottom: v })
     if (zoom === 1) { animate(x, 0, { duration: 0.2 }); animate(y, 0, { duration: 0.2 }) }
     else { x.set(Math.max(-h, Math.min(h, x.get()))); y.set(Math.max(-v, Math.min(v, y.get()))) }
@@ -70,8 +73,8 @@ export function FullImage({ src, alt, label, onClose }: { src: string; alt: stri
         <button autoFocus onClick={onClose} aria-label={t('close')} className="grid size-11 cursor-pointer place-items-center rounded-full border border-pearl/30 bg-velvet-deep/85 hover:border-gold-hi hover:text-gold-hi"><X size={20} /></button>
       </div>
       <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onWheel={e => setZoom(v => Math.min(5, Math.max(1, v - e.deltaY * 0.002)))} className="relative min-h-0 flex-1 touch-none overflow-hidden">
-        <div className="absolute inset-0 grid place-items-center p-2 sm:p-6">
-          <motion.img ref={imgRef} src={src} alt={alt} draggable={false} onLoad={updateBounds} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} className={`max-h-full max-w-full select-none object-contain ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : ''}`} />
+        <div className="absolute inset-0 p-2 sm:p-6">
+          <motion.img ref={imgRef} src={src} alt={alt} draggable={false} onLoad={updateBounds} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} className={`size-full select-none object-contain ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : ''}`} />
         </div>
       </div>
       <div className="flex h-16 flex-none items-center justify-center">

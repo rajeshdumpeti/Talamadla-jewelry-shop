@@ -30,7 +30,7 @@ function Tile({ item, eager, className }: { item: CatalogueItem; eager?: boolean
 /** Photos that drift past on their own. Desktop: two columns moving in opposite directions. Phones: one slim row. */
 export function HeroShowcase() {
   return (
-    <div className="showcase min-w-0">
+    <div className="showcase relative min-h-[17rem] min-w-0 sm:min-h-[22rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-0 lg:self-center">
       {/* Desktop: two vertical columns */}
       <div className="showcase-mask hidden h-[min(34rem,72svh)] gap-4 overflow-hidden lg:grid lg:grid-cols-2" aria-label="Featured designs">
         {[[colA, 'showcase-up'], [colB, 'showcase-down']].map(([list, anim], c) => (
@@ -45,12 +45,12 @@ export function HeroShowcase() {
           </div>
         ))}
       </div>
-      {/* Phones and tablets: one horizontal row */}
-      <div className="showcase-mask-x overflow-hidden lg:hidden" aria-label="Featured designs">
-        <div className="showcase-track showcase-left flex w-max">
-          {[...pool, ...pool].map((item, i) => (
-            <div key={i} className="pr-3" aria-hidden={i >= pool.length || undefined}>
-              <Tile item={item} eager={i < 3} className="h-48 w-36 sm:h-60 sm:w-44" />
+      {/* Phones and tablets: one column on the right, next to the heading */}
+      <div className="showcase-mask absolute inset-0 overflow-hidden lg:hidden" aria-label="Featured designs">
+        <div className="showcase-track showcase-up flex flex-col">
+          {[...colA, ...colA].map((item, i) => (
+            <div key={i} className="pb-3" aria-hidden={i >= colA.length || undefined}>
+              <Tile item={item} eager={i < 2} className="aspect-[3/4] w-full" />
             </div>
           ))}
         </div>
