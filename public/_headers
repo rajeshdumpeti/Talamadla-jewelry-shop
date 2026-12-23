@@ -4,8 +4,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Always checked with the server (a tiny "not changed" reply). Never "immutable": right after a release the
+# host can answer a new file name with index.html, and browsers would then keep that wrong copy.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 /images/*
   Cache-Control: public, max-age=2592000
