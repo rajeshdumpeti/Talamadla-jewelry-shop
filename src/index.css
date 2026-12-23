@@ -40,6 +40,9 @@ html[lang='te'] {
 }
 
 @layer base {
+  /* Height of the bars above the header: New Year offer + today's rates. */
+  html { --strip-h: calc(var(--offer-h, 0px) + var(--rate-h, 0px)); }
+  html.offer-open body { overflow: hidden !important; }
   html { scroll-behavior: smooth; scroll-padding-top: calc(88px + var(--strip-h, 0px)); background: var(--color-velvet-deep); -webkit-text-size-adjust: 100%; }
   body { margin: 0; font-size: calc(1rem * var(--type-scale)); min-width: 320px; background: var(--color-velvet); color: var(--color-pearl); font-family: var(--font-sans); line-height: 1.6; text-rendering: optimizeLegibility; overflow-x: hidden; }
   html[lang='te'] body { line-height: 1.8; }

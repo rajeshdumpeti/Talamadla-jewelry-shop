@@ -8,6 +8,7 @@ import { recordViewed } from '../../lib/recentlyViewed'
 import { useI18n } from '../../i18n'
 import { useEnquiryList } from '../../state/enquiryList'
 import { DesignNo } from '../ui/DesignNo'
+import { OfferTag } from '../../offer/OfferBar'
 import { FullImage } from './FullImage'
 
 type Props = {
@@ -205,7 +206,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
               </div>
               {similar.length > 1 && (
                 <div className="flex-none border-t border-pearl/10 px-3 pb-1 pt-2 sm:px-6 [@media(max-height:700px)]:hidden">
-                  <p className="text-sm text-gold">{t('moreLike')}</p>
+                  <div className="flex items-center justify-between gap-3"><p className="text-sm text-gold">{t('moreLike')}</p><OfferTag /></div>
                   <div className="scrollbar-none mt-1.5 flex gap-2 overflow-x-auto pb-1">
                     {similar.map(s => (
                       <button key={s.no} ref={s.no === item.no ? activeThumb : undefined} onClick={() => go(s)} aria-label={`${t('noLabel')} ${s.no}`} aria-current={s.no === item.no ? 'true' : undefined} className={`relative size-14 flex-none cursor-pointer overflow-hidden rounded-lg hover:ring-gold-hi ${s.no === item.no ? 'opacity-100 ring-2 ring-gold-hi' : 'opacity-80 ring-1 ring-gold/30'}`} style={{ backgroundColor: s.color }}>
@@ -217,6 +218,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
               )}
               <div className="flex-none border-t border-pearl/10 p-3 sm:p-5 lg:py-3">
                 {item.sheet && <p className="mb-3 text-base leading-6 text-pearl/80">{t('sheetNote')}</p>}
+                <OfferTag className={`mb-2 text-center ${similar.length > 1 ? 'hidden [@media(max-height:700px)]:block' : ''}`} />
                 <div className="grid gap-2.5 lg:grid-cols-2">
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   <a href={phoneHref} className="btn btn-gold min-h-14 text-base"><Phone size={20} />{t('callAbout').replace('{no}', numberLabel)}</a>

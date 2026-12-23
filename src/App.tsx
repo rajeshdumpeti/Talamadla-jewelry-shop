@@ -14,6 +14,7 @@ import { EnquiryForm } from './components/sections/EnquiryForm'
 import { About } from './components/sections/About'
 import { Visit } from './components/sections/Visit'
 import { Faq } from './components/sections/Faq'
+import { NewYearOffer } from './offer/OfferBar'
 import { LazyMount } from './components/ui/LazyMount'
 import { EnquiryDrawer } from './components/enquiry/EnquiryDrawer'
 
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="fixed left-4 top-[-5rem] z-[100] rounded bg-gold px-4 py-3 text-velvet transition-[top] focus:top-4">{t('skip')}</a>
+      <NewYearOffer />
       <RateStrip />
       <Header onSearchApply={applyTarget} />
       <main id="main">

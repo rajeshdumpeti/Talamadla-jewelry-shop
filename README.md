@@ -46,3 +46,8 @@ Setting `VITE_SITE_SUSPENDED=true` at build time replaces the whole site with a 
 - **Try it locally:** `VITE_SITE_SUSPENDED=true npm run dev`, or put the line in `.env.local` (git-ignored) and restart `npm run dev`. Delete the line to go back to normal.
 - **On Netlify:** Site configuration → Environment variables → add `VITE_SITE_SUSPENDED` = `true`, then Deploys → Trigger deploy → *Clear cache and deploy site*. To restore, delete the variable (or set it to `false`) and redeploy.
 - This is a front-end gate. For a hard block, also use Netlify's own controls (pause/lock the site, or remove the domain).
+
+## New Year offer (1 to 15 January 2027)
+Everything is in `src/offer/`. The popup and top bar switch on and off by themselves, on India time.
+- **Preview before it starts:** open the site with `?newyear=preview`. Use `?newyear=off` to stop.
+- **End it early:** set `enabled: false` in `src/offer/newYear.ts`. Dates and wording (English and Telugu) are in the same file.
