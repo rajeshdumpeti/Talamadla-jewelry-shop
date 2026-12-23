@@ -30,7 +30,7 @@ export function EnquiryForm() {
       // The button is far below the name box on a phone, so bring the box back into view, ready to type.
       // Sections above load as they come near; load them first so they do not push the box away mid-scroll.
       requestMountAll();
-      nameInput.current?.parentElement?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+      nameInput.current?.parentElement?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
       nameInput.current?.focus({ preventScroll: true });
       return;
     }
