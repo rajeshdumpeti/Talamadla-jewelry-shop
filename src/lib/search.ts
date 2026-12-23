@@ -73,6 +73,32 @@ function score(qTokens: string[], terms: Term[]): number {
   return total
 }
 
+/* ---------- phrases ---------- */
+
+/** Who a piece is for. Dropped only when the full phrase finds nothing ("rings for men"). */
+const AUDIENCE = new Set(['men', 'mens', 'man', 'gents', 'women', 'womens', 'woman', 'ladies', 'lady', 'girls', 'boys', 'kids'])
+/** Not something the catalogue can tell apart, so "silver bangles" must not quietly show other bangles. */
+const KEEP = new Set(['silver', 'diamond', 'platinum', 'వెండి', 'డైమండ్', 'వజ్రం'])
+const known = new Map<string, boolean>()
+const isKnown = (w: string) => {
+  if (!known.has(w)) known.set(w, itemIndex.some(({ terms }) => terms.some(t => wordScore(w, t.t) > 0)))
+  return known.get(w)!
+}
+
+/**
+ * The words to search with. All typed words are used when they find something. If not, words the
+ * catalogue does not know are skipped, so "gold rings for men" still finds rings.
+ */
+function searchWords(query: string): string[] {
+  const all = tokens(query)
+  const finds = (words: string[]) => words.length > 0 && itemIndex.some(({ terms }) => score(words, terms) > 0)
+  if (finds(all) || all.some(w => KEEP.has(w))) return all
+  const some = all.filter(w => w.length > 2 && isKnown(w))
+  if (finds(some)) return some
+  const rest = some.filter(w => !AUDIENCE.has(w))
+  return finds(rest) ? rest : all
+}
+
 /* ---------- public API ---------- */
 
 export function searchDesigns(query: string): { item: CatalogueItem; score: number }[] {
@@ -86,7 +112,7 @@ export function searchDesigns(query: string): { item: CatalogueItem; score: numb
     // Still typing: "11" lists 110 to 119.
     return catalogue.filter(i => String(i.no).startsWith(digits)).map(item => ({ item, score: 500 - item.no / 1000 })).sort((a, b) => b.score - a.score)
   }
-  const q = tokens(query)
+  const q = searchWords(query)
   if (!q.length) return []
   return itemIndex
     .map(({ item, terms }) => ({ item, score: score(q, terms) }))
@@ -121,7 +147,7 @@ const topicDefs: TopicDef[] = [
 ]
 
 export function searchTopics(query: string, lang: Lang, limit = 5): Topic[] {
-  const q = tokens(query)
+  const q = searchWords(query)
   if (!q.length) return []
   const out: Topic[] = []
   for (const d of topicDefs) {

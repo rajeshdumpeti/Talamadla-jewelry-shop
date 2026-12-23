@@ -84,7 +84,7 @@ export default function CataloguePage({ route }: { route: CatalogueRoute }) {
       <div className="shell pb-6 pt-10 sm:pt-14">
         <h1 className="text-4xl sm:text-5xl">{category ? label(category.en) : t('catalogueTitle')}</h1>
         <p className="mt-3 max-w-2xl text-lg leading-8 text-pearl/70">{category ? category.blurb : t('catalogueBody')}</p>
-        <NumberLookup className="mt-6 max-w-3xl rounded-2xl border border-gold/30 bg-wine/40 p-4 sm:p-5" />
+        <NumberLookup query={q} className="mt-6 max-w-3xl rounded-2xl border border-gold/30 bg-wine/40 p-4 sm:p-5" />
       </div>
 
       <nav ref={tabs} aria-label={t('categoriesNav')} className="sticky top-[calc(72px+var(--strip-h,0px))] z-30 border-y border-gold/15 bg-velvet-deep/95 backdrop-blur">
@@ -98,7 +98,7 @@ export default function CataloguePage({ route }: { route: CatalogueRoute }) {
         </div>
       </nav>
 
-      <div className="shell pb-16 pt-6">
+      <div id="catalogue-results" className="shell scroll-mt-12 pb-16 pt-6">
         {q && (
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-gold/40 px-3.5 py-1.5 text-sm text-gold-hi">{t('resultsFor')} “{q}”</span>

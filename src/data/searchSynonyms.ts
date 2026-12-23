@@ -44,7 +44,7 @@ export const concepts: Concept[] = [
     words: ['ring', 'rings', 'ungaram', 'unguram', 'signet', 'band', 'bands', 'couple ring', 'engagement'],
     te: ['ఉంగరం', 'ఉంగరాలు', 'రింగ్', 'రింగులు'] },
   { key: 'chains', label: { en: 'Chains', te: 'చైన్లు' }, category: ['Plain Chains'],
-    words: ['chain', 'chains', 'mugappu', 'mope', 'mopu', 'gold chain'],
+    words: ['chain', 'chains', 'mugappu', 'mope', 'mopu'],
     te: ['చైన్', 'చైన్లు', 'గొలుసు', 'గొలుసులు', 'ముగప్పు'] },
   { key: 'blackbeads', label: { en: 'Black beads & mangalsutra', te: 'నల్లపూసలు, మంగళసూత్రం' }, category: ['Nallapoosala Dandalu'],
     words: ['nallapusalu', 'nallapoosalu', 'nallapoosala', 'nalla pusalu', 'dandalu', 'black beads', 'black bead', 'mangalsutra', 'mangalasutram', 'mangalsutram', 'thali'],
