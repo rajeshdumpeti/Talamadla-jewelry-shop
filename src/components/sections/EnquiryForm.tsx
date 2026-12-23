@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { CalendarClock, MessageCircle } from "lucide-react";
 import {
   bookVisitWhatsappHref,
@@ -6,6 +6,8 @@ import {
   openWhatsApp,
 } from "../../data/business";
 import { useI18n } from "../../i18n";
+import { requestMountAll } from "../../lib/mountAll";
+import { prefersReducedMotion } from "../../lib/nav";
 import { PhotoTip } from "../enquiry/PhotoTip";
 
 export function EnquiryForm() {
@@ -19,10 +21,19 @@ export function EnquiryForm() {
   const [needBy, setNeedBy] = useState("");
   const [details, setDetails] = useState("");
   const [error, setError] = useState(false);
+  const nameInput = useRef<HTMLInputElement>(null);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return setError(true);
+    if (!name.trim()) {
+      setError(true);
+      // The button is far below the name box on a phone, so bring the box back into view, ready to type.
+      // Sections above load as they come near; load them first so they do not push the box away mid-scroll.
+      requestMountAll();
+      nameInput.current?.parentElement?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+      nameInput.current?.focus({ preventScroll: true });
+      return;
+    }
     setError(false);
     // The message is sent in English so the shop receives a consistent format.
     const enWhat = [
@@ -96,8 +107,12 @@ export function EnquiryForm() {
             </label>
             <input
               id="f-name"
+              ref={nameInput}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                setError(false);
+              }}
               autoComplete="name"
               required
               aria-invalid={error}

@@ -94,6 +94,7 @@ html[lang='te'] {
   /* iPhones give date boxes a fixed width of their own, which pushed the page wider than the screen. */
   input[type='date'].field { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; }
   input[type='date'].field::-webkit-date-and-time-value { text-align: left; }
+  .field[aria-invalid='true'] { border-color: #ff9a8a; box-shadow: 0 0 0 3px rgb(255 154 138 / 0.25); }
   .field-light { border-color: rgb(58 22 32 / 0.25); background: #fff9ef; color: var(--color-pearl-ink); }
   .field-light::placeholder { color: rgb(58 22 32 / 0.4); }
   .scrollbar-none { scrollbar-width: none; }
