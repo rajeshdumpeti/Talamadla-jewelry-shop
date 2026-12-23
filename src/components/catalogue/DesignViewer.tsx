@@ -164,7 +164,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
         <div ref={dialogRef} className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
           <motion.button aria-label={t('close')} tabIndex={-1} className="absolute inset-0 size-full cursor-default bg-velvet-deep/80 backdrop-blur-sm" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <div className="pointer-events-none absolute inset-0 grid place-items-center p-2 sm:p-6">
-            <motion.section initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }} className="pointer-events-auto flex h-[min(96svh,900px)] w-full max-w-[1000px] flex-col overflow-hidden rounded-3xl border border-gold/40 bg-velvet shadow-2xl">
+            <motion.section initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }} className="pointer-events-auto flex h-[min(96svh,900px)] w-full max-w-[1000px] flex-col overflow-y-auto overflow-x-hidden rounded-3xl border border-gold/40 bg-velvet shadow-2xl">
               <div className="flex h-[72px] flex-none items-center justify-between gap-3 border-b border-pearl/10 px-4 sm:px-7">
                 <div className="flex min-w-0 items-center gap-3">
                   <DesignNo no={item.no} size="lg" />
@@ -175,14 +175,17 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                 </div>
                 <button autoFocus onClick={onClose} aria-label={t('close')} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-pearl/25 transition hover:border-gold-hi hover:text-gold-hi"><X size={20} /></button>
               </div>
-              <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] px-3 pb-14 pt-3 sm:px-5 sm:pt-5">
-                <div ref={frameRef} className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/25 bg-velvet-deep shadow-2xl" style={{ width: 'min(100cqw, 80cqh)' }}>
+              <div ref={areaRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} className="relative flex min-h-[300px] flex-1 touch-none items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#4a1424,#1f0a10_75%)] px-3 pb-14 pt-3 sm:px-5 sm:pt-5">
+                {/* Square photo frame, sized from the space left in the popup (cqw/cqh need the size container), so the whole piece always shows. */}
+                <div className="flex size-full items-center justify-center [container-type:size]">
+                <div ref={frameRef} className="relative aspect-square flex-none overflow-hidden rounded-2xl border border-gold/25 bg-velvet-deep shadow-2xl" style={{ width: 'min(100cqw, 100cqh)' }}>
                   <img src={item.image} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-2xl" />
-                                  <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onClick={() => { if (!moved.current && !pinching) setFull(true) }} draggable={false} className={`relative size-full select-none object-contain ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
+                  <motion.img key={item.no} ref={imgRef} src={src || item.image} alt={item.alt} style={{ x, y }} animate={{ scale: zoom }} transition={pinching ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 26 }} drag={zoom > 1 && !pinching} dragConstraints={bounds} dragElastic={0.04} dragMomentum={false} onLoad={updateBounds} onClick={() => { if (!moved.current && !pinching) setFull(true) }} draggable={false} className={`relative size-full select-none object-contain ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`} />
+                </div>
                 </div>
                 {zoom > 1 && <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-velvet-deep/80 px-3 py-1.5 text-xs text-pearl/80">{t('dragHint')}</p>}
-                {prev && <button onClick={() => go(prev)} aria-label={t('prevDesign')} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronLeft size={22} /></button>}
-                {next && <button onClick={() => go(next)} aria-label={t('nextDesign')} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronRight size={22} /></button>}
+                {prev && <button onClick={() => go(prev)} aria-label={t('prevDesign')} className="absolute left-2 top-1/2 z-10 grid size-11 -translate-y-1/2 max-md:bottom-1.5 max-md:top-auto max-md:translate-y-0 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronLeft size={22} /></button>}
+                {next && <button onClick={() => go(next)} aria-label={t('nextDesign')} className="absolute right-2 top-1/2 z-10 grid size-11 -translate-y-1/2 max-md:bottom-1.5 max-md:top-auto max-md:translate-y-0 cursor-pointer place-items-center rounded-full border border-pearl/25 bg-velvet-deep/80 backdrop-blur hover:border-gold-hi hover:text-gold-hi"><ChevronRight size={22} /></button>}
                 <div className="absolute inset-x-0 bottom-2.5 flex justify-center">
                   {/* Phones and tablets: two-finger pinch. Mouse users get the - / + buttons. */}
                   <div className="pointer-fine:hidden">
@@ -201,7 +204,7 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                 </div>
               </div>
               {similar.length > 1 && (
-                <div className="flex-none border-t border-pearl/10 px-3 pb-1 pt-2 sm:px-6">
+                <div className="flex-none border-t border-pearl/10 px-3 pb-1 pt-2 sm:px-6 [@media(max-height:700px)]:hidden">
                   <p className="text-sm text-gold">{t('moreLike')}</p>
                   <div className="scrollbar-none mt-1.5 flex gap-2 overflow-x-auto pb-1">
                     {similar.map(s => (
@@ -212,15 +215,17 @@ export function DesignViewer({ item, items, onClose, onNavigate }: Props) {
                   </div>
                 </div>
               )}
-              <div className="max-h-[42%] flex-none overflow-y-auto border-t border-pearl/10 p-3 sm:p-5">
+              <div className="flex-none border-t border-pearl/10 p-3 sm:p-5 lg:py-3">
                 {item.sheet && <p className="mb-3 text-base leading-6 text-pearl/80">{t('sheetNote')}</p>}
+                <div className="grid gap-2.5 lg:grid-cols-2">
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   <a href={phoneHref} className="btn btn-gold min-h-14 text-base"><Phone size={20} />{t('callAbout').replace('{no}', numberLabel)}</a>
                   <a href={createWhatsAppEnquiryUrl(item)} target="_blank" rel="noopener noreferrer" className="btn btn-line-gold min-h-14 text-base"><MessageCircle size={20} />{t('waAbout').replace('{no}', numberLabel)}</a>
                 </div>
-                <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2.5">
                   <button onClick={() => list.toggle(item.id)} aria-pressed={saved} className="btn btn-line">{saved ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}{saved ? t('saved') : t('save')}</button>
                   <a href={shareHref} target="_blank" rel="noopener noreferrer" className="btn btn-line"><Share2 size={18} />{t('shareWa')}</a>
+                </div>
                 </div>
               </div>
             </motion.section>
