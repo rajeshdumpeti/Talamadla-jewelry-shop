@@ -3,10 +3,10 @@ import { CalendarClock, MessageCircle } from "lucide-react";
 import {
   bookVisitWhatsappHref,
   hello,
+  openWhatsApp,
 } from "../../data/business";
 import { useI18n } from "../../i18n";
-import { sendOnWhatsApp, usePhotos } from "../../lib/photos";
-import { PhotoPicker } from "../enquiry/PhotoPicker";
+import { PhotoTip } from "../enquiry/PhotoTip";
 
 export function EnquiryForm() {
   const { t } = useI18n();
@@ -19,7 +19,6 @@ export function EnquiryForm() {
   const [needBy, setNeedBy] = useState("");
   const [details, setDetails] = useState("");
   const [error, setError] = useState(false);
-  const refPhotos = usePhotos();
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -53,8 +52,8 @@ export function EnquiryForm() {
     if (budget.trim()) lines.push(`Budget: ${budget.trim()}`);
     if (needBy) lines.push(`Needed by: ${needBy}`);
     if (details.trim()) lines.push("", `Details: ${details.trim()}`);
-    lines.push("", refPhotos.photos.length ? "I am sharing reference photos with this message. Thank you!" : "I can share a reference photo here. Thank you!");
-    void sendOnWhatsApp(lines.join("\n"), refPhotos.photos);
+    lines.push("", "I can share a reference photo here. Thank you!");
+    openWhatsApp(lines.join("\n"));
   };
 
   return (
@@ -186,7 +185,7 @@ export function EnquiryForm() {
             />
           </div>
           <div className="sm:col-span-2">
-            <PhotoPicker state={refPhotos} className="text-left [&>div:first-of-type]:justify-start" />
+            <PhotoTip />
           </div>
           <div className="sm:col-span-2">
             <button type="submit" className="btn btn-gold w-full sm:w-auto">

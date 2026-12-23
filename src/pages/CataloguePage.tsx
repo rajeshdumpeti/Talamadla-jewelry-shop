@@ -6,9 +6,8 @@ import { NoResults } from '../components/search/NoResults'
 import { NumberLookup } from '../components/search/NumberLookup'
 import { Link } from '../components/ui/Link'
 import { byNo, catalogue, categoryBySlug, categoryList, type CatalogueItem } from '../data/catalogue'
-import { sendPhotoMessage } from '../data/business'
-import { PhotoPicker } from '../components/enquiry/PhotoPicker'
-import { sendOnWhatsApp, usePhotos } from '../lib/photos'
+import { sendPhotoWhatsappHref } from '../data/business'
+import { PhotoTip } from '../components/enquiry/PhotoTip'
 import { useI18n } from '../i18n'
 import { useEnquiryList } from '../state/enquiryList'
 import { searchDesigns } from '../lib/search'
@@ -28,7 +27,6 @@ function interleave(items: CatalogueItem[]): CatalogueItem[] {
 
 export default function CataloguePage({ route }: { route: CatalogueRoute }) {
   const { t, label } = useI18n()
-  const sendPhotos = usePhotos()
   const saved = useEnquiryList()
   const category = route.category ? categoryBySlug(route.category) ?? null : null
   const q = route.q
@@ -124,8 +122,8 @@ export default function CataloguePage({ route }: { route: CatalogueRoute }) {
         <section className={cn('mt-16 rounded-3xl border border-gold/30 bg-wine/40 p-6 text-center sm:p-10', items.length === 0 && 'hidden')} aria-labelledby="send-photo">
           <h2 id="send-photo" className="text-3xl">{t('sendPhotoTitle')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-lg leading-8 text-pearl/75">{t('sendPhotoBody')}</p>
-          <PhotoPicker state={sendPhotos} className="mt-6" />
-          <button type="button" onClick={() => sendOnWhatsApp(sendPhotoMessage, sendPhotos.photos)} className="btn btn-gold mt-6"><Camera size={18} />{t('sendPhotoBtn')}</button>
+          <PhotoTip className="mx-auto mt-5 max-w-md" />
+          <a href={sendPhotoWhatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-6"><Camera size={18} />{t('sendPhotoBtn')}</a>
         </section>
       </div>
 

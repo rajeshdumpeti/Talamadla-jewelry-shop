@@ -91,6 +91,9 @@ html[lang='te'] {
   .field { width: 100%; min-height: 3rem; border-radius: 0.75rem; border: 1px solid rgb(243 235 221 / 0.22); background: rgb(0 0 0 / 0.18); padding: 0.65rem 0.9rem; color: var(--color-pearl); font-size: 1rem; }
   .field::placeholder { color: rgb(243 235 221 / 0.4); }
   .field:focus { border-color: var(--color-gold-hi); outline: none; box-shadow: 0 0 0 3px rgb(201 154 59 / 0.25); }
+  /* iPhones give date boxes a fixed width of their own, which pushed the page wider than the screen. */
+  input[type='date'].field { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; }
+  input[type='date'].field::-webkit-date-and-time-value { text-align: left; }
   .field-light { border-color: rgb(58 22 32 / 0.25); background: #fff9ef; color: var(--color-pearl-ink); }
   .field-light::placeholder { color: rgb(58 22 32 / 0.4); }
   .scrollbar-none { scrollbar-width: none; }
