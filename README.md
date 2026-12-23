@@ -1,6 +1,6 @@
 # Talamadla Venkaiah & Sons, Jewelry Works
 
-Catalogue and enquiry website for the shop in Kamareddy. Built with Vite, React, Tailwind and Motion. Hosted on Netlify at https://talamadlavenkaiahandsons.com. Every push to `main` deploys automatically; other branches get preview links.
+Catalogue and enquiry website for the shop in Kamareddy. Built with Vite, React, Tailwind and Motion. Hosted on Cloudflare at https://talamadlavenkaiahandsons.com. Every push to `main` deploys automatically. Pushes to other branches do not deploy.
 
 ## What visitors can do
 - Browse designs by collection, category and who it is for, and open a zoomable preview.
@@ -31,11 +31,11 @@ npm run dev
 npm run build
 ```
 
-## Deploy (Netlify, free plan)
-1. Netlify, then Add new project, then Import from GitHub, and pick this repo. `netlify.toml` already sets the build (`npm run build`, publish `dist`).
-2. Project configuration, then Domain management, then Add a domain: `talamadlavenkaiahandsons.com`. Make the bare domain primary so `www` redirects to it.
-3. At the domain registrar, add the DNS records Netlify shows (usually an `A` record for the bare domain and a `CNAME` for `www`). HTTPS is issued automatically.
-4. From then on, `git push` to `main` is the whole deploy process.
+## Deploy (Cloudflare, free plan)
+- `git push` to `main` is the whole deploy process. Cloudflare runs `npm run build`, then `npx wrangler deploy`. A release takes a minute or two.
+- The project is the Worker `talamadla-jewelry-shop` (Cloudflare dashboard, Workers & Pages). Its settings are in `wrangler.jsonc`, response headers in `public/_headers`, the Node version in `.node-version`.
+- The domain is registered at GoDaddy and uses Cloudflare's nameservers, so DNS records are managed in Cloudflare. `www` and `http` redirect to the main address. HTTPS is automatic.
+- Never mark `/assets/*` as `immutable` in `public/_headers`; the file explains why.
 
 Brand: the logo source is in `brand/`. The header and favicon use a round crop of the crest (`public/logo-mark.png`). Replace it with a higher-resolution file when the original is available.
 
@@ -44,8 +44,8 @@ Brand: the logo source is in `brand/`. The header and favicon use a round crop o
 Setting `VITE_SITE_SUSPENDED=true` at build time replaces the whole site with a "This website is temporarily unavailable — contact the administrator" page (`src/Suspended.tsx`). Optionally set `VITE_ADMIN_CONTACT` (an email or phone number) to show a contact button.
 
 - **Try it locally:** `VITE_SITE_SUSPENDED=true npm run dev`, or put the line in `.env.local` (git-ignored) and restart `npm run dev`. Delete the line to go back to normal.
-- **On Netlify:** Site configuration → Environment variables → add `VITE_SITE_SUSPENDED` = `true`, then Deploys → Trigger deploy → *Clear cache and deploy site*. To restore, delete the variable (or set it to `false`) and redeploy.
-- This is a front-end gate. For a hard block, also use Netlify's own controls (pause/lock the site, or remove the domain).
+- **On the live site:** add a `.env.production` file with `VITE_SITE_SUSPENDED=true` and push to `main`. To restore, delete the file and push again.
+- This is a front-end gate. For a hard block, disconnect the domain from the Worker in Cloudflare.
 
 ## New Year offer (1 to 15 January 2027)
 Everything is in `src/offer/`. Once approved, the popup and top bar switch on and off by themselves, on India time.

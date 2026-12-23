@@ -22,7 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.netlify
 
 # Original jewellery photos (hundreds of MB). Optimised copies are built into public/catalogue by npm run images.
 images-src/jewellery/
