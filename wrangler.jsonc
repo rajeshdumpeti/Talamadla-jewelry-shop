@@ -1,0 +1,13 @@
+{
+  // Cloudflare hosting. The site is static files only: `npm run build` creates dist/, `npx wrangler deploy` publishes it.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "talamadla-jewelry-shop",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Every address (for example /catalogue/bangles/112) opens the app.
+    "not_found_handling": "single-page-application"
+  }
+}

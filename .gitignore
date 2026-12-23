@@ -26,3 +26,4 @@ dist-ssr
 
 # Original jewellery photos (hundreds of MB). Optimised copies are built into public/catalogue by npm run images.
 images-src/jewellery/
+.wrangler
