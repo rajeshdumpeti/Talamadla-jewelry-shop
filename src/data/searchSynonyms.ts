@@ -37,7 +37,7 @@ export const concepts: Concept[] = [
   { key: 'earrings', label: { en: 'Jhumkas & earrings', te: 'జూకాలు, చెవి ఆభరణాలు' }, category: ['Tops & Jhumkas', 'Kammala Buttalu'],
     words: ['earring', 'earrings', 'jhumka', 'jhumkas', 'jhumki', 'jumka', 'jimikki', 'stud', 'studs', 'top', 'tops', 'kammalu', 'kammala', 'buttalu', 'butta'],
     te: ['జూకాలు', 'జుంకాలు', 'జుమ్కా', 'చెవి దుద్దులు', 'దుద్దులు', 'కమ్మలు', 'కమ్మల బుట్టలు', 'బుట్టలు', 'టాప్స్', 'స్టడ్స్', 'ఇయరింగ్స్'] },
-  { key: 'bangles', label: { en: 'Bangles & bracelets', te: 'గాజులు, బ్రాస్‌లెట్లు' }, category: ['Bangles', 'Kankanalu', 'Ladies Bracelets'],
+  { key: 'bangles', label: { en: 'Bangles & bracelets', te: 'గాజులు, బ్రాస్‌లెట్లు' }, category: ['Bangles', 'Kankanalu', 'Ladies Bracelets', 'Mens Bracelets'],
     words: ['bangle', 'bangles', 'bracelet', 'bracelets', 'braclet', 'kada', 'kadaa', 'kadiyam', 'kadiyalu', 'kangan', 'kankanam', 'kankanalu', 'gajulu'],
     te: ['గాజులు', 'గాజు', 'కడా', 'కడియం', 'కడియాలు', 'కంకణం', 'కంకణాలు', 'బ్రాస్‌లెట్', 'బ్రాస్లెట్'] },
   { key: 'rings', label: { en: 'Rings', te: 'ఉంగరాలు' }, category: ['Rings'],
