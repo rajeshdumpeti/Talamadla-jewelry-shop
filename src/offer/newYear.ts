@@ -3,11 +3,12 @@ import { whatsappHref, hello } from '../data/business'
 
 /**
  * New Year offer: no making charges on gold and silver, 1 to 15 January 2027, India time.
- * It switches itself on and off. To end it early, set `enabled` to false.
- * To see it before it starts, open the site with ?newyear=preview (and ?newyear=off to stop).
+ * Customers see it only when `approved` is true, and only between the dates below.
+ * To see it before then, open the site with ?newyear=preview (and ?newyear=off to stop).
  */
 export const newYearOffer = {
-  enabled: true,
+  /** Waiting for approval. Set to true to let it start on 1 January; set back to false to stop it. */
+  approved: false,
   start: Date.parse('2027-01-01T00:00:00+05:30'),
   /** The first moment after the offer, so 15 January is included in full. */
   end: Date.parse('2027-01-16T00:00:00+05:30'),
@@ -29,8 +30,8 @@ function readPreview() {
 export const isPreview = readPreview()
 
 export function isOfferActive(now = Date.now()) {
-  if (!newYearOffer.enabled || now >= newYearOffer.end) return false
-  return isPreview || now >= newYearOffer.start
+  if (now >= newYearOffer.end) return false
+  return isPreview || (newYearOffer.approved && now >= newYearOffer.start)
 }
 
 /** Days left, counting today: 1 on 15 January. */

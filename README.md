@@ -48,6 +48,7 @@ Setting `VITE_SITE_SUSPENDED=true` at build time replaces the whole site with a 
 - This is a front-end gate. For a hard block, also use Netlify's own controls (pause/lock the site, or remove the domain).
 
 ## New Year offer (1 to 15 January 2027)
-Everything is in `src/offer/`. The popup and top bar switch on and off by themselves, on India time.
+Everything is in `src/offer/`. Once approved, the popup and top bar switch on and off by themselves, on India time.
+- **Approve it:** set `approved: true` in `src/offer/newYear.ts`. Until then customers never see it. Set it back to `false` to end the offer early.
 - **Preview before it starts:** open the site with `?newyear=preview`. Use `?newyear=off` to stop.
-- **End it early:** set `enabled: false` in `src/offer/newYear.ts`. Dates and wording (English and Telugu) are in the same file.
+- Dates and wording (English and Telugu) are in the same file.
