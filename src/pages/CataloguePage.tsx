@@ -6,8 +6,9 @@ import { NoResults } from '../components/search/NoResults'
 import { NumberLookup } from '../components/search/NumberLookup'
 import { Link } from '../components/ui/Link'
 import { byNo, catalogue, categoryBySlug, categoryList, type CatalogueItem } from '../data/catalogue'
-import { sendPhotoWhatsappHref } from '../data/business'
-import { PhotoTip } from '../components/enquiry/PhotoTip'
+import { openWhatsApp, sendPhotoMessage } from '../data/business'
+import { PhotoPicker } from '../components/enquiry/PhotoPicker'
+import { usePhotos } from '../lib/photos'
 import { useI18n } from '../i18n'
 import { useEnquiryList } from '../state/enquiryList'
 import { searchDesigns } from '../lib/search'
@@ -31,6 +32,7 @@ export default function CataloguePage({ route }: { route: CatalogueRoute }) {
   const category = route.category ? categoryBySlug(route.category) ?? null : null
   const q = route.q
   const [visible, setVisible] = useState(PAGE)
+  const photos = usePhotos()
   const sentinel = useRef<HTMLDivElement>(null)
   const tabs = useRef<HTMLElement>(null)
   const firstRun = useRef(true)
@@ -122,8 +124,8 @@ export default function CataloguePage({ route }: { route: CatalogueRoute }) {
         <section className={cn('mt-16 rounded-3xl border border-gold/30 bg-wine/40 p-6 text-center sm:p-10', items.length === 0 && 'hidden')} aria-labelledby="send-photo">
           <h2 id="send-photo" className="text-3xl">{t('sendPhotoTitle')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-lg leading-8 text-pearl/75">{t('sendPhotoBody')}</p>
-          <PhotoTip className="mx-auto mt-5 max-w-md" />
-          <a href={sendPhotoWhatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-6"><Camera size={18} />{t('sendPhotoBtn')}</a>
+          <PhotoPicker state={photos} center className="mt-6" />
+          <button type="button" disabled={photos.uploading} onClick={() => openWhatsApp(sendPhotoMessage(photos.link))} className="btn btn-gold mt-6 disabled:cursor-wait disabled:opacity-60"><Camera size={18} />{photos.uploading ? t('photoUploading') : t('sendPhotoBtn')}</button>
         </section>
       </div>
 

@@ -8,7 +8,8 @@ import {
 import { useI18n } from "../../i18n";
 import { requestMountAll } from "../../lib/mountAll";
 import { prefersReducedMotion } from "../../lib/nav";
-import { PhotoTip } from "../enquiry/PhotoTip";
+import { usePhotos } from "../../lib/photos";
+import { PhotoPicker } from "../enquiry/PhotoPicker";
 
 export function EnquiryForm() {
   const { t } = useI18n();
@@ -21,6 +22,7 @@ export function EnquiryForm() {
   const [needBy, setNeedBy] = useState("");
   const [details, setDetails] = useState("");
   const [error, setError] = useState(false);
+  const photos = usePhotos();
   const nameInput = useRef<HTMLInputElement>(null);
 
   const submit = (e: FormEvent) => {
@@ -63,7 +65,8 @@ export function EnquiryForm() {
     if (budget.trim()) lines.push(`Budget: ${budget.trim()}`);
     if (needBy) lines.push(`Needed by: ${needBy}`);
     if (details.trim()) lines.push("", `Details: ${details.trim()}`);
-    lines.push("", "I can share a reference photo here. Thank you!");
+    if (photos.link) lines.push("", `Reference photos: ${photos.link}`);
+    lines.push("", "Thank you!");
     openWhatsApp(lines.join("\n"));
   };
 
@@ -200,12 +203,12 @@ export function EnquiryForm() {
             />
           </div>
           <div className="sm:col-span-2">
-            <PhotoTip />
+            <PhotoPicker state={photos} />
           </div>
           <div className="sm:col-span-2">
-            <button type="submit" className="btn btn-gold w-full sm:w-auto">
+            <button type="submit" disabled={photos.uploading} className="btn btn-gold w-full disabled:cursor-wait disabled:opacity-60 sm:w-auto">
               <MessageCircle size={18} />
-              {t("formSend")}
+              {photos.uploading ? t("photoUploading") : t("formSend")}
             </button>
           </div>
         </form>

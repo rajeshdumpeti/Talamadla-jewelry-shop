@@ -34,6 +34,7 @@ npm run build
 ## Deploy (Cloudflare, free plan)
 - `git push` to `main` is the whole deploy process. Cloudflare runs `npm run build`, then `npx wrangler deploy`. A release takes a minute or two.
 - The project is the Worker `talamadla-jewelry-shop` (Cloudflare dashboard, Workers & Pages). Its settings are in `wrangler.jsonc`, response headers in `public/_headers`, the Node version in `.node-version`.
+- **Customer photos:** `worker/index.ts` takes uploads from the enquiry forms and stores them in Workers KV (`talamadla-enquiry-photos`). The WhatsApp message carries a private `/p/...` link. Photos delete themselves after 60 days. Free plan: 1 GB stored, 1,000 uploads a day; beyond that uploads fail and the site asks people to add the photo in the chat.
 - The domain is registered at GoDaddy and uses Cloudflare's nameservers, so DNS records are managed in Cloudflare. `www` and `http` redirect to the main address. HTTPS is automatic.
 - Never mark `/assets/*` as `immutable` in `public/_headers`; the file explains why.
 
